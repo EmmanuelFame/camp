@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>家 — семейное древо · Био-IT 5–6 кл</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@500;700&family=JetBrains+Mono:wght@400;500;600;700&family=Caveat:wght@400..700&display=swap&subset=cyrillic,cyrillic-ext,latin,latin-ext" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+  .tree{position:relative;border:2.5px solid var(--ink);border-radius:18px;padding:30px 24px;background:var(--zh-soft);box-shadow:5px 5px 0 var(--ink);min-height:760px}
+  .tree-title{font-family:"Noto Sans SC","Manrope",sans-serif;font-size:90px;font-weight:700;color:var(--zh);text-align:center;line-height:1;margin-bottom:0}
+  .tree-sub{text-align:center;font-family:"JetBrains Mono",monospace;font-size:14px;color:var(--ink-soft);letter-spacing:2px;margin-bottom:30px}
+  .tier{display:flex;justify-content:center;gap:30px;margin-bottom:46px;position:relative}
+  .tier::after{content:"";position:absolute;left:50%;bottom:-30px;width:2px;height:30px;background:var(--ink);transform:translateX(-50%)}
+  .tier:last-child::after{display:none}
+  .person{border:2.5px solid var(--ink);border-radius:14px;background:var(--paper);padding:14px 16px;text-align:center;min-width:140px;box-shadow:3px 3px 0 var(--ink)}
+  .person .hz{font-family:"Noto Sans SC","Manrope",sans-serif;font-size:36px;font-weight:700;color:var(--zh);line-height:1}
+  .person .py{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--ink);font-weight:600;margin:4px 0 2px}
+  .person .ru{font-size:11px;color:var(--ink-soft)}
+  .person .pic{width:60px;height:60px;border-radius:50%;background:var(--cream);border:1.5px dashed var(--ink-soft);margin:6px auto 8px;display:flex;align-items:center;justify-content:center;font-family:"Caveat",cursive;font-size:14px;color:var(--ink-soft)}
+  .practice{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+  .practice .card{margin:0}
+  @media (max-width:780px){
+    .main{padding:20px 16px 80px}
+    .practice{grid-template-columns:1fr}
+    .tier{gap:16px;flex-wrap:wrap}
+  }
+  @media (max-width:480px){
+    .print-btn{position:static;margin-bottom:20px;width:100%}
+    .person{min-width:100px}
+  }
+</style>
+</head>
+<body>
+<div id="topbar-here" data-link-prefix="../"></div>
+<div class="lang-banner"></div>
+<div class="grain"></div>
+<div class="hub">
+  <div id="sidebar-here" data-active="family-tree-poster.html"></div>
+  <main class="main">
+    <button class="print-btn" onclick="printPage()">Распечатать</button>
+    <span class="track-ribbon zh" data-i18n="ru">🐉 ZH · A3-плакат · день 10</span>
+    <span class="track-ribbon zh" data-i18n="en">🐉 ZH · A3 poster · day 10</span>
+    <h1 class="page-title" data-i18n="ru">家 — моя <em>семья</em>.</h1>
+    <h1 class="page-title" data-i18n="en">家 — my <em>family</em>.</h1>
+    <p class="page-tag" data-i18n="ru">A3-плакат для каждого ребёнка. На день 10 ребёнок вписывает имена родственников пиньинем (или клеит фото 3×3 см). Это самая эмоционально-сильная активность ZH-трека: «дом» становится точкой опоры в новом языке.</p>
+    <p class="page-tag" data-i18n="en">A3 poster for each child. On day 10 the child writes family members' names in pinyin (or glues 3×3 cm photos). This is the most emotionally powerful activity in the ZH track: «home» becomes an anchor in the new language.</p>
+
+    <div class="tree">
+      <div class="tree-title">家</div>
+      <div class="tree-sub">jiā · моя семья · my family</div>
+
+      <div class="tier">
+        <div class="person"><div class="pic">фото</div><div class="hz">爷爷</div><div class="py">yé ye</div><div class="ru">дедушка (по папе)</div></div>
+        <div class="person"><div class="pic">фото</div><div class="hz">奶奶</div><div class="py">nǎi nai</div><div class="ru">бабушка (по папе)</div></div>
+        <div class="person"><div class="pic">фото</div><div class="hz">外公</div><div class="py">wài gōng</div><div class="ru">дедушка (по маме)</div></div>
+        <div class="person"><div class="pic">фото</div><div class="hz">外婆</div><div class="py">wài pó</div><div class="ru">бабушка (по маме)</div></div>
+      </div>
+
+      <div class="tier">
+        <div class="person"><div class="pic">фото</div><div class="hz">爸爸</div><div class="py">bà ba</div><div class="ru">папа</div></div>
+        <div class="person"><div class="pic">фото</div><div class="hz">妈妈</div><div class="py">mā ma</div><div class="ru">мама</div></div>
+      </div>
+
+      <div class="tier" style="margin-bottom:0">
+        <div class="person" style="background:var(--zh);color:#fff;border-color:var(--zh)"><div class="pic" style="background:#fff">я</div><div class="hz" style="color:#fff">我</div><div class="py" style="color:#fff">wǒ</div><div class="ru" style="color:#fff">это я!</div></div>
+        <div class="person"><div class="pic">фото</div><div class="hz">哥哥/弟弟</div><div class="py">gē ge / dì di</div><div class="ru">брат старший / младший</div></div>
+        <div class="person"><div class="pic">фото</div><div class="hz">姐姐/妹妹</div><div class="py">jiě jie / mèi mei</div><div class="ru">сестра старшая / младшая</div></div>
+      </div>
+    </div>
+
+    <h2 class="sec" data-i18n="ru">Что <em>проговариваем</em></h2>
+    <h2 class="sec" data-i18n="en">What we <em>practise saying</em></h2>
+    <div class="practice">
+      <div class="card zh"><h4 style="font-family:'Caveat',cursive;font-size:24px;color:var(--zh);margin-bottom:6px" data-i18n="ru">Базовое представление</h4><h4 style="font-family:'Caveat',cursive;font-size:24px;color:var(--zh);margin-bottom:6px" data-i18n="en">Basic introduction</h4><p style="font-family:'JetBrains Mono',monospace;font-size:14px;line-height:1.7">我家有 _____ 个人。<br><span style="color:var(--ink-soft);font-size:11px">wǒ jiā yǒu _____ gè rén</span><br><span style="color:var(--ink-soft);font-size:12px">«В моей семье _____ человек.»</span></p></div>
+      <div class="card zh"><h4 style="font-family:'Caveat',cursive;font-size:24px;color:var(--zh);margin-bottom:6px" data-i18n="ru">Кто это?</h4><h4 style="font-family:'Caveat',cursive;font-size:24px;color:var(--zh);margin-bottom:6px" data-i18n="en">Who is this?</h4><p style="font-family:'JetBrains Mono',monospace;font-size:14px;line-height:1.7">这是我的 _____ 。<br><span style="color:var(--ink-soft);font-size:11px">zhè shì wǒ de _____</span><br><span style="color:var(--ink-soft);font-size:12px">«Это мой/моя _____.»</span></p></div>
+      <div class="card zh"><h4 style="font-family:'Caveat',cursive;font-size:24px;color:var(--zh);margin-bottom:6px" data-i18n="ru">Имя</h4><h4 style="font-family:'Caveat',cursive;font-size:24px;color:var(--zh);margin-bottom:6px" data-i18n="en">Name</h4><p style="font-family:'JetBrains Mono',monospace;font-size:14px;line-height:1.7">他/她 叫 _____ 。<br><span style="color:var(--ink-soft);font-size:11px">tā jiào _____</span><br><span style="color:var(--ink-soft);font-size:12px">«Его/её зовут _____.»</span></p></div>
+      <div class="card zh"><h4 style="font-family:'Caveat',cursive;font-size:24px;color:var(--zh);margin-bottom:6px" data-i18n="ru">Любовь</h4><h4 style="font-family:'Caveat',cursive;font-size:24px;color:var(--zh);margin-bottom:6px" data-i18n="en">Love</h4><p style="font-family:'JetBrains Mono',monospace;font-size:14px;line-height:1.7">我 爱 我的 家。<br><span style="color:var(--ink-soft);font-size:11px">wǒ ài wǒ de jiā</span><br><span style="color:var(--ink-soft);font-size:12px">«Я люблю свою семью.»</span></p></div>
+    </div>
+
+    <footer class="copyright-footer">
+      <span class="cf-mark">Powered by <em>©BioIntellekt</em></span>
+      <span class="cf-meta">A3 · день 10</span>
+    </footer>
+  </main>
+</div>
+<script src="shared.js"></script>
+</body>
+</html>

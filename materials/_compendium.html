@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Сборник всего · Био-IT 5–6 кл</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Caveat:wght@400..700&family=Noto+Sans+SC:wght@500;700&display=swap&subset=cyrillic,cyrillic-ext,latin,latin-ext" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+  body{background:var(--paper)}
+  .compendium{max-width:900px;margin:0 auto;padding:60px 40px}
+  .cover{min-height:90vh;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:60px 0;page-break-after:always}
+  .cover .stamp{display:inline-block;padding:8px 18px;border:2.5px solid var(--ink);border-radius:99px;font-family:"Unbounded","Manrope",sans-serif;font-size:11px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;background:var(--paper);margin:0 auto 30px}
+  .cover h1{font-family:"Unbounded","Manrope",sans-serif;font-size:88px;font-weight:700;letter-spacing:-3px;line-height:.95;margin-bottom:18px}
+  .cover h1 em{font-family:"Caveat",cursive;font-style:normal;color:var(--bio);font-weight:500;letter-spacing:0}
+  .cover .sub{font-family:"Manrope",sans-serif;font-size:20px;color:var(--ink-soft);max-width:600px;margin:0 auto 40px;line-height:1.5}
+  .cover .tracks{display:flex;justify-content:center;gap:20px;margin-top:30px}
+  .cover .trk{padding:14px 22px;border:2.5px solid var(--ink);border-radius:14px;font-family:"Unbounded","Manrope",sans-serif;font-size:13px;font-weight:600;letter-spacing:1.2px;color:#fff;box-shadow:4px 4px 0 var(--ink)}
+  .cover .trk.bio{background:var(--bio)}
+  .cover .trk.en{background:var(--en)}
+  .cover .trk.zh{background:var(--zh)}
+  .toc{padding:40px 0;page-break-after:always}
+  .toc h2{font-family:"Unbounded","Manrope",sans-serif;font-size:42px;letter-spacing:-1px;margin-bottom:30px;font-weight:600}
+  .toc-row{display:grid;grid-template-columns:60px 1fr 60px;align-items:baseline;padding:14px 0;border-bottom:1.5px dashed var(--ink-soft);font-size:16px}
+  .toc-row .num{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--ink-soft);font-size:13px;letter-spacing:1px}
+  .toc-row .ti{font-family:"Manrope",sans-serif;font-weight:500}
+  .toc-row .ti em{font-family:"Caveat",cursive;font-style:normal;color:var(--bio)}
+  .toc-row .pg{font-family:"JetBrains Mono",monospace;color:var(--ink-soft);text-align:right}
+  .toc-row.bio .ti em{color:var(--bio)}
+  .toc-row.en .ti em{color:var(--en)}
+  .toc-row.zh .ti em{color:var(--zh)}
+  .section-divider{padding:80px 0 40px;text-align:center;page-break-before:always;page-break-after:always}
+  .section-divider .num{font-family:"Unbounded","Manrope",sans-serif;font-size:140px;font-weight:700;letter-spacing:-6px;line-height:1;color:var(--ink-soft);opacity:.25}
+  .section-divider h2{font-family:"Unbounded","Manrope",sans-serif;font-size:56px;font-weight:600;letter-spacing:-2px;margin-top:-50px}
+  .section-divider h2 em{font-family:"Caveat",cursive;font-style:normal;font-weight:500}
+  .section-divider .lead{font-family:"Manrope",sans-serif;font-size:17px;color:var(--ink-soft);max-width:520px;margin:24px auto 0;line-height:1.6}
+  .frame{border:2.5px solid var(--ink);border-radius:14px;background:var(--paper);box-shadow:5px 5px 0 var(--ink);margin:0 0 40px;page-break-inside:avoid;break-inside:avoid;overflow:hidden}
+  .frame .ftit{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:var(--ink);color:var(--paper);font-family:"Unbounded","Manrope",sans-serif;font-size:13px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase}
+  .frame .ftit .nm{font-family:"JetBrains Mono",monospace;color:#9EB6D4;font-size:11px}
+  .frame iframe{width:100%;border:0;display:block;background:var(--paper)}
+  .quote{font-family:"Caveat",cursive;font-size:36px;color:var(--ink);text-align:center;line-height:1.3;margin:60px 0;padding:0 40px}
+  .quote::before{content:"„";font-size:80px;color:var(--bio);line-height:0;margin-right:8px}
+  .quote::after{content:"“";font-size:80px;color:var(--bio);line-height:0;margin-left:8px}
+  @media print{
+    body{background:#fff}
+    .frame{box-shadow:none;border:1.5px solid #000;page-break-inside:auto}
+    .frame iframe{height:auto !important}
+    .compendium{padding:0;max-width:none}
+    .cover h1{font-size:64px}
+  }
+  .print-cta{position:fixed;top:20px;right:20px;background:var(--ink);color:var(--paper);padding:12px 18px;border:none;border-radius:99px;font-family:"Unbounded","Manrope",sans-serif;font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;box-shadow:3px 3px 0 var(--ink-soft);z-index:99}
+  @media print{.print-cta{display:none}}
+  @media (max-width:780px){
+    .compendium{padding:40px 20px}
+    .cover h1{font-size:56px}
+    .cover .tracks{flex-direction:column;align-items:center;gap:12px}
+    .toc-row{grid-template-columns:44px 1fr 44px;font-size:14px}
+    .section-divider h2{font-size:38px}
+  }
+  @media (max-width:480px){
+    .compendium{padding:24px 14px}
+    .cover h1{font-size:40px}
+    .print-cta{top:10px;right:10px;padding:8px 12px;font-size:10px}
+    .frame{border-radius:8px}
+  }
+</style>
+</head>
+<body>
+<div id="topbar-here" data-link-prefix="../"></div>
+<div class="lang-banner"></div>
+<div class="grain"></div>
+<button class="print-cta" onclick="window.print()">Распечатать всё</button>
+
+<div class="compendium">
+
+  <!-- COVER -->
+  <section class="cover">
+    <span class="stamp" data-i18n="ru">★ полный сборник материалов</span>
+    <span class="stamp" data-i18n="en">★ full materials compendium</span>
+    <h1 data-i18n="ru">Био-IT <em>5–6 кл.</em></h1>
+    <h1 data-i18n="en">Bio-IT <em>grades 5–6.</em></h1>
+    <p class="sub" data-i18n="ru">Три трека · 18 дней · смена 2026<br>биология · английский · китайский</p>
+    <p class="sub" data-i18n="en">Three tracks · 18 days · camp 2026<br>biology · English · Chinese</p>
+    <div class="tracks">
+      <div class="trk bio">🧬 БИО</div>
+      <div class="trk en">🚀 EN</div>
+      <div class="trk zh">🐉 ZH</div>
+    </div>
+    <p style="font-family:'Caveat',cursive;font-size:28px;color:var(--ink-soft);margin-top:60px" data-i18n="ru">— всё, что нужно для проведения смены, в одном файле —</p>
+    <p style="font-family:'Caveat',cursive;font-size:28px;color:var(--ink-soft);margin-top:60px" data-i18n="en">— everything you need to run the camp, in one file —</p>
+  </section>
+
+  <!-- TOC -->
+  <section class="toc">
+    <h2 data-i18n="ru">Содержание</h2>
+    <h2 data-i18n="en">Contents</h2>
+    <div class="toc-row"><span class="num">01</span><span class="ti">Поурочные планы · <em>18 дней</em></span><span class="pg">→ план</span></div>
+    <div class="toc-row"><span class="num">02</span><span class="ti">Словарь · <em>60 слов</em></span><span class="pg">→ слова</span></div>
+    <div class="toc-row"><span class="num">03</span><span class="ti">Песни и <em>речёвки</em></span><span class="pg">→ песни</span></div>
+    <div class="toc-row bio"><span class="num">04</span><span class="ti">🧬 ДНК-<em>браслет</em></span><span class="pg">→ био</span></div>
+    <div class="toc-row bio"><span class="num">05</span><span class="ti">🧬 Книга <em>открытий</em></span><span class="pg">→ био</span></div>
+    <div class="toc-row en"><span class="num">06</span><span class="ti">🚀 Helix-7 <em>миссии</em></span><span class="pg">→ EN</span></div>
+    <div class="toc-row zh"><span class="num">07</span><span class="ti">🐉 Tone <em>hunters</em></span><span class="pg">→ ZH</span></div>
+    <div class="toc-row zh"><span class="num">08</span><span class="ti">🐉 Семейное <em>древо</em> 家</span><span class="pg">→ ZH</span></div>
+    <div class="toc-row"><span class="num">09</span><span class="ti">Карта <em>наклеек</em> 18×3</span><span class="pg">→ группа</span></div>
+    <div class="toc-row"><span class="num">10</span><span class="ti">Письма <em>родителям</em></span><span class="pg">→ родители</span></div>
+    <div class="toc-row"><span class="num">11</span><span class="ti">Сертификаты · <em>дипломы</em></span><span class="pg">→ финал</span></div>
+    <div class="toc-row"><span class="num">12</span><span class="ti">Список <em>закупок</em></span><span class="pg">→ финал</span></div>
+  </section>
+
+  <p class="quote">Знание не наливают, как воду в стакан. Знание — это то, что ребёнок собрал сам, своими руками, из бусин, иероглифов и вопросов.</p>
+
+  <!-- 18 дней -->
+  <section class="section-divider"><div class="num">01–03</div><h2>18 дней <em>программы</em></h2><p class="lead">План каждого дня по трём окнам, словарь и песни — основа смены.</p></section>
+
+  <div class="frame"><div class="ftit"><span>01 · Поурочные планы</span><span class="nm">lesson-plans.html</span></div><iframe src="lesson-plans.html" style="height:1900px" loading="lazy"></iframe></div>
+  <div class="frame"><div class="ftit"><span>02 · Словарь 60 слов</span><span class="nm">vocabulary.html</span></div><iframe src="vocabulary.html" style="height:2400px" loading="lazy"></iframe></div>
+  <div class="frame"><div class="ftit"><span>03 · Песни и речёвки</span><span class="nm">songs-and-rhymes.html</span></div><iframe src="songs-and-rhymes.html" style="height:1700px" loading="lazy"></iframe></div>
+
+  <!-- БИО -->
+  <section class="section-divider" style="background:var(--bio-soft)"><div class="num" style="color:var(--bio);opacity:.4">04–05</div><h2 style="color:var(--bio)">🧬 Био-<em>трек</em></h2><p class="lead">Поделки и журнал. Через руки и иллюстрации — к ДНК и белкам.</p></section>
+
+  <div class="frame"><div class="ftit" style="background:var(--bio)"><span>04 · ДНК-браслет</span><span class="nm">dna-bracelet.html</span></div><iframe src="dna-bracelet.html" style="height:1900px" loading="lazy"></iframe></div>
+  <div class="frame"><div class="ftit" style="background:var(--bio)"><span>05 · Книга открытий</span><span class="nm">discovery-book.html</span></div><iframe src="discovery-book.html" style="height:2200px" loading="lazy"></iframe></div>
+
+  <!-- EN -->
+  <section class="section-divider" style="background:var(--en-soft)"><div class="num" style="color:var(--en);opacity:.4">06</div><h2 style="color:var(--en)">🚀 EN-<em>трек</em></h2><p class="lead">Английский как «бортовой язык» миссии Helix-7. Без перевода, через контекст.</p></section>
+
+  <div class="frame"><div class="ftit" style="background:var(--en)"><span>06 · Helix-7 миссии</span><span class="nm">helix-mini-mission-cards.html</span></div><iframe src="helix-mini-mission-cards.html" style="height:2200px" loading="lazy"></iframe></div>
+
+  <!-- ZH -->
+  <section class="section-divider" style="background:var(--zh-soft)"><div class="num" style="color:var(--zh);opacity:.4">07–08</div><h2 style="color:var(--zh)">🐉 ZH-<em>трек</em></h2><p class="lead">30 иероглифов через тоны и семью. Самая эмоционально-сильная часть смены.</p></section>
+
+  <div class="frame"><div class="ftit" style="background:var(--zh)"><span>07 · Tone hunters</span><span class="nm">tone-hunters-cards.html</span></div><iframe src="tone-hunters-cards.html" style="height:2200px" loading="lazy"></iframe></div>
+  <div class="frame"><div class="ftit" style="background:var(--zh)"><span>08 · Семейное древо 家</span><span class="nm">family-tree-poster.html</span></div><iframe src="family-tree-poster.html" style="height:1900px" loading="lazy"></iframe></div>
+
+  <!-- Группа + Родители -->
+  <section class="section-divider"><div class="num">09–10</div><h2>Группа &amp; <em>родители</em></h2><p class="lead">Прозрачность для всех. Карта наклеек на стене — родителям еженедельный дайджест.</p></section>
+
+  <div class="frame"><div class="ftit"><span>09 · Карта наклеек 18×3</span><span class="nm">sticker-chart.html</span></div><iframe src="sticker-chart.html" style="height:1500px" loading="lazy"></iframe></div>
+  <div class="frame"><div class="ftit"><span>10 · Письма родителям</span><span class="nm">parent-letters.html</span></div><iframe src="parent-letters.html" style="height:2400px" loading="lazy"></iframe></div>
+
+  <!-- Финал -->
+  <section class="section-divider" style="background:var(--cream)"><div class="num">11–12</div><h2>Финал &amp; <em>закупки</em></h2><p class="lead">День 18 — три сертификата. И заранее — смета 35 тыс. ₽ на 15 детей.</p></section>
+
+  <div class="frame"><div class="ftit"><span>11 · Сертификаты</span><span class="nm">certificates.html</span></div><iframe src="certificates.html" style="height:2200px" loading="lazy"></iframe></div>
+  <div class="frame"><div class="ftit"><span>12 · Закупочный лист</span><span class="nm">materials-list.html</span></div><iframe src="materials-list.html" style="height:2400px" loading="lazy"></iframe></div>
+
+  <!-- closing -->
+  <p class="quote" style="margin-top:80px">Спасибо, что доверили нам эти 18 дней.</p>
+
+  <footer style="text-align:center;padding:40px 0 60px;border-top:1.5px dashed var(--ink-soft);margin-top:60px">
+    <div style="font-family:'Unbounded','Manrope',sans-serif;font-size:14px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--ink)">Powered by ©BioIntellekt</div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-soft);margin-top:8px">Био-IT смена 2026 · 5–6 классы · 18 дней × 3 трека</div>
+    <div style="font-family:'Caveat',cursive;font-size:24px;color:var(--bio);margin-top:14px">— до новых открытий ✦</div>
+  </footer>
+
+</div>
+<script src="shared.js"></script>
+</body>
+</html>

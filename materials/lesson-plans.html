@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Поурочные планы 18 дней · Био-IT 5–6 кл · EN+ZH</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Caveat:wght@400..700&family=Noto+Sans+SC:wght@400;600;700&display=swap&subset=cyrillic,cyrillic-ext,latin,latin-ext" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+  .schedule{border:2.5px solid var(--ink);border-radius:18px;background:var(--paper);overflow:hidden;box-shadow:5px 5px 0 var(--ink);margin-bottom:32px}
+  .sch-h{background:var(--ink);color:var(--cream);padding:14px 22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+  .sch-h h3{font-family:"Unbounded","Manrope",sans-serif;font-size:20px;font-weight:500}
+  .sch-h span{font-family:"Caveat",cursive;font-size:18px;color:var(--sun)}
+  .sch-row{display:grid;grid-template-columns:120px 90px 1fr;gap:14px;padding:11px 22px;border-bottom:1.5px dashed rgba(31,45,61,.18);align-items:start}
+  .sch-row:last-child{border-bottom:none}
+  .sch-time{font-family:"Unbounded","Manrope",sans-serif;font-weight:600;font-size:13.5px;color:var(--teal)}
+  .sch-tr{font-size:9.5px;letter-spacing:1.2px;font-weight:700;text-transform:uppercase;color:#fff;padding:3px 7px;border-radius:99px;text-align:center;align-self:start;display:inline-block}
+  .sch-tr.bio{background:var(--bio)}
+  .sch-tr.en{background:var(--en)}
+  .sch-tr.zh{background:var(--zh)}
+  .sch-tr.all{background:var(--ink)}
+  .sch-name{font-weight:700;font-size:13px;margin-bottom:2px}
+  .sch-desc{font-size:12px;color:var(--ink-soft);line-height:1.45}
+  @media (max-width:780px){
+    .main{padding:20px 16px 80px}
+    .sch-row{grid-template-columns:90px 60px 1fr;gap:8px;padding:10px 14px}
+    .sch-h h3{font-size:16px}
+  }
+  @media (max-width:480px){
+    .sch-row{grid-template-columns:1fr;gap:4px;padding:10px 12px}
+    .sch-time{font-size:11px}
+    .print-btn{position:static;margin-bottom:20px;width:100%}
+  }
+</style>
+</head>
+<body>
+<div id="topbar-here" data-link-prefix="../"></div>
+<div class="lang-banner"></div>
+<div class="grain"></div>
+<div class="hub">
+  <div id="sidebar-here" data-active="lesson-plans.html"></div>
+  <main class="main">
+    <button class="print-btn" onclick="printPage()">Распечатать / Print</button>
+
+    <span class="page-eyebrow" data-i18n="ru">★ 18 дней · 3 трека</span>
+    <span class="page-eyebrow" data-i18n="en">★ 18 days · 3 tracks</span>
+    <h1 class="page-title" data-i18n="ru">Поурочные планы — <em>день за днём</em>.</h1>
+    <h1 class="page-title" data-i18n="en">Lesson Plans — <em>day by day</em>.</h1>
+    <p class="page-tag" data-i18n="ru">4 модуля × 4–5 дней. У каждого дня — три параллельных мини-плана: биология (180 мин), английский (45 мин) и китайский (45 мин). Цвет блока = цвет трека. Можно печатать как одним PDF, так и отдельными карточками на каждый день.</p>
+    <p class="page-tag" data-i18n="en">4 modules × 4–5 days. Each day has three parallel mini-plans: biology (180 min), English (45 min) and Chinese (45 min). Block colour = track colour. Print as one PDF or as individual daily cards.</p>
+
+    <h2 class="sec" data-i18n="ru">Ритм <em>обычного</em> дня</h2>
+    <h2 class="sec" data-i18n="en">A typical <em>day's</em> rhythm</h2>
+    <div class="schedule">
+      <div class="sch-h">
+        <h3 data-i18n="ru">Понедельник — пятница, 9:30–13:30</h3>
+        <h3 data-i18n="en">Monday – Friday, 9:30–13:30</h3>
+        <span data-i18n="ru">~ 4 часа в день, 3 трека ~</span>
+        <span data-i18n="en">~ 4 hours a day, 3 tracks ~</span>
+      </div>
+      <div class="sch-row"><div class="sch-time">9:30–9:45</div><div class="sch-tr all" data-i18n="ru">общее</div><div class="sch-tr all" data-i18n="en">all</div><div><div class="sch-name" data-i18n="ru">Открытие журнала, «вопрос дня», тональная разминка ZH</div><div class="sch-name" data-i18n="en">Open journal, "question of the day", ZH tone warm-up</div><div class="sch-desc" data-i18n="ru">15 мин: дети открывают журнал, пишут дату; 3 мин разминки тонами через тело (mā má mǎ mà).</div><div class="sch-desc" data-i18n="en">15 min: children open journals and write the date; 3 min body-tone warm-up (mā má mǎ mà).</div></div></div>
+      <div class="sch-row"><div class="sch-time">9:45–10:30</div><div class="sch-tr bio" data-i18n="ru">био 1</div><div class="sch-tr bio" data-i18n="en">bio 1</div><div><div class="sch-name" data-i18n="ru">Утренний концепт</div><div class="sch-name" data-i18n="en">Morning concept</div><div class="sch-desc" data-i18n="ru">25 мин у доски + 20 мин обсуждение. Один концепт. Без экранов у детей.</div><div class="sch-desc" data-i18n="en">25 min at the board + 20 min discussion. One concept. No screens for children.</div></div></div>
+      <div class="sch-row"><div class="sch-time">10:30–11:15</div><div class="sch-tr en">EN</div><div><div class="sch-name">English window — Helix-7</div><div class="sch-desc" data-i18n="ru">Две подгруппы (A2 и B1) параллельно в одном пространстве. Sentence frames + ролевая.</div><div class="sch-desc" data-i18n="en">Two subgroups (A2 and B1) running in parallel. Sentence frames + role-play.</div></div></div>
+      <div class="sch-row"><div class="sch-time">11:15–11:35</div><div class="sch-tr all" data-i18n="ru">перерыв</div><div class="sch-tr all" data-i18n="en">break</div><div><div class="sch-name" data-i18n="ru">Двор + Tone Hunters</div><div class="sch-name" data-i18n="en">Outdoor break + Tone Hunters</div><div class="sch-desc" data-i18n="ru">Подвижность; правильно сказанная китайская фраза вне урока — наклейка.</div><div class="sch-desc" data-i18n="en">Movement break; a correct Chinese phrase outside class earns a sticker.</div></div></div>
+      <div class="sch-row"><div class="sch-time">11:35–12:30</div><div class="sch-tr bio" data-i18n="ru">био 2</div><div class="sch-tr bio" data-i18n="en">bio 2</div><div><div class="sch-name" data-i18n="ru">Лаборатория + код</div><div class="sch-name" data-i18n="en">Lab + code</div><div class="sch-desc" data-i18n="ru">Парная работа за ноутбуком: Replit, NCBI, BLAST. Преподаватель ходит между парами.</div><div class="sch-desc" data-i18n="en">Pair work at laptops: Replit, NCBI, BLAST. Teacher circulates between pairs.</div></div></div>
+      <div class="sch-row"><div class="sch-time">12:30–13:15</div><div class="sch-tr all" data-i18n="ru">обед</div><div class="sch-tr all" data-i18n="en">lunch</div><div><div class="sch-name" data-i18n="ru">«Стол биологов»</div><div class="sch-name" data-i18n="en">"Biologists' table"</div><div class="sch-desc" data-i18n="ru">Один научный факт за столом, без экранов.</div><div class="sch-desc" data-i18n="en">One science fact at the table, no screens.</div></div></div>
+      <div class="sch-row"><div class="sch-time">13:15–14:00</div><div class="sch-tr zh">ZH</div><div><div class="sch-name" data-i18n="ru">Китайское «окно» 我和我的家</div><div class="sch-name" data-i18n="en">Chinese window 我和我的家</div><div class="sch-desc" data-i18n="ru">Только пиньинь + 5 ключевых иероглифов. Игры, песенки, ролевые сценки.</div><div class="sch-desc" data-i18n="en">Pinyin only + 5 key characters. Games, songs, short role-plays.</div></div></div>
+      <div class="sch-row"><div class="sch-time">14:00–14:30</div><div class="sch-tr all" data-i18n="ru">закрытие</div><div class="sch-tr all" data-i18n="en">closing</div><div><div class="sch-name" data-i18n="ru">Журнал, рефлексия, «Солнышко»</div><div class="sch-name" data-i18n="en">Journal, reflection, "Sunshine"</div><div class="sch-desc" data-i18n="ru">10 мин: что понял, что осталось непонятно. Подпись преподавателя в журнале.</div><div class="sch-desc" data-i18n="en">10 min: what I understood, what's still unclear. Teacher signs the journal.</div></div></div>
+    </div>
+
+    <!-- MODULE 1 -->
+    <div class="mod-head"><span class="mod-num">01</span><span class="mod-title" data-i18n="ru">Молекула жизни · Сигнал · Я</span><span class="mod-title" data-i18n="en">Molecule of life · Signal · Me</span><span class="mod-sub" data-i18n="ru">Дни 1–5</span><span class="mod-sub" data-i18n="en">Days 1–5</span></div>
+
+    <div class="tri-day">
+      <div class="tri-day-h"><span class="dh-num" data-i18n="ru">День 01</span><span class="dh-num" data-i18n="en">Day 01</span><span class="dh-title" data-i18n="ru">Кто такой биоинформатик?</span><span class="dh-title" data-i18n="en">What is a bioinformatician?</span><span class="dh-date" data-i18n="ru">пн · 01.06</span><span class="dh-date" data-i18n="en">Mon · 01.06</span></div>
+      <div class="tri-body">
+        <div class="tri-cell bio"><span class="tc-tag" data-i18n="ru">БИО</span><span class="tc-tag" data-i18n="en">BIO</span><span class="tc-min">180 min</span>
+          <h5 data-i18n="ru">ДНК — последовательность из 4 букв</h5><h5 data-i18n="en">DNA — a 4-letter sequence</h5>
+          <div class="vocab-row"><span class="vocab-chip bio">DNA</span><span class="vocab-chip bio">cell</span><span class="vocab-chip bio">genome</span></div>
+          <ul data-i18n="ru"><li>Знакомство, договорённости, журнал</li><li>Полоска FASTA — у всех своя</li><li>Replit-аккаунты, первый <code>print("Hello, biologist!")</code></li><li>Артефакт: первая запись в журнале</li></ul>
+          <ul data-i18n="en"><li>Introductions, agreements, journal</li><li>Personal FASTA strip for each child</li><li>Replit accounts, first <code>print("Hello, biologist!")</code></li><li>Artefact: first journal entry</li></ul>
+        </div>
+        <div class="tri-cell en"><span class="tc-tag">EN</span><span class="tc-min">45 min</span>
+          <h5>Helix-7 boarding</h5>
+          <span class="frase">My name is…</span><span class="frase">My role is…</span>
+          <ul data-i18n="ru"><li>Глава 1 «бортжурнала»</li><li>Знакомство экипажа: A2 — sentence frames; B1 — свободное</li><li>Артефакт: ID-бейдж экипажа</li></ul>
+          <ul data-i18n="en"><li>Ship's log Chapter 1</li><li>Crew introductions: A2 — sentence frames; B1 — free speech</li><li>Artefact: crew ID badge</li></ul>
+        </div>
+        <div class="tri-cell zh"><span class="tc-tag">ZH</span><span class="tc-min">45 min</span>
+          <h5>你好 · 我叫…</h5>
+          <span class="frase"><span class="hanzi">你好</span> <span class="pinyin">nǐ hǎo</span></span>
+          <span class="frase"><span class="hanzi">我</span> <span class="pinyin">wǒ</span></span>
+          <ul data-i18n="ru"><li>4 тона через жесты (хлопки, наклоны)</li><li>Старт мета-игры «Tone Hunters»</li><li>Артефакт: бейдж с именем на пиньине</li></ul>
+          <ul data-i18n="en"><li>4 tones via body gestures (claps, tilts)</li><li>Start of meta-game "Tone Hunters"</li><li>Artefact: pinyin name badge</li></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="tri-day">
+      <div class="tri-day-h"><span class="dh-num" data-i18n="ru">День 02</span><span class="dh-num" data-i18n="en">Day 02</span><span class="dh-title" data-i18n="ru">A·T·G·C — алфавит ДНК</span><span class="dh-title" data-i18n="en">A·T·G·C — the DNA alphabet</span><span class="dh-date" data-i18n="ru">вт · 02.06</span><span class="dh-date" data-i18n="en">Tue · 02.06</span></div>
+      <div class="tri-body">
+        <div class="tri-cell bio"><span class="tc-tag" data-i18n="ru">БИО</span><span class="tc-tag" data-i18n="en">BIO</span><span class="tc-min">180 min</span>
+          <h5 data-i18n="ru">Правило комплементарности</h5><h5 data-i18n="en">The complementarity rule</h5>
+          <div class="vocab-row"><span class="vocab-chip bio">nucleotide</span><span class="vocab-chip bio">base pair</span></div>
+          <ul data-i18n="ru"><li>Игра <b>Base Pair Snap</b> (3 раунда)</li><li>Скрипт <code>complement(seq)</code></li><li>Артефакт: фото пары + код в Replit</li></ul>
+          <ul data-i18n="en"><li>Game: <b>Base Pair Snap</b> (3 rounds)</li><li>Script <code>complement(seq)</code></li><li>Artefact: photo of the pair + Replit code</li></ul>
+        </div>
+        <div class="tri-cell en"><span class="tc-tag">EN</span><span class="tc-min">45 min</span>
+          <h5>The ship Helix-7</h5>
+          <span class="frase">There is/are…</span>
+          <ul data-i18n="ru"><li>Описание корабля: bridge, lab, engine room</li><li>A2 — рисуют, подписывают; B1 — пишут абзац</li></ul>
+          <ul data-i18n="en"><li>Describing the ship: bridge, lab, engine room</li><li>A2 — draw and label; B1 — write a paragraph</li></ul>
+        </div>
+        <div class="tri-cell zh"><span class="tc-tag">ZH</span><span class="tc-min">45 min</span>
+          <h5>你叫什么名字?</h5>
+          <span class="frase"><span class="pinyin">nǐ jiào shén me míng zi?</span></span>
+          <ul data-i18n="ru"><li>Диалог-знакомство в парах</li><li>Иероглиф дня: <span class="hanzi" style="font-size:24px">我</span> wǒ</li></ul>
+          <ul data-i18n="en"><li>Introduction dialogue in pairs</li><li>Character of the day: <span class="hanzi" style="font-size:24px">我</span> wǒ</li></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="tri-day">
+      <div class="tri-day-h"><span class="dh-num" data-i18n="ru">День 03</span><span class="dh-num" data-i18n="en">Day 03</span><span class="dh-title" data-i18n="ru">Двойная спираль</span><span class="dh-title" data-i18n="en">The double helix</span><span class="dh-date" data-i18n="ru">ср · 03.06</span><span class="dh-date" data-i18n="en">Wed · 03.06</span></div>
+      <div class="tri-body">
+        <div class="tri-cell bio"><span class="tc-tag" data-i18n="ru">БИО</span><span class="tc-tag" data-i18n="en">BIO</span><span class="tc-min">180 min</span>
+          <h5>reverse_complement</h5>
+          <ul data-i18n="ru"><li>Бумажная двойная спираль из полосок</li><li><code>reverse_complement(seq)</code></li><li>Артефакт: спираль 30 см на стену</li></ul>
+          <ul data-i18n="en"><li>Paper double helix from strips</li><li><code>reverse_complement(seq)</code></li><li>Artefact: 30 cm helix for the wall</li></ul>
+        </div>
+        <div class="tri-cell en"><span class="tc-tag">EN</span><span class="tc-min">45 min</span>
+          <h5>Receiving the signal</h5>
+          <span class="frase">signal lost</span><span class="frase">channel open</span>
+          <ul data-i18n="ru"><li>Чтение фрагмента бортжурнала</li><li>Аудио-задание: shadow the captain</li></ul>
+          <ul data-i18n="en"><li>Reading a ship's log extract</li><li>Audio task: shadow the captain</li></ul>
+        </div>
+        <div class="tri-cell zh"><span class="tc-tag">ZH</span><span class="tc-min">45 min</span>
+          <h5>1–10</h5>
+          <span class="frase"><span class="pinyin">yī èr sān sì wǔ</span></span>
+          <ul data-i18n="ru"><li>Песенка чисел с жестами</li><li>Иероглиф дня: <span class="hanzi" style="font-size:24px">你</span> nǐ</li></ul>
+          <ul data-i18n="en"><li>Numbers song with gestures</li><li>Character of the day: <span class="hanzi" style="font-size:24px">你</span> nǐ</li></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="tri-day">
+      <div class="tri-day-h"><span class="dh-num" data-i18n="ru">День 04</span><span class="dh-num" data-i18n="en">Day 04</span><span class="dh-title">GC-content</span><span class="dh-date" data-i18n="ru">чт · 04.06</span><span class="dh-date" data-i18n="en">Thu · 04.06</span></div>
+      <div class="tri-body">
+        <div class="tri-cell bio"><span class="tc-tag" data-i18n="ru">БИО</span><span class="tc-tag" data-i18n="en">BIO</span><span class="tc-min">180 min</span>
+          <h5>gc(seq)</h5>
+          <ul data-i18n="ru"><li>GC% вручную на полоске</li><li>Кейс: горячий источник, термофилы</li><li>Скрипт <code>gc(seq)</code></li></ul>
+          <ul data-i18n="en"><li>GC% by hand on a strip</li><li>Case: hot spring, thermophiles</li><li>Script <code>gc(seq)</code></li></ul>
+        </div>
+        <div class="tri-cell en"><span class="tc-tag">EN</span><span class="tc-min">45 min</span>
+          <h5>On the bridge</h5>
+          <ul data-i18n="ru"><li>Ролевая «приём сигнала»</li><li>A2 — реплики по карточкам; B1 — импровизация</li></ul>
+          <ul data-i18n="en"><li>Role-play "receiving the signal"</li><li>A2 — card prompts; B1 — improvisation</li></ul>
+        </div>
+        <div class="tri-cell zh"><span class="tc-tag">ZH</span><span class="tc-min">45 min</span>
+          <h5 data-i18n="ru">Name Dominoes (старт)</h5><h5 data-i18n="en">Name Dominoes (start)</h5>
+          <ul data-i18n="ru"><li>Карточки-домино с именами и тонами</li><li>Иероглиф дня: <span class="hanzi" style="font-size:24px">好</span> hǎo</li></ul>
+          <ul data-i18n="en"><li>Domino cards with names and tones</li><li>Character of the day: <span class="hanzi" style="font-size:24px">好</span> hǎo</li></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="tri-day">
+      <div class="tri-day-h"><span class="dh-num" data-i18n="ru">День 05 ★</span><span class="dh-num" data-i18n="en">Day 05 ★</span><span class="dh-title" data-i18n="ru">Транскрипция · Decode the Signal · карточка имени</span><span class="dh-title" data-i18n="en">Transcription · Decode the Signal · name card</span><span class="dh-date" data-i18n="ru">пт · 05.06 · миссия</span><span class="dh-date" data-i18n="en">Fri · 05.06 · mission</span></div>
+      <div class="tri-body">
+        <div class="tri-cell bio"><span class="tc-tag" data-i18n="ru">БИО</span><span class="tc-tag" data-i18n="en">BIO</span><span class="tc-min">180 min</span>
+          <h5>transcribe(dna)</h5>
+          <ul data-i18n="ru"><li>ДНК → РНК на полоске</li><li>Скрипт <code>transcribe(dna)</code></li><li>Что меняется: T → U</li></ul>
+          <ul data-i18n="en"><li>DNA → RNA on a strip</li><li>Script <code>transcribe(dna)</code></li><li>What changes: T → U</li></ul>
+        </div>
+        <div class="tri-cell en"><span class="tc-tag">EN</span><span class="tc-min">45 min</span>
+          <h5>★ Decode the Signal</h5>
+          <ul data-i18n="ru"><li>Эскейп-рум: 4 станции с подсказкой</li><li>Две подгруппы соревнуются</li><li>Артефакт: расшифрованное послание</li></ul>
+          <ul data-i18n="en"><li>Escape-room: 4 stations with clues</li><li>Two subgroups compete</li><li>Artefact: decoded message</li></ul>
+        </div>
+        <div class="tri-cell zh"><span class="tc-tag">ZH</span><span class="tc-min">45 min</span>
+          <h5 data-i18n="ru">★ Финал 1-й недели</h5><h5 data-i18n="en">★ Week 1 finale</h5>
+          <ul data-i18n="ru"><li>Карточка имени с тонами</li><li>Партии Name Dominoes</li><li>Артефакт: ламинированная именная карточка</li></ul>
+          <ul data-i18n="en"><li>Name card with tone marks</li><li>Name Dominoes rounds</li><li>Artefact: laminated name card</li></ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODULE 2 -->
+    <div class="mod-head"><span class="mod-num">02</span><span class="mod-title" data-i18n="ru">ДНК → белок · Планета · Семья</span><span class="mod-title" data-i18n="en">DNA → protein · Planet · Family</span><span class="mod-sub" data-i18n="ru">Дни 6–10</span><span class="mod-sub" data-i18n="en">Days 6–10</span></div>
+
+    <div class="tri-day">
+      <div class="tri-day-h"><span class="dh-num" data-i18n="ru">День 06</span><span class="dh-num" data-i18n="en">Day 06</span><span class="dh-title" data-i18n="ru">Кодоны · посадка · 我家</span><span class="dh-title" data-i18n="en">Codons · landing · 我家</span><span class="dh-date" data-i18n="ru">пн · 08.06</span><span class="dh-date" data-i18n="en">Mon · 08.06</span></div>
+      <div class="tri-body">
+        <div class="tri-cell bio"><span class="tc-tag" data-i18n="ru">БИО</span><span class="tc-tag" data-i18n="en">BIO</span><span class="tc-min">180 min</span>
+          <h5>translate(rna)</h5>
+          <ul data-i18n="ru"><li>Игра <b>Codon Relay</b></li><li>Таблица генетического кода</li><li>Скрипт <code>translate(rna)</code></li></ul>
+          <ul data-i18n="en"><li>Game: <b>Codon Relay</b></li><li>The genetic code table</li><li>Script <code>translate(rna)</code></li></ul>
+        </div>
+        <div class="tri-cell en"><span class="tc-tag">EN</span><span class="tc-min">45 min</span>
+          <h5>Landing on the planet</h5>
+          <ul data-i18n="ru"><li>Глава 2 бортжурнала</li><li>Описание поверхности (rocky, foggy, warm)</li></ul>
+          <ul data-i18n="en"><li>Ship's log Chapter 2</li><li>Describing the surface (rocky, foggy, warm)</li></ul>
+        </div>
+        <div class="tri-cell zh"><span class="tc-tag">ZH</span><span class="tc-min">45 min</span>
+          <h5>爸爸 妈妈 哥哥 妹妹</h5>
+          <span class="frase"><span class="pinyin">bà ba · mā ma</span></span>
+          <ul data-i18n="ru"><li>«Семейное Бинго»</li><li>Иероглиф дня: <span class="hanzi" style="font-size:24px">家</span> jiā</li></ul>
+          <ul data-i18n="en"><li>"Family Bingo"</li><li>Character of the day: <span class="hanzi" style="font-size:24px">家</span> jiā</li></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="tri-day">
+      <div class="tri-day-h"><span class="dh-num" data-i18n="ru">День 07</span><span class="dh-num" data-i18n="en">Day 07</span><span class="dh-title" data-i18n="ru">Старт-стоп · погода · 我有…</span><span class="dh-title" data-i18n="en">Start-stop · weather · 我有…</span><span class="dh-date" data-i18n="ru">вт · 09.06</span><span class="dh-date" data-i18n="en">Tue · 09.06</span></div>
+      <div class="tri-body">
+        <div class="tri-cell bio"><span class="tc-tag" data-i18n="ru">БИО</span><span class="tc-tag" data-i18n="en">BIO</span><span class="tc-min">180 min</span>
+          <h5 data-i18n="ru">Поиск ORF</h5><h5 data-i18n="en">Finding ORFs</h5>
+          <ul data-i18n="ru"><li>Старт ATG, стоп TAA/TAG/TGA</li><li>Кейс: инсулин человека</li></ul>
+          <ul data-i18n="en"><li>Start ATG, stop TAA/TAG/TGA</li><li>Case: human insulin</li></ul>
+        </div>
+        <div class="tri-cell en"><span class="tc-tag">EN</span><span class="tc-min">45 min</span>
+          <h5>Weather and terrain</h5>
+          <span class="frase">It's hot. There are…</span>
+          <ul data-i18n="ru"><li>Лексика погоды и рельефа</li></ul>
+          <ul data-i18n="en"><li>Weather and landscape vocabulary</li></ul>
+        </div>
+        <div class="tri-cell zh"><span class="tc-tag">ZH</span><span class="tc-min">45 min</span>
+          <h5>我有…</h5>
+          <span class="frase"><span class="pinyin">wǒ yǒu</span></span>
+          <ul data-i18n="ru"><li>«У меня есть» — короткие диалоги</li><li>Иероглиф дня: <span class="hanzi" style="font-size:24px">人</span> rén</li></ul>
+          <ul data-i18n="en"><li>"I have" — short dialogues</li><li>Character of the day: <span class="hanzi" style="font-size:24px">人</span> rén</li></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="tri-day">
+      <div class="tri-day-h"><span class="dh-num" data-i18n="ru">День 08</span><span class="dh-num" data-i18n="en">Day 08</span><span class="dh-title" data-i18n="ru">Мутации · гипотезы · возраст</span><span class="dh-title" data-i18n="en">Mutations · hypotheses · age</span><span class="dh-date" data-i18n="ru">ср · 10.06</span><span class="dh-date" data-i18n="en">Wed · 10.06</span></div>
+      <div class="tri-body">
+        <div class="tri-cell bio"><span class="tc-tag" data-i18n="ru">БИО</span><span class="tc-tag" data-i18n="en">BIO</span><span class="tc-min">180 min</span>
+          <h5>Typo Hunt + HBB</h5>
+          <ul data-i18n="ru"><li>Игра <b>Typo Hunt</b> (поиск SNP)</li><li>Кейс HBB (серповидная анемия)</li><li><code>find_diff(s1, s2)</code></li></ul>
+          <ul data-i18n="en"><li>Game: <b>Typo Hunt</b> (find the SNP)</li><li>Case: HBB (sickle-cell anaemia)</li><li><code>find_diff(s1, s2)</code></li></ul>
+        </div>
+        <div class="tri-cell en"><span class="tc-tag">EN</span><span class="tc-min">45 min</span>
+          <h5>Hypotheses about creatures</h5>
+          <span class="frase">I think… because…</span>
+          <ul data-i18n="ru"><li>Описание неизвестных существ</li></ul>
+          <ul data-i18n="en"><li>Describing unknown creatures</li></ul>
+        </div>
+        <div class="tri-cell zh"><span class="tc-tag">ZH</span><span class="tc-min">45 min</span>
+          <h5>你几岁?</h5>
+          <span class="frase"><span class="pinyin">nǐ jǐ suì? · wǒ shí èr suì</span></span>
+          <ul data-i18n="ru"><li>«Возрастные салочки» во дворе</li></ul>
+          <ul data-i18n="en"><li>"Age tag" game outdoors</li></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="tri-day">
+      <div class="tri-day-h"><span class="dh-num" data-i18n="ru">День 09</span><span class="dh-num" data-i18n="en">Day 09</span><span class="dh-title" data-i18n="ru">Мини-проект «Мой ген» · разведка · семейное дерево</span><span class="dh-title" data-i18n="en">Mini-project "My gene" · scouting · family tree</span><span class="dh-date" data-i18n="ru">чт · 11.06</span><span class="dh-date" data-i18n="en">Thu · 11.06</span></div>
+      <div class="tri-body">
+        <div class="tri-cell bio"><span class="tc-tag" data-i18n="ru">БИО</span><span class="tc-tag" data-i18n="en">BIO</span><span class="tc-min">180 min</span>
+          <h5 data-i18n="ru">Выбор гена</h5><h5 data-i18n="en">Choosing a gene</h5>
+          <ul data-i18n="ru"><li>На выбор: GFP, инсулин, кератин, лактаза, HBB</li><li>FASTA с NCBI, прогон собственных скриптов</li></ul>
+          <ul data-i18n="en"><li>Options: GFP, insulin, keratin, lactase, HBB</li><li>FASTA from NCBI, run personal scripts</li></ul>
+        </div>
+        <div class="tri-cell en"><span class="tc-tag">EN</span><span class="tc-min">45 min</span>
+          <h5>First exploration</h5>
+          <ul data-i18n="ru"><li>Info-gap в парах: половинки карты</li></ul>
+          <ul data-i18n="en"><li>Info-gap in pairs: half-maps</li></ul>
+        </div>
+        <div class="tri-cell zh"><span class="tc-tag">ZH</span><span class="tc-min">45 min</span>
+          <h5>我家有四个人</h5>
+          <span class="frase"><span class="pinyin">wǒ jiā yǒu sì gè rén</span></span>
+          <ul data-i18n="ru"><li>Старт A3-постера семейного дерева</li></ul>
+          <ul data-i18n="en"><li>Start the A3 family tree poster</li></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="tri-day">
+      <div class="tri-day-h"><span class="dh-num" data-i18n="ru">День 10 ★</span><span class="dh-num" data-i18n="en">Day 10 ★</span><span class="dh-title" data-i18n="ru">Выравнивание · Map the Planet · постер семьи</span><span class="dh-title" data-i18n="en">Alignment · Map the Planet · family poster</span><span class="dh-date" data-i18n="ru">пн · 15.06 · миссия</span><span class="dh-date" data-i18n="en">Mon · 15.06 · mission</span></div>
+      <div class="tri-body">
+        <div class="tri-cell bio"><span class="tc-tag" data-i18n="ru">БИО</span><span class="tc-tag" data-i18n="en">BIO</span><span class="tc-min">180 min</span>
+          <h5>identity(s1, s2)</h5>
+          <ul data-i18n="ru"><li>Выравнивание двух последовательностей</li><li>Таблица сходства 5×5 видов</li></ul>
+          <ul data-i18n="en"><li>Aligning two sequences</li><li>5×5 species similarity table</li></ul>
+        </div>
+        <div class="tri-cell en"><span class="tc-tag">EN</span><span class="tc-min">45 min</span>
+          <h5>★ Map the Planet</h5>
+          <ul data-i18n="ru"><li>Info-gap: половинки карты</li><li>Мост — английский</li></ul>
+          <ul data-i18n="en"><li>Info-gap: half-maps</li><li>Bridge language — English</li></ul>
+        </div>
+        <div class="tri-cell zh"><span class="tc-tag">ZH</span><span class="tc-min">45 min</span>
+          <h5 data-i18n="ru">★ Финал 2-й недели</h5><h5 data-i18n="en">★ Week 2 finale</h5>
+          <ul data-i18n="ru"><li>Презентация постера в парах</li><li>Иероглиф дня: <span class="hanzi" style="font-size:24px">爸</span> bà</li></ul>
+          <ul data-i18n="en"><li>Poster presentation in pairs</li><li>Character of the day: <span class="hanzi" style="font-size:24px">爸</span> bà</li></ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODULE 3 -->
+    <div class="mod-head"><span class="mod-num">03</span><span class="mod-title" data-i18n="ru">Сравнение · Вид · Мой мир</span><span class="mod-title" data-i18n="en">Comparison · Species · My world</span><span class="mod-sub" data-i18n="ru">Дни 11–13</span><span class="mod-sub" data-i18n="en">Days 11–13</span></div>
+
+    <div class="tri-day">
+      <div class="tri-day-h"><span class="dh-num" data-i18n="ru">День 11</span><span class="dh-num" data-i18n="en">Day 11</span><span class="dh-title" data-i18n="ru">Древо жизни · части тела · 我喜欢</span><span class="dh-title" data-i18n="en">Tree of life · body parts · 我喜欢</span><span class="dh-date" data-i18n="ru">вт · 16.06</span><span class="dh-date" data-i18n="en">Tue · 16.06</span></div>
+      <div class="tri-body">
+        <div class="tri-cell bio"><span class="tc-tag" data-i18n="ru">БИО</span><span class="tc-tag" data-i18n="en">BIO</span><span class="tc-min">180 min</span>
+          <h5>UPGMA</h5>
+          <ul data-i18n="ru"><li>A3-дерево из 5 видов</li><li>Связь сходства и родства</li></ul>
+          <ul data-i18n="en"><li>A3 tree of 5 species</li><li>Linking similarity to relatedness</li></ul>
+        </div>
+        <div class="tri-cell en"><span class="tc-tag">EN</span><span class="tc-min">45 min</span>
+          <h5>The species — meeting</h5>
+          <ul data-i18n="ru"><li>Глава 3 бортжурнала</li><li>Лексика частей тела (head, eye, tentacle)</li></ul>
+          <ul data-i18n="en"><li>Ship's log Chapter 3</li><li>Body-part vocabulary (head, eye, tentacle)</li></ul>
+        </div>
+        <div class="tri-cell zh"><span class="tc-tag">ZH</span><span class="tc-min">45 min</span>
+          <h5>我喜欢…</h5>
+          <span class="frase"><span class="pinyin">wǒ xǐ huan</span></span>
+          <ul data-i18n="ru"><li>Старт темы «Мой мир»</li><li>Иероглиф дня: <span class="hanzi" style="font-size:24px">妈</span> mā</li></ul>
+          <ul data-i18n="en"><li>Start of "My World" theme</li><li>Character of the day: <span class="hanzi" style="font-size:24px">妈</span> mā</li></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="tri-day">
+      <div class="tri-day-h"><span class="dh-num" data-i18n="ru">День 12</span><span class="dh-num" data-i18n="en">Day 12</span><span class="dh-title" data-i18n="ru">BLAST · alien report · чувства</span><span class="dh-title" data-i18n="en">BLAST · alien report · feelings</span><span class="dh-date" data-i18n="ru">ср · 17.06</span><span class="dh-date" data-i18n="en">Wed · 17.06</span></div>
+      <div class="tri-body">
+        <div class="tri-cell bio"><span class="tc-tag" data-i18n="ru">БИО</span><span class="tc-tag" data-i18n="en">BIO</span><span class="tc-min">180 min</span>
+          <h5>BLAST + Mystery Sequence</h5>
+          <ul data-i18n="ru"><li>BLAST собственного гена</li><li>Игра <b>Mystery Sequence</b></li></ul>
+          <ul data-i18n="en"><li>BLAST on personal gene</li><li>Game: <b>Mystery Sequence</b></li></ul>
+        </div>
+        <div class="tri-cell en"><span class="tc-tag">EN</span><span class="tc-min">45 min</span>
+          <h5>Species report</h5>
+          <ul data-i18n="ru"><li>Групповое письмо «отчёт о виде»</li></ul>
+          <ul data-i18n="en"><li>Group writing: "species report"</li></ul>
+        </div>
+        <div class="tri-cell zh"><span class="tc-tag">ZH</span><span class="tc-min">45 min</span>
+          <h5>很开心 / 累 / 饿</h5>
+          <span class="frase"><span class="pinyin">wǒ hěn kāi xīn</span></span>
+          <ul data-i18n="ru"><li>Эмоции — пиньинь + жесты</li></ul>
+          <ul data-i18n="en"><li>Emotions — pinyin + gestures</li></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="tri-day">
+      <div class="tri-day-h"><span class="dh-num" data-i18n="ru">День 13 ★</span><span class="dh-num" data-i18n="en">Day 13 ★</span><span class="dh-title" data-i18n="ru">Опасная последовательность · Alien Interview · тональное караоке</span><span class="dh-title" data-i18n="en">Dangerous sequence · Alien Interview · tone karaoke</span><span class="dh-date" data-i18n="ru">чт · 18.06 · миссия</span><span class="dh-date" data-i18n="en">Thu · 18.06 · mission</span></div>
+      <div class="tri-body">
+        <div class="tri-cell bio"><span class="tc-tag" data-i18n="ru">БИО</span><span class="tc-tag" data-i18n="en">BIO</span><span class="tc-min">180 min</span>
+          <h5 data-i18n="ru">Кейс «Опасная последовательность»</h5><h5 data-i18n="en">Case: "Dangerous sequence"</h5>
+          <ul data-i18n="ru"><li>4 команды, 4 задачи</li><li>BLAST + интерпретация</li></ul>
+          <ul data-i18n="en"><li>4 teams, 4 tasks</li><li>BLAST + interpretation</li></ul>
+        </div>
+        <div class="tri-cell en"><span class="tc-tag">EN</span><span class="tc-min">45 min</span>
+          <h5>★ Alien Interview</h5>
+          <ul data-i18n="ru"><li>Один играет инопланетянина</li><li>Видеозапись интервью</li></ul>
+          <ul data-i18n="en"><li>One child plays the alien</li><li>Video recording of the interview</li></ul>
+        </div>
+        <div class="tri-cell zh"><span class="tc-tag">ZH</span><span class="tc-min">45 min</span>
+          <h5 data-i18n="ru">Тональное караоке</h5><h5 data-i18n="en">Tone karaoke</h5>
+          <ul data-i18n="ru"><li>Караоке-баттл по тонам</li></ul>
+          <ul data-i18n="en"><li>Tone karaoke battle</li></ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODULE 4 -->
+    <div class="mod-head"><span class="mod-num">04</span><span class="mod-title" data-i18n="ru">Свой инструмент · Решение · Снимаем</span><span class="mod-title" data-i18n="en">Own tool · Decision · We film</span><span class="mod-sub" data-i18n="ru">Дни 14–18</span><span class="mod-sub" data-i18n="en">Days 14–18</span></div>
+
+    <div class="tri-day">
+      <div class="tri-day-h"><span class="dh-num" data-i18n="ru">День 14</span><span class="dh-num" data-i18n="en">Day 14</span><span class="dh-title" data-i18n="ru">Циклы и условия · дилемма · Speed Dating</span><span class="dh-title" data-i18n="en">Loops &amp; conditions · dilemma · Speed Dating</span><span class="dh-date" data-i18n="ru">пт · 19.06</span><span class="dh-date" data-i18n="en">Fri · 19.06</span></div>
+      <div class="tri-body">
+        <div class="tri-cell bio"><span class="tc-tag" data-i18n="ru">БИО</span><span class="tc-tag" data-i18n="en">BIO</span><span class="tc-min">180 min</span>
+          <h5>Python Cards</h5>
+          <ul data-i18n="ru"><li>for, if, while — карточная головоломка</li></ul>
+          <ul data-i18n="en"><li>for, if, while — card puzzle</li></ul>
+        </div>
+        <div class="tri-cell en"><span class="tc-tag">EN</span><span class="tc-min">45 min</span>
+          <h5>Moral dilemma</h5>
+          <ul data-i18n="ru"><li>Глава 4 — этический выбор</li></ul>
+          <ul data-i18n="en"><li>Chapter 4 — ethical choice</li></ul>
+        </div>
+        <div class="tri-cell zh"><span class="tc-tag">ZH</span><span class="tc-min">45 min</span>
+          <h5>Xǐ huan Speed Dating</h5>
+          <ul data-i18n="ru"><li>Смена пар каждые 90 секунд</li></ul>
+          <ul data-i18n="en"><li>Switch partners every 90 seconds</li></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="tri-day">
+      <div class="tri-day-h"><span class="dh-num" data-i18n="ru">День 15</span><span class="dh-num" data-i18n="en">Day 15</span><span class="dh-title" data-i18n="ru">my_bio_tools.py · подготовка дебатов · буклет</span><span class="dh-title" data-i18n="en">my_bio_tools.py · debate prep · booklet</span><span class="dh-date" data-i18n="ru">пн · 22.06</span><span class="dh-date" data-i18n="en">Mon · 22.06</span></div>
+      <div class="tri-body">
+        <div class="tri-cell bio"><span class="tc-tag" data-i18n="ru">БИО</span><span class="tc-tag" data-i18n="en">BIO</span><span class="tc-min">180 min</span>
+          <h5 data-i18n="ru">Личная библиотека</h5><h5 data-i18n="en">Personal library</h5>
+          <ul data-i18n="ru"><li>Сборка my_bio_tools.py</li><li>Импорт в свой проект</li></ul>
+          <ul data-i18n="en"><li>Build my_bio_tools.py</li><li>Import into your own project</li></ul>
+        </div>
+        <div class="tri-cell en"><span class="tc-tag">EN</span><span class="tc-min">45 min</span>
+          <h5>Debate prep</h5>
+          <ul data-i18n="ru"><li>Подготовка аргументов «Protect or Report?»</li></ul>
+          <ul data-i18n="en"><li>Preparing arguments for "Protect or Report?"</li></ul>
+        </div>
+        <div class="tri-cell zh"><span class="tc-tag">ZH</span><span class="tc-min">45 min</span>
+          <h5 data-i18n="ru">★ Финал 3-й недели</h5><h5 data-i18n="en">★ Week 3 finale</h5>
+          <ul data-i18n="ru"><li>Мини-буклет «Обо мне» в пиньине</li><li>Иероглиф дня: <span class="hanzi" style="font-size:24px">家</span> jiā (повторение)</li></ul>
+          <ul data-i18n="en"><li>Mini-booklet "About me" in pinyin</li><li>Character of the day: <span class="hanzi" style="font-size:24px">家</span> jiā (review)</li></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="tri-day">
+      <div class="tri-day-h"><span class="dh-num" data-i18n="ru">День 16</span><span class="dh-num" data-i18n="en">Day 16</span><span class="dh-title" data-i18n="ru">Постер · Protect or Report? · репетиция видео</span><span class="dh-title" data-i18n="en">Poster · Protect or Report? · video rehearsal</span><span class="dh-date" data-i18n="ru">вт · 23.06</span><span class="dh-date" data-i18n="en">Tue · 23.06</span></div>
+      <div class="tri-body">
+        <div class="tri-cell bio"><span class="tc-tag" data-i18n="ru">БИО</span><span class="tc-tag" data-i18n="en">BIO</span><span class="tc-min">180 min</span>
+          <h5 data-i18n="ru">Научный постер A3</h5><h5 data-i18n="en">A3 science poster</h5>
+          <ul data-i18n="ru"><li>Структура: вопрос — метод — результат</li><li>QR-код на Replit</li></ul>
+          <ul data-i18n="en"><li>Structure: question — method — result</li><li>QR code linking to Replit</li></ul>
+        </div>
+        <div class="tri-cell en"><span class="tc-tag">EN</span><span class="tc-min">45 min</span>
+          <h5>★ Debate: Protect or Report?</h5>
+          <ul data-i18n="ru"><li>Финал миссии в формате дебатов</li></ul>
+          <ul data-i18n="en"><li>Mission finale in debate format</li></ul>
+        </div>
+        <div class="tri-cell zh"><span class="tc-tag">ZH</span><span class="tc-min">45 min</span>
+          <h5 data-i18n="ru">Репетиция самопредставления</h5><h5 data-i18n="en">Self-introduction rehearsal</h5>
+          <ul data-i18n="ru"><li>60 секунд: имя, возраст, семья, что люблю</li></ul>
+          <ul data-i18n="en"><li>60 seconds: name, age, family, what I like</li></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="tri-day">
+      <div class="tri-day-h"><span class="dh-num" data-i18n="ru">День 17</span><span class="dh-num" data-i18n="en">Day 17</span><span class="dh-title" data-i18n="ru">Peer-review · сцена · видеозапись</span><span class="dh-title" data-i18n="en">Peer-review · scene · video recording</span><span class="dh-date" data-i18n="ru">ср · 24.06</span><span class="dh-date" data-i18n="en">Wed · 24.06</span></div>
+      <div class="tri-body">
+        <div class="tri-cell bio"><span class="tc-tag" data-i18n="ru">БИО</span><span class="tc-tag" data-i18n="en">BIO</span><span class="tc-min">180 min</span>
+          <h5 data-i18n="ru">Peer-review постеров</h5><h5 data-i18n="en">Poster peer-review</h5>
+          <ul data-i18n="ru"><li>Дети читают постер друг другу</li><li>Репетиция защиты (3+2 мин)</li></ul>
+          <ul data-i18n="en"><li>Children read each other's posters</li><li>Defence rehearsal (3+2 min)</li></ul>
+        </div>
+        <div class="tri-cell en"><span class="tc-tag">EN</span><span class="tc-min">45 min</span>
+          <h5>Pair scene rehearsal</h5>
+          <ul data-i18n="ru"><li>Парная 5-минутная сцена для родителей</li></ul>
+          <ul data-i18n="en"><li>5-minute pair scene for parents</li></ul>
+        </div>
+        <div class="tri-cell zh"><span class="tc-tag">ZH</span><span class="tc-min">45 min</span>
+          <h5 data-i18n="ru">Запись видео</h5><h5 data-i18n="en">Video recording</h5>
+          <ul data-i18n="ru"><li>Каждый ребёнок — индивидуальное видео для семьи</li></ul>
+          <ul data-i18n="en"><li>Each child records an individual video for their family</li></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="tri-day">
+      <div class="tri-day-h"><span class="dh-num" data-i18n="ru">День 18 ★★★</span><span class="dh-num" data-i18n="en">Day 18 ★★★</span><span class="dh-title" data-i18n="ru">МИНИ-КОНФЕРЕНЦИЯ для родителей</span><span class="dh-title" data-i18n="en">MINI-CONFERENCE for parents</span><span class="dh-date" data-i18n="ru">чт · 25.06 · финал</span><span class="dh-date" data-i18n="en">Thu · 25.06 · finale</span></div>
+      <div class="tri-body">
+        <div class="tri-cell bio"><span class="tc-tag" data-i18n="ru">БИО</span><span class="tc-tag" data-i18n="en">BIO</span><span class="tc-min">10:00</span>
+          <h5 data-i18n="ru">Защиты био-IT проектов</h5><h5 data-i18n="en">Bio-IT project defences</h5>
+          <ul data-i18n="ru"><li>3 мин выступление + 2 мин вопросы</li><li>Все 15 детей</li></ul>
+          <ul data-i18n="en"><li>3 min presentation + 2 min questions</li><li>All 15 children</li></ul>
+        </div>
+        <div class="tri-cell en"><span class="tc-tag">EN</span><span class="tc-min">11:00</span>
+          <h5 data-i18n="ru">Helix-7 — финал</h5><h5 data-i18n="en">Helix-7 — finale</h5>
+          <ul data-i18n="ru"><li>Парные сцены «Первый контакт»</li></ul>
+          <ul data-i18n="en"><li>Pair scenes "First contact"</li></ul>
+        </div>
+        <div class="tri-cell zh"><span class="tc-tag">ZH</span><span class="tc-min">11:45</span>
+          <h5 data-i18n="ru">Красная стена + dà jiā hǎo</h5><h5 data-i18n="en">Red wall + dà jiā hǎo</h5>
+          <ul data-i18n="ru"><li>Выставка семейных деревьев</li><li>Видео-самопредставления</li><li>Топ-3 «Tone Hunters»</li><li>Дипломы, общее фото, <span class="hanzi">再见</span> zài jiàn</li></ul>
+          <ul data-i18n="en"><li>Family tree exhibition</li><li>Video self-introductions</li><li>Top-3 "Tone Hunters"</li><li>Certificates, group photo, <span class="hanzi">再见</span> zài jiàn</li></ul>
+        </div>
+      </div>
+    </div>
+
+    <footer class="copyright-footer">
+      <span class="cf-mark">Powered by <em>©BioIntellekt</em></span>
+      <span class="cf-meta" data-i18n="ru">Поурочные планы · 18 дней · 3 трека</span>
+      <span class="cf-meta" data-i18n="en">Lesson plans · 18 days · 3 tracks</span>
+    </footer>
+  </main>
+</div>
+<script src="shared.js"></script>
+</body>
+</html>

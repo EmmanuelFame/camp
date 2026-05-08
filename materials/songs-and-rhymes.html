@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Песенки и речёвки · Био-IT 5–6 кл · EN+ZH</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Caveat:wght@400..700&family=Noto+Sans+SC:wght@400;600;700&display=swap&subset=cyrillic,cyrillic-ext,latin,latin-ext" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+  .chant{border:2.5px solid var(--ink);border-radius:16px;padding:20px 22px;background:var(--paper);box-shadow:4px 4px 0 var(--ink);margin-bottom:18px;position:relative}
+  .chant.bio{background:var(--bio-soft)}
+  .chant.en{background:var(--en-soft)}
+  .chant.zh{background:var(--zh-soft)}
+  .chant .ribbon{position:absolute;top:-12px;left:18px}
+  .chant h3{font-family:"Unbounded","Manrope",sans-serif;font-size:22px;font-weight:600;margin:8px 0 6px}
+  .chant .when{font-size:11.5px;color:var(--ink-soft);font-style:italic;margin-bottom:10px}
+  .chant .lyric{font-family:"JetBrains Mono",monospace;font-size:14.5px;line-height:1.9;background:var(--paper);border:1.5px dashed var(--ink);border-radius:10px;padding:14px 18px;margin-bottom:8px}
+  .chant .lyric.zh-l{font-family:"Noto Sans SC","JetBrains Mono",monospace}
+  .chant .gesture{font-size:12.5px;color:var(--ink-soft);line-height:1.5}
+  .chant .pin{font-style:italic;color:var(--zh);font-weight:600}
+  .chant .han{font-family:"Noto Sans SC","PingFang SC",sans-serif;font-weight:700;color:var(--ink);margin-right:4px}
+  @media (max-width:780px){
+    .main{padding:20px 16px 80px}
+  }
+  @media (max-width:480px){
+    .print-btn{position:static;margin-bottom:20px;width:100%}
+  }
+</style>
+</head>
+<body>
+<div id="topbar-here" data-link-prefix="../"></div>
+<div class="lang-banner"></div>
+<div class="grain"></div>
+<div class="hub">
+  <div id="sidebar-here" data-active="songs-and-rhymes.html"></div>
+  <main class="main">
+    <button class="print-btn" onclick="printPage()">Распечатать</button>
+
+    <span class="page-eyebrow" data-i18n="ru">★ песенки и речёвки</span>
+    <span class="page-eyebrow" data-i18n="en">★ songs &amp; chants</span>
+    <h1 class="page-title" data-i18n="ru">Утренние, дневные, <em>прощальные</em>.</h1>
+    <h1 class="page-title" data-i18n="en">Morning, midday, <em>farewell</em>.</h1>
+    <p class="page-tag" data-i18n="ru">Восемь готовых речёвок и песенок-якорей для трёх треков. Используются как ритуалы: одну и ту же фразу повторяем каждый день в одно и то же время — за 3–4 дня дети начинают говорить хором без напоминания.</p>
+    <p class="page-tag" data-i18n="en">Eight ready-to-use chants and anchor songs for all three tracks. Used as daily rituals: the same phrase at the same time every day — within 3–4 days children start chanting in unison without any prompting.</p>
+
+    <h2 class="sec" data-i18n="ru">Утренние <em>якоря</em> (9:30–9:45)</h2>
+    <h2 class="sec" data-i18n="en">Morning <em>anchors</em> (9:30–9:45)</h2>
+
+    <div class="chant zh">
+      <span class="track-ribbon zh ribbon">ZH · ежедневно</span>
+      <h3 data-i18n="ru">Тональная разминка «mā má mǎ mà»</h3>
+      <h3 data-i18n="en">Tone warm-up «mā má mǎ mà»</h3>
+      <p class="when" data-i18n="ru">Каждое утро · 2 минуты · стоя</p>
+      <p class="when" data-i18n="en">Every morning · 2 minutes · standing</p>
+      <div class="lyric zh-l">
+        <span class="pin">mā</span> 🤚 <i>(рука вверх — ровный 1-й тон)</i><br>
+        <span class="pin">má</span> ↗ <i>(рука снизу-вверх — 2-й тон)</i><br>
+        <span class="pin">mǎ</span> ⌣ <i>(рука вниз и вверх — 3-й тон)</i><br>
+        <span class="pin">mà</span> ↘ <i>(резко вниз с хлопком — 4-й тон)</i>
+      </div>
+      <div class="gesture" data-i18n="ru">→ Повторяем 3 раза. К дню 5 дети делают жесты автоматически.</div>
+      <div class="gesture" data-i18n="en">→ Repeat 3 times. By day 5 children do the gestures automatically.</div>
+    </div>
+
+    <div class="chant en">
+      <span class="track-ribbon en ribbon">EN · ежедневно</span>
+      <h3>Helix-7 boarding chant</h3>
+      <p class="when" data-i18n="ru">Каждое утро после ZH-разминки · 1 минута</p>
+      <p class="when" data-i18n="en">Every morning after ZH warm-up · 1 minute</p>
+      <div class="lyric">
+        Captain on board! <i>(все встают)</i><br>
+        Helix-7, ready to fly! <i>(хлопок)</i><br>
+        Three… two… one… <i>(счёт пальцами)</i><br>
+        First contact, here we go!
+      </div>
+      <div class="gesture" data-i18n="ru">→ Готовит детей к английскому окну в 10:30. Создаёт сюжетную рамку.</div>
+      <div class="gesture" data-i18n="en">→ Prepares children for the English window at 10:30. Sets the story frame.</div>
+    </div>
+
+    <div class="chant bio">
+      <span class="track-ribbon bio ribbon">БИО · ежедневно</span>
+      <h3 data-i18n="ru">«А-Т-Г-Ц» утренний</h3>
+      <h3 data-i18n="en">«A-T-G-C» morning chant</h3>
+      <p class="when" data-i18n="ru">После EN chant · 30 секунд</p>
+      <p class="when" data-i18n="en">After the EN chant · 30 seconds</p>
+      <div class="lyric">
+        А любит Т, А любит Т!<br>
+        Г любит Ц, Г любит Ц!<br>
+        Это правило одно —<br>
+        биоинформатики оно!
+      </div>
+      <div class="gesture" data-i18n="ru">→ Жесты: А·Т — соединяем 2 пальца, Г·Ц — соединяем 3 пальца.</div>
+      <div class="gesture" data-i18n="en">→ Gestures: A·T — join 2 fingers, G·C — join 3 fingers.</div>
+    </div>
+
+    <h2 class="sec" data-i18n="ru">Дневные <em>песенки</em></h2>
+    <h2 class="sec" data-i18n="en">Midday <em>songs</em></h2>
+
+    <div class="chant zh">
+      <span class="track-ribbon zh ribbon">ZH · день 3</span>
+      <h3 data-i18n="ru">Песенка чисел 1–10</h3>
+      <h3 data-i18n="en">Numbers 1–10 song</h3>
+      <p class="when" data-i18n="ru">Запускается на день 3, поётся на каждом ZH-окне 2-й недели</p>
+      <p class="when" data-i18n="en">Introduced on day 3, sung at every ZH session in week 2</p>
+      <div class="lyric zh-l">
+        <span class="pin">yī èr sān</span> <span class="han">一二三</span> — раз-два-три!<br>
+        <span class="pin">sì wǔ liù</span> <span class="han">四五六</span> — четыре, пять, посмотри!<br>
+        <span class="pin">qī bā jiǔ shí</span> <span class="han">七八九十</span> — семь восемь девять десять.<br>
+        <span class="pin">wǒ huì shǔ shù!</span> — я умею считать!
+      </div>
+      <div class="gesture" data-i18n="ru">→ На каждое число — палец. К дню 6 дети считают без помощи.</div>
+      <div class="gesture" data-i18n="en">→ One finger per number. By day 6 children count unaided.</div>
+    </div>
+
+    <div class="chant en">
+      <span class="track-ribbon en ribbon">EN · A2 + B1</span>
+      <h3 data-i18n="ru">Sentence frames для миссии</h3>
+      <h3 data-i18n="en">Mission sentence frames</h3>
+      <p class="when" data-i18n="ru">Висят на стене, используются как опора в любой ролевой</p>
+      <p class="when" data-i18n="en">Posted on the wall, used as scaffolding in any role-play</p>
+      <div class="lyric">
+        <b>Hypothesis:</b>  I think… because…<br>
+        <b>Opinion:</b>     In my opinion… / I would…<br>
+        <b>Description:</b> There is / there are… It looks like…<br>
+        <b>Politely ask:</b> Could you tell me…? / May I ask…?<br>
+        <b>Disagree:</b>    I see your point, but…
+      </div>
+      <div class="gesture" data-i18n="ru">→ A2 — обязательно опираются на frame. B1 — могут импровизировать сверху.</div>
+      <div class="gesture" data-i18n="en">→ A2 — must rely on the frame. B1 — can improvise beyond it.</div>
+    </div>
+
+    <div class="chant zh">
+      <span class="track-ribbon zh ribbon">ZH · 3-я неделя</span>
+      <h3 data-i18n="ru">«Я люблю — мне не нравится»</h3>
+      <h3 data-i18n="en">«I like — I don't like»</h3>
+      <p class="when" data-i18n="ru">Speed Dating, дни 11–14</p>
+      <p class="when" data-i18n="en">Speed Dating, days 11–14</p>
+      <div class="lyric zh-l">
+        <span class="pin">wǒ xǐ huan</span> __________ ❤️<br>
+        <span class="pin">wǒ bù xǐ huan</span> __________ ❌<br>
+        <span class="pin">nǐ ne?</span> 👉
+      </div>
+      <div class="gesture" data-i18n="ru">→ Дети заполняют пропуски своими словами (картинка), меняются партнёрами каждые 90 секунд.</div>
+      <div class="gesture" data-i18n="en">→ Children fill in the blanks with their own words (picture cards), swap partners every 90 seconds.</div>
+    </div>
+
+    <h2 class="sec" data-i18n="ru">Прощальный <em>круг</em> (14:00–14:30)</h2>
+    <h2 class="sec" data-i18n="en">Farewell <em>circle</em> (14:00–14:30)</h2>
+
+    <div class="chant zh">
+      <span class="track-ribbon zh ribbon">ZH · ежедневно</span>
+      <h3 data-i18n="ru">Большое прощание dà jiā zài jiàn</h3>
+      <h3 data-i18n="en">Grand farewell dà jiā zài jiàn</h3>
+      <p class="when" data-i18n="ru">Последняя минута дня · стоя в круге</p>
+      <p class="when" data-i18n="en">Last minute of the day · standing in a circle</p>
+      <div class="lyric zh-l">
+        <span class="pin">dà jiā hǎo!</span> <span class="han">大家好!</span> — всем привет!<br>
+        <span class="pin">xiè xiè!</span> <span class="han">谢谢!</span> — спасибо!<br>
+        <span class="pin">míng tiān jiàn!</span> <span class="han">明天见!</span> — до завтра!<br>
+        <span class="pin">zài jiàn!</span> <span class="han">再见!</span> — пока!
+      </div>
+      <div class="gesture" data-i18n="ru">→ В день 18 заменяется на полное «zài jiàn» (без míng tiān). Финальный момент смены.</div>
+      <div class="gesture" data-i18n="en">→ On day 18, replaced by the full «zài jiàn» (without míng tiān). The final moment of the camp.</div>
+    </div>
+
+    <div class="chant en">
+      <span class="track-ribbon en ribbon">EN · ежедневно</span>
+      <h3>Mission log closing</h3>
+      <p class="when" data-i18n="ru">После русской рефлексии</p>
+      <p class="when" data-i18n="en">After the Russian reflection</p>
+      <div class="lyric">
+        Today I learned __________.<br>
+        Today I felt __________.<br>
+        Mission status: <b>continued</b>. <i>(в день 18: <b>complete</b>)</i>
+      </div>
+    </div>
+
+    <footer class="copyright-footer">
+      <span class="cf-mark">Powered by <em>©BioIntellekt</em></span>
+      <span class="cf-meta">Песенки и речёвки</span>
+    </footer>
+  </main>
+</div>
+<script src="shared.js"></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Helix-7 миссии · Био-IT 5–6 кл</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Caveat:wght@400..700&display=swap&subset=cyrillic,cyrillic-ext,latin,latin-ext" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+  .mission-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .mission{border:2.5px solid var(--ink);border-radius:14px;padding:20px;background:#0E1A2A;color:#E8F1FF;box-shadow:4px 4px 0 var(--ink);page-break-inside:avoid;break-inside:avoid;position:relative;overflow:hidden;font-family:"Manrope",sans-serif}
+  .mission::before{content:"";position:absolute;top:-30px;right:-30px;width:120px;height:120px;border-radius:50%;background:var(--en);opacity:.25}
+  .mission .code{position:absolute;top:14px;right:16px;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:600;color:var(--en);letter-spacing:2px;z-index:1}
+  .mission h3{font-family:"Unbounded","Manrope",sans-serif;font-size:18px;font-weight:600;line-height:1.15;margin-bottom:10px;position:relative;z-index:1}
+  .mission .frame{font-family:"JetBrains Mono",monospace;font-size:13px;color:#FFE08A;background:rgba(255,224,138,.1);border:1px dashed #FFE08A;border-radius:6px;padding:8px 10px;margin:10px 0;line-height:1.5}
+  .mission .ru{font-size:11px;color:#9EB6D4;margin-top:8px;line-height:1.4}
+  .mission .stamp{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:1.5px;color:var(--en);text-transform:uppercase;margin-bottom:6px;font-weight:700}
+  @media (max-width:780px){
+    .main{padding:20px 16px 80px}
+    .mission-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:480px){
+    .print-btn{position:static;margin-bottom:20px;width:100%}
+  }
+</style>
+</head>
+<body>
+<div id="topbar-here" data-link-prefix="../"></div>
+<div class="lang-banner"></div>
+<div class="grain"></div>
+<div class="hub">
+  <div id="sidebar-here" data-active="helix-mini-mission-cards.html"></div>
+  <main class="main">
+    <button class="print-btn" onclick="printPage()">Распечатать</button>
+    <span class="track-ribbon en" data-i18n="ru">🚀 EN · карточки миссий</span>
+    <span class="track-ribbon en" data-i18n="en">🚀 EN · mission cards</span>
+    <h1 class="page-title">Mini-mission <em>cards</em>.</h1>
+    <p class="page-tag" data-i18n="ru">10 карточек 10×7 см. На каждом EN-окне ребёнок берёт ОДНУ карточку и выполняет миссию с напарником. Sentence frame напечатан крупно — это «протокол связи» с экипажем Helix-7. Без перевода: дети угадывают по контексту и картинке.</p>
+    <p class="page-tag" data-i18n="en">10 cards, 10×7 cm. During each EN session a child picks ONE card and completes the mission with a partner. The sentence frame is printed large — it is the "communication protocol" with the Helix-7 crew. No translation: children infer meaning from context and pictures.</p>
+
+    <div class="mission-grid">
+      <div class="mission">
+        <span class="code">M-01</span>
+        <span class="stamp">★ DAY 1 · introduce</span>
+        <h3>Tell the crew who you are.</h3>
+        <div class="frame">"My name is _____. I am a scientist."</div>
+        <div class="ru" data-i18n="ru">→ дети говорят имя по очереди в круге, после слова «scientist» все кричат: «Welcome aboard!»</div>
+        <div class="ru" data-i18n="en">→ children say their name one by one in a circle; after «scientist» everyone shouts «Welcome aboard!»</div>
+      </div>
+
+      <div class="mission">
+        <span class="code">M-02</span>
+        <span class="stamp">★ DAY 3 · observe</span>
+        <h3>Look in the microscope. Describe.</h3>
+        <div class="frame">"I see _____ cells. They are _____."</div>
+        <div class="ru" data-i18n="ru">→ Big / small / round / red / green. Дети используют 1–2 прилагательных.</div>
+        <div class="ru" data-i18n="en">→ Big / small / round / red / green. Children use 1–2 adjectives.</div>
+      </div>
+
+      <div class="mission">
+        <span class="code">M-03</span>
+        <span class="stamp">★ DAY 4 · count</span>
+        <h3>Count the petri dishes.</h3>
+        <div class="frame">"There are _____ petri dishes on the table."</div>
+        <div class="ru" data-i18n="ru">→ числа от 1 до 10. Каждый ребёнок считает разные предметы вокруг.</div>
+        <div class="ru" data-i18n="en">→ numbers 1–10. Each child counts different objects around them.</div>
+      </div>
+
+      <div class="mission">
+        <span class="code">M-04</span>
+        <span class="stamp">★ DAY 6 · colors</span>
+        <h3>What color is your bracelet?</h3>
+        <div class="frame">"My DNA bead is _____. A is pink, T is blue."</div>
+        <div class="ru" data-i18n="ru">→ pink, blue, yellow, green. Каждая бусина имеет свой цвет.</div>
+        <div class="ru" data-i18n="en">→ pink, blue, yellow, green. Each bead has its own colour.</div>
+      </div>
+
+      <div class="mission">
+        <span class="code">M-05</span>
+        <span class="stamp">★ DAY 7 · question</span>
+        <h3>Ask the captain a question.</h3>
+        <div class="frame">"Captain, what is this? Is it _____?"</div>
+        <div class="ru" data-i18n="ru">→ дети показывают предмет, спрашивают капитана (ведущего), угадывают.</div>
+        <div class="ru" data-i18n="en">→ children hold up an object, ask the captain (teacher), and guess.</div>
+      </div>
+
+      <div class="mission">
+        <span class="code">M-06</span>
+        <span class="stamp">★ DAY 9 · my gene</span>
+        <h3>Tell about your gene.</h3>
+        <div class="frame">"My gene is _____. It makes _____ in my body."</div>
+        <div class="ru" data-i18n="ru">→ insulin / hair color / lactase / sleep. 1 предложение про функцию.</div>
+        <div class="ru" data-i18n="en">→ insulin / hair colour / lactase / sleep. 1 sentence about the function.</div>
+      </div>
+
+      <div class="mission">
+        <span class="code">M-07</span>
+        <span class="stamp">★ DAY 11 · explore</span>
+        <h3>Describe a new species.</h3>
+        <div class="frame">"On planet X, I see a _____. It has _____ legs."</div>
+        <div class="ru" data-i18n="ru">→ изобретают существо, описывают: «3 eyes, 6 legs, blue fur».</div>
+        <div class="ru" data-i18n="en">→ children invent a creature and describe it: «3 eyes, 6 legs, blue fur».</div>
+      </div>
+
+      <div class="mission">
+        <span class="code">M-08</span>
+        <span class="stamp">★ DAY 13 · report</span>
+        <h3>Report to mission control.</h3>
+        <div class="frame">"Mission control, this is Helix-7. We found _____."</div>
+        <div class="ru" data-i18n="ru">→ отчёт по рации (телефон-игрушка). Без перевода — все слушают и хлопают.</div>
+        <div class="ru" data-i18n="en">→ radio report (toy phone). No translation — everyone listens and claps.</div>
+      </div>
+
+      <div class="mission">
+        <span class="code">M-09</span>
+        <span class="stamp">★ DAY 15 · feeling</span>
+        <h3>How do you feel today?</h3>
+        <div class="frame">"I feel _____ because _____."</div>
+        <div class="ru" data-i18n="ru">→ happy / tired / curious / proud. Простые причины.</div>
+        <div class="ru" data-i18n="en">→ happy / tired / curious / proud. Simple reasons.</div>
+      </div>
+
+      <div class="mission">
+        <span class="code">M-10</span>
+        <span class="stamp">★ DAY 18 · final</span>
+        <h3>Tell the parents what you learned.</h3>
+        <div class="frame">"I learned about _____. Now I can _____."</div>
+        <div class="ru" data-i18n="ru">→ финальная карточка для открытого занятия. Дети репетируют с дня 16.</div>
+        <div class="ru" data-i18n="en">→ final card for the open lesson. Children rehearse from day 16.</div>
+      </div>
+    </div>
+
+    <footer class="copyright-footer">
+      <span class="cf-mark">Powered by <em>©BioIntellekt</em></span>
+      <span class="cf-meta">10 миссий · EN-карточки</span>
+    </footer>
+  </main>
+</div>
+<script src="shared.js"></script>
+</body>
+</html>

@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Заявка на Био-IT смену 2026 · Bio-IT Camp Application</title>
+<meta name="description" content="Заполните заявку на участие в профильном Био-IT лагере: биоинформатика + английский + китайский. Лето 2026, Кольцово.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700;800&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Caveat:wght@400..700&display=swap&subset=cyrillic,cyrillic-ext,latin,latin-ext" rel="stylesheet">
+<link rel="stylesheet" href="materials/shared.css">
+<style>
+  body{display:block}
+  .page{max-width:760px;margin:0 auto;padding:32px 24px 100px;position:relative;z-index:2}
+
+  /* Hero */
+  .form-hero{
+    border:2.5px solid var(--ink);border-radius:24px;
+    padding:40px 40px 44px;
+    background:linear-gradient(160deg,var(--bio-soft) 0%,var(--zh-soft) 100%);
+    box-shadow:8px 8px 0 var(--ink);margin-bottom:28px;
+    position:relative;overflow:hidden;
+  }
+  html[data-theme="dark"] .form-hero{box-shadow:8px 8px 0 rgba(0,0,0,.6);filter:saturate(.85) brightness(.95)}
+  .form-hero::after{
+    content:"报名 · ENROLL";
+    position:absolute;top:18px;right:24px;
+    font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:2px;
+    color:var(--zh);font-weight:700;opacity:.7;
+  }
+  .form-hero .eyebrow{
+    display:inline-block;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:2.5px;
+    text-transform:uppercase;background:var(--bio);color:#FFF6E2;
+    padding:7px 14px;border-radius:99px;font-weight:700;margin-bottom:16px;
+  }
+  .form-hero h1{
+    font-family:"Unbounded",sans-serif;font-weight:700;
+    font-size:clamp(26px,5vw,44px);line-height:1.05;margin-bottom:10px;
+  }
+  .form-hero h1 em{font-style:italic;color:var(--petri)}
+  .form-hero .lead{font-size:15px;line-height:1.6;color:var(--ink);max-width:600px}
+  .form-hero .lead b{font-weight:700}
+
+  /* Info strip */
+  .info-strip{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+  .info-chip{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:9px 16px;border:2px solid var(--ink);border-radius:99px;
+    background:var(--paper);font-family:"Manrope",sans-serif;font-weight:600;font-size:13px;
+    box-shadow:3px 3px 0 var(--ink);white-space:nowrap;
+  }
+  .info-chip a{color:var(--ink);text-decoration:none;font-weight:700}
+  .info-chip a:hover{text-decoration:underline}
+
+  /* Form container */
+  .register{
+    border:2.5px solid var(--ink);border-radius:24px;
+    padding:40px 40px 48px;
+    background:var(--cream);
+    box-shadow:8px 8px 0 var(--ink);
+  }
+  html[data-theme="dark"] .register{box-shadow:8px 8px 0 rgba(0,0,0,.6)}
+
+  /* Section headings inside form */
+  .fsection{
+    border:2px solid var(--ink);border-radius:16px;
+    padding:24px 24px 20px;background:var(--paper);
+    margin-bottom:20px;
+  }
+  .fsection-title{
+    font-family:"Unbounded",sans-serif;font-weight:700;font-size:16px;
+    background:var(--ink);color:var(--cream);
+    display:inline-block;padding:5px 14px;border-radius:10px;
+    margin-bottom:20px;
+  }
+  .fsection-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .fsection-grid .span2{grid-column:1/-1}
+
+  /* Labels + inputs */
+  .field{display:flex;flex-direction:column;gap:6px}
+  .field-label{
+    font-family:"JetBrains Mono",monospace;font-size:10.5px;
+    letter-spacing:1.5px;text-transform:uppercase;color:var(--bio);font-weight:700;
+  }
+  html[data-lang="en"] .field-label [data-i18n="ru"],
+  html[data-lang="ru"] .field-label [data-i18n="en"]{display:none}
+
+  .field input[type=text],.field input[type=email],.field input[type=tel],
+  .field select,.field textarea{
+    font-family:"Manrope",sans-serif;font-size:15px;font-weight:500;
+    padding:12px 14px;border:2px solid var(--ink);border-radius:10px;
+    background:var(--paper);color:var(--ink);
+    width:100%;box-sizing:border-box;
+    transition:box-shadow .15s,transform .15s;
+    -webkit-appearance:none;appearance:none;
+  }
+  .field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%231F2D3D' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+  html[data-theme="dark"] .field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23E5EAF0' stroke-width='2' fill='none'/%3E%3C/svg%3E")}
+  .field input:focus,.field select:focus,.field textarea:focus{
+    outline:none;box-shadow:4px 4px 0 var(--bio);transform:translate(-2px,-2px);
+  }
+  .field textarea{min-height:90px;resize:vertical}
+
+  /* Checkbox pill group */
+  .check-group{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+  .check-pill{
+    display:inline-flex;align-items:center;gap:7px;
+    padding:8px 14px;border:2px solid var(--ink);border-radius:99px;
+    background:var(--paper);cursor:pointer;
+    font-family:"Manrope",sans-serif;font-size:12.5px;font-weight:600;color:var(--ink);
+    transition:background .15s,box-shadow .15s;user-select:none;
+  }
+  .check-pill input{accent-color:var(--bio);width:15px;height:15px;flex-shrink:0}
+  .check-pill:has(input:checked){background:#A8D9B5;box-shadow:3px 3px 0 var(--ink)}
+  html[data-theme="dark"] .check-pill:has(input:checked){background:var(--bio-soft)}
+
+  /* Honeypot */
+  .hp{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden;visibility:hidden}
+
+  /* Submit row */
+  .submit-row{
+    display:flex;justify-content:flex-end;align-items:center;gap:16px;
+    margin-top:8px;flex-wrap:wrap;
+  }
+  .submit-note{
+    font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:1px;
+    color:var(--ink-soft);text-transform:uppercase;max-width:280px;text-align:right;
+  }
+  .submit-btn{
+    font-family:"Unbounded",sans-serif;font-weight:700;font-size:16px;letter-spacing:.02em;
+    padding:16px 32px;border:2.5px solid var(--ink);border-radius:14px;
+    background:var(--bio);color:#FFF6E2;cursor:pointer;
+    box-shadow:6px 6px 0 var(--ink);transition:transform .15s,box-shadow .15s;
+    white-space:nowrap;
+  }
+  .submit-btn:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}
+  .submit-btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+
+  /* Footer */
+  .home-footer{
+    margin-top:64px;padding:20px 0;border-top:2px solid var(--ink);
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
+    font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink-soft);
+  }
+  .home-footer .mark{font-weight:700;color:var(--ink)}
+  .home-footer .mark em{font-style:normal;color:var(--bio)}
+
+  /* ── Responsive ── */
+  /* Ensure nothing overflows the viewport */
+  *{box-sizing:border-box;min-width:0}
+  input,select,textarea,button{max-width:100%;width:100%}
+  .check-pill{width:auto}
+
+  @media (max-width:640px){
+    .page{padding:12px 12px 80px}
+    .form-hero{padding:20px 16px 24px;border-radius:16px;box-shadow:5px 5px 0 var(--ink)}
+    .form-hero::after{display:none}
+    .register{padding:20px 14px 28px;border-radius:16px;box-shadow:5px 5px 0 var(--ink)}
+    .fsection{padding:16px 12px 14px}
+    .fsection-grid{grid-template-columns:1fr !important}
+    .fsection-grid > *{grid-column:1/-1}
+    .info-strip{gap:6px}
+    .info-chip{font-size:12px;padding:7px 11px}
+    .submit-row{flex-direction:column;align-items:stretch;gap:10px}
+    .submit-note{text-align:left;max-width:100%}
+    .submit-btn{width:100%;text-align:center;font-size:15px;padding:14px 20px}
+    .home-footer{flex-direction:column;align-items:flex-start;gap:6px}
+    .check-group{gap:6px}
+    .check-pill{font-size:12px;padding:7px 10px}
+  }
+  @media (max-width:400px){
+    .page{padding:10px 10px 80px}
+    .form-hero h1{font-size:22px}
+    .form-hero .lead{font-size:13px}
+    .register{padding:16px 12px 24px}
+    .fsection{padding:14px 10px 12px}
+    .field input,.field select,.field textarea{font-size:14px;padding:10px 12px}
+    .submit-btn{font-size:14px;padding:13px 16px;box-shadow:4px 4px 0 var(--ink)}
+    .info-chip{font-size:11px;padding:6px 10px}
+  }
+</style>
+</head>
+<body>
+<div id="topbar-here" data-link-prefix=""></div>
+<div class="grain"></div>
+
+<div class="page">
+
+  <!-- HERO -->
+  <div class="form-hero">
+    <span class="eyebrow" data-i18n="ru">★ Заявка · Смена 2026 ★</span>
+    <span class="eyebrow" data-i18n="en">★ Application · Session 2026 ★</span>
+    <h1 data-i18n="ru">Записаться на <em>Био-IT</em></h1>
+    <h1 data-i18n="en">Apply to <em>Bio-IT</em> camp</h1>
+    <p class="lead" data-i18n="ru">Профильный лагерь для детей 11–13 лет: <b>биоинформатика на Python</b>, <b>английский</b> через приключение, <b>китайский</b> с нуля. 18 дней · 01–25 июня 2026 · р.п. Кольцово.</p>
+    <p class="lead" data-i18n="en">Specialty camp for kids 11–13: <b>bioinformatics with Python</b>, <b>English</b> through sci-fi adventure, <b>Chinese</b> from zero. 18 days · June 1–25, 2026 · Koltsovo.</p>
+  </div>
+
+  <!-- CONTACT STRIP -->
+  <div class="info-strip">
+    <div class="info-chip">📍 <span data-i18n="ru">р.п. Кольцово</span><span data-i18n="en">Koltsovo, Novosibirsk</span></div>
+    <div class="info-chip">📞 <a href="tel:+79875099818">+7 987 509-98-18</a></div>
+    <div class="info-chip">✈️ <a href="https://t.me/bioit_camp" target="_blank" rel="noopener">@bioit_camp</a></div>
+    <div class="info-chip">🌐 <a href="index.html" data-i18n="ru">Сайт лагеря</a><a href="index.html" data-i18n="en">Camp website</a></div>
+  </div>
+
+  <!-- REGISTRATION FORM -->
+  <section class="register">
+    <!--
+      Netlify Forms: submissions go to Netlify dashboard
+      + email notification to ayanfe4luv@gmail.com
+      (set in Netlify dashboard → Forms → camp-registration → Notifications)
+    -->
+    <form
+      name="camp-registration"
+      method="POST"
+      data-netlify="true"
+      data-netlify-honeypot="bot-field"
+      action="/thanks.html"
+    >
+      <input type="hidden" name="form-name" value="camp-registration">
+      <!-- Honeypot spam field -->
+      <div class="hp" aria-hidden="true"><label>Leave blank: <input name="bot-field" tabindex="-1"></label></div>
+
+      <!-- ── PARENT / GUARDIAN ── -->
+      <div class="fsection">
+        <div class="fsection-title" data-i18n="ru">Родитель / Опекун</div>
+        <div class="fsection-title" data-i18n="en">Parent / Guardian</div>
+        <div class="fsection-grid">
+
+          <div class="field">
+            <span class="field-label"><span data-i18n="ru">Имя и фамилия *</span><span data-i18n="en">Full name *</span></span>
+            <input type="text" name="parent_name" required autocomplete="name"
+              placeholder="Иванова Мария / Maria Ivanova">
+          </div>
+
+          <div class="field">
+            <span class="field-label"><span data-i18n="ru">Кем приходится ребёнку *</span><span data-i18n="en">Relation to child *</span></span>
+            <select name="parent_role" required>
+              <option value="" data-i18n="ru">— выберите —</option>
+              <option value="" data-i18n="en">— select —</option>
+              <option value="Мама / Mother" data-i18n="ru">Мама</option>
+              <option value="Mother" data-i18n="en">Mother</option>
+              <option value="Папа / Father" data-i18n="ru">Папа</option>
+              <option value="Father" data-i18n="en">Father</option>
+              <option value="Бабушка/Дедушка" data-i18n="ru">Бабушка / Дедушка</option>
+              <option value="Grandparent" data-i18n="en">Grandparent</option>
+              <option value="Опекун / Guardian" data-i18n="ru">Опекун</option>
+              <option value="Guardian" data-i18n="en">Guardian</option>
+              <option value="Другое / Other" data-i18n="ru">Другое</option>
+              <option value="Other" data-i18n="en">Other</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <span class="field-label">Email *</span>
+            <input type="email" name="parent_email" required autocomplete="email"
+              placeholder="example@mail.com">
+          </div>
+
+          <div class="field">
+            <span class="field-label"><span data-i18n="ru">Телефон / мессенджер *</span><span data-i18n="en">Phone / messenger *</span></span>
+            <input type="tel" name="parent_phone" required autocomplete="tel"
+              placeholder="+7 ___ ___ __ __">
+          </div>
+
+          <div class="field span2">
+            <span class="field-label"><span data-i18n="ru">Удобный способ связи</span><span data-i18n="en">Preferred contact channel</span></span>
+            <div class="check-group">
+              <label class="check-pill"><input type="checkbox" name="contact_via" value="WhatsApp"> WhatsApp</label>
+              <label class="check-pill"><input type="checkbox" name="contact_via" value="Telegram"> Telegram</label>
+              <label class="check-pill"><input type="checkbox" name="contact_via" value="Phone call"><span data-i18n="ru">Звонок</span><span data-i18n="en">Phone call</span></label>
+              <label class="check-pill"><input type="checkbox" name="contact_via" value="Email"> Email</label>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ── CHILD ── -->
+      <div class="fsection">
+        <div class="fsection-title" data-i18n="ru">Ребёнок</div>
+        <div class="fsection-title" data-i18n="en">Child</div>
+        <div class="fsection-grid">
+
+          <div class="field">
+            <span class="field-label"><span data-i18n="ru">Имя и фамилия *</span><span data-i18n="en">Full name *</span></span>
+            <input type="text" name="child_name" required
+              placeholder="Иванов Артём / Artem Ivanov">
+          </div>
+
+          <div class="field">
+            <span class="field-label"><span data-i18n="ru">Возраст / класс (сентябрь 2026) *</span><span data-i18n="en">Age / grade (Sept 2026) *</span></span>
+            <input type="text" name="child_grade" required
+              placeholder="11 лет, 6 кл / 11 yr, gr 6">
+          </div>
+
+          <div class="field">
+            <span class="field-label"><span data-i18n="ru">Уровень английского</span><span data-i18n="en">English level</span></span>
+            <select name="english_level">
+              <option value="unknown" data-i18n="ru">— не уверен(а) —</option>
+              <option value="unknown" data-i18n="en">— not sure —</option>
+              <option value="Beginner" data-i18n="ru">Начинающий (буквы / простые слова)</option>
+              <option value="Beginner" data-i18n="en">Beginner (letters / simple words)</option>
+              <option value="A1">A1 — <span data-i18n="ru">базовый</span><span data-i18n="en">basic</span></option>
+              <option value="A2">A2 — <span data-i18n="ru">слабый средний</span><span data-i18n="en">pre-intermediate</span></option>
+              <option value="B1">B1 — <span data-i18n="ru">средний</span><span data-i18n="en">intermediate</span></option>
+              <option value="B2+">B2+ — <span data-i18n="ru">выше среднего</span><span data-i18n="en">upper-intermediate</span></option>
+            </select>
+          </div>
+
+          <div class="field">
+            <span class="field-label"><span data-i18n="ru">Опыт с китайским</span><span data-i18n="en">Chinese experience</span></span>
+            <select name="chinese_level">
+              <option value="None" data-i18n="ru">Никогда не учил(а)</option>
+              <option value="None" data-i18n="en">Never studied</option>
+              <option value="A little" data-i18n="ru">Чуть-чуть, дома / в кружке</option>
+              <option value="A little" data-i18n="en">A little — at home / club</option>
+              <option value="School" data-i18n="ru">Учит в школе</option>
+              <option value="School" data-i18n="en">Studies at school</option>
+              <option value="Fluent at home" data-i18n="ru">Свободно говорит дома</option>
+              <option value="Fluent at home" data-i18n="en">Speaks it at home</option>
+            </select>
+          </div>
+
+          <div class="field span2">
+            <span class="field-label"><span data-i18n="ru">Опыт с программированием / биологией</span><span data-i18n="en">Programming / biology experience</span></span>
+            <div class="check-group">
+              <label class="check-pill"><input type="checkbox" name="experience" value="Scratch"> Scratch</label>
+              <label class="check-pill"><input type="checkbox" name="experience" value="Python"> Python</label>
+              <label class="check-pill"><input type="checkbox" name="experience" value="Bio olympiads"><span data-i18n="ru">Олимпиады</span><span data-i18n="en">Bio olympiads</span></label>
+              <label class="check-pill"><input type="checkbox" name="experience" value="Bio club"><span data-i18n="ru">Кружок биологии</span><span data-i18n="en">Biology club</span></label>
+              <label class="check-pill"><input type="checkbox" name="experience" value="None"><span data-i18n="ru">Никакого</span><span data-i18n="en">None — fresh start</span></label>
+            </div>
+          </div>
+
+          <div class="field span2">
+            <span class="field-label"><span data-i18n="ru">Аллергии, особенности здоровья, питания</span><span data-i18n="en">Allergies, health, dietary notes</span></span>
+            <textarea name="health_notes"
+              placeholder="Что нам важно знать / What we should know about meals, medication, special needs…"></textarea>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ── EXTRA ── -->
+      <div class="fsection-grid" style="margin-bottom:20px">
+        <div class="field">
+          <span class="field-label"><span data-i18n="ru">Откуда узнали о лагере?</span><span data-i18n="en">How did you hear about us?</span></span>
+          <select name="source">
+            <option value="" data-i18n="ru">— не выбрано —</option>
+            <option value="" data-i18n="en">— not selected —</option>
+            <option value="Friend/family" data-i18n="ru">Рекомендация знакомых</option>
+            <option value="Friend/family" data-i18n="en">Friend / family recommendation</option>
+            <option value="School" data-i18n="ru">Школа</option>
+            <option value="School" data-i18n="en">School</option>
+            <option value="Social media" data-i18n="ru">Соцсети / Telegram</option>
+            <option value="Social media" data-i18n="en">Social media / Telegram</option>
+            <option value="Web search" data-i18n="ru">Поиск в интернете</option>
+            <option value="Web search" data-i18n="en">Web search</option>
+            <option value="Other" data-i18n="ru">Другое</option>
+            <option value="Other" data-i18n="en">Other</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <span class="field-label"><span data-i18n="ru">Вопросы и комментарии</span><span data-i18n="en">Questions and comments</span></span>
+          <textarea name="message" style="min-height:54px"
+            placeholder="Про расписание, оплату, питание… / About schedule, payment, meals…"></textarea>
+        </div>
+      </div>
+
+      <!-- SUBMIT -->
+      <div class="submit-row">
+        <span class="submit-note" data-i18n="ru">Нажимая кнопку, вы соглашаетесь на обработку персональных данных</span>
+        <span class="submit-note" data-i18n="en">By submitting you agree to personal data processing</span>
+        <button type="submit" class="submit-btn" data-i18n="ru">Отправить заявку →</button>
+        <button type="submit" class="submit-btn" data-i18n="en">Submit application →</button>
+      </div>
+    </form>
+  </section>
+
+  <footer class="home-footer">
+    <span class="mark">Powered by <em>©BioIntellekt</em></span>
+    <span data-i18n="ru">Био-IT · Лето 2026 · Кольцово · <a href="tel:+79875099818" style="color:inherit">+7 987 509-98-18</a></span>
+    <span data-i18n="en">Bio-IT · Summer 2026 · Koltsovo · <a href="tel:+79875099818" style="color:inherit">+7 987 509-98-18</a></span>
+  </footer>
+
+</div>
+<script src="materials/shared.js"></script>
+</body>
+</html>

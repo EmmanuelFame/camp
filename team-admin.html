@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Анкета преподавателя · Био-IT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700;800&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Caveat:wght@400..700&display=swap&subset=cyrillic,cyrillic-ext,latin,latin-ext" rel="stylesheet">
+<link rel="stylesheet" href="materials/shared.css">
+<style>
+  body{display:block}
+  .page{max-width:840px;margin:0 auto;padding:32px 32px 100px;position:relative;z-index:2}
+  .panel{
+    border:2.5px solid var(--ink);border-radius:24px;padding:48px 48px 56px;
+    background:var(--cream);box-shadow:7px 7px 0 var(--ink);
+  }
+  html[data-theme="dark"] .panel{box-shadow:7px 7px 0 rgba(0,0,0,.6)}
+  .panel .eyebrow{
+    display:inline-block;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:2.5px;
+    text-transform:uppercase;background:var(--lilac);color:#FFF6E2;
+    padding:7px 14px;border-radius:99px;font-weight:700;margin-bottom:18px;
+  }
+  .panel h1{font-family:"Unbounded",sans-serif;font-weight:700;font-size:clamp(30px,4.5vw,46px);line-height:1.05;margin-bottom:14px}
+  .panel h1 em{font-style:italic;color:var(--petri)}
+  .panel .lead{font-size:16px;color:var(--ink-soft);margin-bottom:32px;max-width:640px}
+
+  .reg-form{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .reg-form .full{grid-column:1/-1}
+  .reg-form label{
+    display:flex;flex-direction:column;gap:6px;
+    font-family:"JetBrains Mono",monospace;font-size:11px;
+    letter-spacing:1.5px;text-transform:uppercase;color:var(--ink);font-weight:700;
+  }
+  .reg-form input[type=text],.reg-form input[type=email],.reg-form input[type=tel],
+  .reg-form input[type=url],.reg-form select,.reg-form textarea{
+    font-family:"Manrope",sans-serif;font-size:15px;font-weight:500;
+    padding:12px 14px;border:2px solid var(--ink);border-radius:10px;
+    background:var(--paper);color:var(--ink);
+    text-transform:none;letter-spacing:normal;
+    transition:box-shadow .15s,transform .15s;
+  }
+  .reg-form input:focus,.reg-form select:focus,.reg-form textarea:focus{
+    outline:none;box-shadow:4px 4px 0 var(--bio);transform:translate(-2px,-2px);
+  }
+  .reg-form textarea{min-height:96px;resize:vertical}
+  .reg-form .check-group{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .reg-form .check-group label{
+    flex-direction:row;align-items:center;gap:8px;
+    padding:8px 14px;border:2px solid var(--ink);border-radius:99px;
+    background:var(--paper);cursor:pointer;
+    font-size:12px;text-transform:none;letter-spacing:normal;
+    color:var(--ink);font-weight:600;font-family:"Manrope",sans-serif;
+  }
+  .reg-form .check-group input{accent-color:var(--bio);width:16px;height:16px}
+  .reg-form .check-group label:has(input:checked){background:var(--bio-soft);box-shadow:3px 3px 0 var(--ink)}
+  .reg-form .hp{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
+  .reg-submit{
+    grid-column:1/-1;display:flex;justify-content:flex-end;align-items:center;gap:18px;
+    margin-top:8px;flex-wrap:wrap;
+  }
+  .reg-submit .note{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:1px;color:var(--ink-soft);text-transform:uppercase}
+  .reg-form button{
+    font-family:"Unbounded",sans-serif;font-weight:700;font-size:16px;letter-spacing:.02em;
+    padding:14px 28px;border:2.5px solid var(--ink);border-radius:14px;
+    background:var(--bio);color:#FFF6E2;cursor:pointer;
+    box-shadow:6px 6px 0 var(--ink);transition:transform .15s,box-shadow .15s;
+  }
+  .reg-form button:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}
+
+  @media (max-width:780px){
+    .page{padding:20px 18px 80px}
+    .panel{padding:28px 20px 36px;border-radius:18px}
+    .reg-form{grid-template-columns:1fr}
+    .reg-submit{justify-content:stretch}
+    .reg-form button{width:100%}
+  }
+  @media (max-width:480px){
+    .panel{padding:20px 16px 28px}
+  }
+</style>
+</head>
+<body>
+<div id="topbar-here" data-link-prefix=""></div>
+<div class="grain"></div>
+
+<div class="page">
+  <div class="panel">
+    <span class="eyebrow" data-i18n="ru">★ Анкета преподавателя · 2026</span>
+    <span class="eyebrow" data-i18n="en">★ Teacher application · 2026</span>
+
+    <h1 data-i18n="ru">Хотите <em>преподавать</em> на смене?</h1>
+    <h1 data-i18n="en">Want to <em>teach</em> at the camp?</h1>
+
+    <p class="lead" data-i18n="ru">Заполните анкету — мы свяжемся для собеседования. Ищем биоинформатиков, преподавателей английского (CELTA/TKT/опыт со школьниками) и китайского (носители или HSK5+). Также — координаторов и волонтёров.</p>
+    <p class="lead" data-i18n="en">Fill in the form — we'll reach out for an interview. Looking for bioinformaticians, English teachers (CELTA/TKT/school experience), and Chinese teachers (native speakers or HSK5+). Also — coordinators and volunteers.</p>
+
+    <form name="team-application" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" class="reg-form" action="/thanks.html">
+      <input type="hidden" name="form-name" value="team-application">
+      <p class="hp"><label>Don't fill: <input name="bot-field"></label></p>
+
+      <label class="full" data-i18n="ru">Имя и фамилия *
+        <input type="text" name="full_name" required>
+      </label>
+      <label class="full" data-i18n="en">Full name *
+        <input type="text" name="full_name" required>
+      </label>
+
+      <label data-i18n="ru">Email *
+        <input type="email" name="email" required>
+      </label>
+      <label data-i18n="en">Email *
+        <input type="email" name="email" required>
+      </label>
+      <label data-i18n="ru">Телефон / Telegram *
+        <input type="tel" name="phone" required>
+      </label>
+      <label data-i18n="en">Phone / Telegram *
+        <input type="tel" name="phone" required>
+      </label>
+
+      <label class="full" data-i18n="ru">На какой трек подаёте?
+        <div class="check-group">
+          <label><input type="checkbox" name="track[]" value="Биоинформатика"> Биоинформатика</label>
+          <label><input type="checkbox" name="track[]" value="Английский"> Английский</label>
+          <label><input type="checkbox" name="track[]" value="Китайский"> Китайский</label>
+          <label><input type="checkbox" name="track[]" value="Координация"> Координация</label>
+          <label><input type="checkbox" name="track[]" value="Волонтёр"> Волонтёр</label>
+        </div>
+      </label>
+      <label class="full" data-i18n="en">Which track are you applying for?
+        <div class="check-group">
+          <label><input type="checkbox" name="track[]" value="Bioinformatics"> Bioinformatics</label>
+          <label><input type="checkbox" name="track[]" value="English"> English</label>
+          <label><input type="checkbox" name="track[]" value="Chinese"> Chinese</label>
+          <label><input type="checkbox" name="track[]" value="Coordinator"> Coordinator</label>
+          <label><input type="checkbox" name="track[]" value="Volunteer"> Volunteer</label>
+        </div>
+      </label>
+
+      <label class="full" data-i18n="ru">Краткое био / опыт *
+        <textarea name="bio" required placeholder="2–4 предложения: образование, опыт работы со школьниками, текущая роль."></textarea>
+      </label>
+      <label class="full" data-i18n="en">Short bio / experience *
+        <textarea name="bio" required placeholder="2–4 sentences: education, experience with school-age kids, current role."></textarea>
+      </label>
+
+      <label data-i18n="ru">LinkedIn / сайт / CV (URL)
+        <input type="url" name="link" placeholder="https://...">
+      </label>
+      <label data-i18n="en">LinkedIn / site / CV (URL)
+        <input type="url" name="link" placeholder="https://...">
+      </label>
+      <label data-i18n="ru">Город
+        <input type="text" name="city" placeholder="Кольцово / Новосибирск / другое">
+      </label>
+      <label data-i18n="en">City
+        <input type="text" name="city" placeholder="Koltsovo / Novosibirsk / other">
+      </label>
+
+      <label class="full" data-i18n="ru">Что-то ещё, что нам важно знать
+        <textarea name="notes" placeholder="Например: сертификаты, владение языками, любимая методика, ограничения по датам."></textarea>
+      </label>
+      <label class="full" data-i18n="en">Anything else we should know
+        <textarea name="notes" placeholder="E.g.: certifications, languages, preferred methodology, date constraints."></textarea>
+      </label>
+
+      <div class="reg-submit">
+        <span class="note" data-i18n="ru">Нажимая, вы соглашаетесь на обработку данных</span>
+        <span class="note" data-i18n="en">By submitting, you agree to data processing</span>
+        <button type="submit" data-i18n="ru">Отправить анкету →</button>
+        <button type="submit" data-i18n="en">Submit application →</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="materials/shared.js"></script>
+</body>
+</html>

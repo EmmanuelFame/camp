@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Карта наклеек · Био-IT 5–6 кл</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&family=Caveat:wght@400..700&display=swap&subset=cyrillic,cyrillic-ext,latin,latin-ext" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+  .grid54{display:grid;grid-template-columns:80px repeat(18,1fr);gap:4px;border:2.5px solid var(--ink);border-radius:14px;padding:14px;background:var(--paper);box-shadow:5px 5px 0 var(--ink)}
+  .gh{font-family:"Unbounded","Manrope",sans-serif;font-size:11px;font-weight:600;text-align:center;padding:6px 0;letter-spacing:.5px}
+  .gh.label{text-align:right;padding-right:10px;font-size:13px}
+  .cell{aspect-ratio:1;border:1.5px dashed var(--ink-soft);border-radius:50%;background:var(--paper)}
+  .cell.bio{background:var(--bio-soft)}
+  .cell.en{background:var(--en-soft)}
+  .cell.zh{background:var(--zh-soft)}
+  .row-label{font-family:"Unbounded","Manrope",sans-serif;font-size:12px;font-weight:700;text-align:right;padding-right:8px;align-self:center;color:#fff;border-radius:6px;padding:6px 8px}
+  .row-label.bio{background:var(--bio)}
+  .row-label.en{background:var(--en)}
+  .row-label.zh{background:var(--zh)}
+  @media (max-width:780px){
+    .main{padding:20px 16px 80px}
+    .grid54{overflow-x:auto;font-size:8px}
+  }
+  @media (max-width:480px){
+    .print-btn{position:static;margin-bottom:20px;width:100%}
+  }
+</style>
+</head>
+<body>
+<div id="topbar-here" data-link-prefix="../"></div>
+<div class="lang-banner"></div>
+<div class="grain"></div>
+<div class="hub">
+  <div id="sidebar-here" data-active="sticker-chart.html"></div>
+  <main class="main">
+    <button class="print-btn" onclick="printPage()">Распечатать</button>
+    <span class="page-eyebrow" data-i18n="ru">★ карта наклеек</span>
+    <span class="page-eyebrow" data-i18n="en">★ sticker chart</span>
+    <h1 class="page-title" data-i18n="ru">18 дней × 3 трека = <em>54 ячейки</em>.</h1>
+    <h1 class="page-title" data-i18n="en">18 days × 3 tracks = <em>54 cells</em>.</h1>
+    <p class="page-tag" data-i18n="ru">A3-плакат для стены группы. Каждый ребёнок (или вся группа) получает наклейку за каждый трек дня — отдельно за био, отдельно за EN, отдельно за ZH. Это даёт «трёхтрековую» прозрачность: если ребёнок «провалил» один трек, видно сразу.</p>
+    <p class="page-tag" data-i18n="en">A3 wall poster for the group room. Each child (or the whole group) earns a sticker for each day's track — separately for Bio, EN and ZH. This gives "three-track" transparency: if a child struggled with one track, it shows immediately.</p>
+
+    <div class="grid54" style="margin-bottom:30px;font-size:9.5px">
+      <div></div>
+      <div class="gh">1</div><div class="gh">2</div><div class="gh">3</div><div class="gh">4</div><div class="gh">5</div>
+      <div class="gh">6</div><div class="gh">7</div><div class="gh">8</div><div class="gh">9</div><div class="gh">10</div>
+      <div class="gh">11</div><div class="gh">12</div><div class="gh">13</div><div class="gh">14</div><div class="gh">15</div>
+      <div class="gh">16</div><div class="gh">17</div><div class="gh">18</div>
+
+      <div class="row-label bio">БИО</div>
+      <div class="cell bio"></div><div class="cell bio"></div><div class="cell bio"></div><div class="cell bio"></div><div class="cell bio"></div>
+      <div class="cell bio"></div><div class="cell bio"></div><div class="cell bio"></div><div class="cell bio"></div><div class="cell bio"></div>
+      <div class="cell bio"></div><div class="cell bio"></div><div class="cell bio"></div><div class="cell bio"></div><div class="cell bio"></div>
+      <div class="cell bio"></div><div class="cell bio"></div><div class="cell bio"></div>
+
+      <div class="row-label en">EN</div>
+      <div class="cell en"></div><div class="cell en"></div><div class="cell en"></div><div class="cell en"></div><div class="cell en"></div>
+      <div class="cell en"></div><div class="cell en"></div><div class="cell en"></div><div class="cell en"></div><div class="cell en"></div>
+      <div class="cell en"></div><div class="cell en"></div><div class="cell en"></div><div class="cell en"></div><div class="cell en"></div>
+      <div class="cell en"></div><div class="cell en"></div><div class="cell en"></div>
+
+      <div class="row-label zh">ZH</div>
+      <div class="cell zh"></div><div class="cell zh"></div><div class="cell zh"></div><div class="cell zh"></div><div class="cell zh"></div>
+      <div class="cell zh"></div><div class="cell zh"></div><div class="cell zh"></div><div class="cell zh"></div><div class="cell zh"></div>
+      <div class="cell zh"></div><div class="cell zh"></div><div class="cell zh"></div><div class="cell zh"></div><div class="cell zh"></div>
+      <div class="cell zh"></div><div class="cell zh"></div><div class="cell zh"></div>
+    </div>
+
+    <h2 class="sec" data-i18n="ru">Как <em>заполнять</em></h2>
+    <h2 class="sec" data-i18n="en">How to <em>fill it in</em></h2>
+    <div class="card cream">
+      <ul style="font-size:14px;line-height:1.8;list-style:none" data-i18n="ru">
+        <li>→ <b>Био-наклейка</b> — за артефакт дня (запись в журнале + рабочий код).</li>
+        <li>→ <b>EN-наклейка</b> — за участие в Helix-7-окне (sentence frame использован).</li>
+        <li>→ <b>ZH-наклейка</b> — за произнесённую фразу с правильным тоном (на ZH-окне или в течение дня).</li>
+        <li>→ Наклейки разные: круглые зелёные, прямоугольные синие, звёздочки красные. Закупка — см. список материалов.</li>
+        <li>→ В конце смены считаем: 50+ из 54 = «Полный экипаж», 40+ = «Уверенный исследователь», 30+ = «Прошёл смену», ниже — без оценки, никому не сообщаем.</li>
+      </ul>
+      <ul style="font-size:14px;line-height:1.8;list-style:none" data-i18n="en">
+        <li>→ <b>Bio sticker</b> — for the day's artefact (journal entry + working code).</li>
+        <li>→ <b>EN sticker</b> — for participation in the Helix-7 session (sentence frame used).</li>
+        <li>→ <b>ZH sticker</b> — for saying a phrase with correct tone (during ZH session or any time in the day).</li>
+        <li>→ Different sticker shapes: round green, rectangular blue, red star. Procurement — see materials list.</li>
+        <li>→ At camp end, count: 50+ out of 54 = «Full crew», 40+ = «Confident explorer», 30+ = «Completed camp», below — no grade, not communicated to anyone.</li>
+      </ul>
+    </div>
+
+    <footer class="copyright-footer">
+      <span class="cf-mark">Powered by <em>©BioIntellekt</em></span>
+      <span class="cf-meta">Карта наклеек 18×3</span>
+    </footer>
+  </main>
+</div>
+<script src="shared.js"></script>
+</body>
+</html>

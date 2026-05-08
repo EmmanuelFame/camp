@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Био-IT : «от ДНК до кода» · Профильный лагерь · 1–18 июня 2026 · Кольцово</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700;800&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Caveat:wght@400..700&family=Noto+Serif+SC:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --leaf:#3FA34D;--leaf-deep:#226B2C;--mint:#A8D9B5;
+    --lab:#1F7A8C;--lab-deep:#0F4C5C;
+    --blossom:#E97FA0;--pollen:#F4C84A;
+    --cinnabar:#C8362C;--cinnabar-deep:#7A1F18;
+    --plum:#7A5CB3;--plum-deep:#3D2B66;
+    --cream:#FFF6E2;--paper:#FFFBF0;
+    --ink:#1F2D1A;--ink-soft:#4a5848;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--paper);color:var(--ink);font-family:"Manrope",system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  body{
+    background-image:
+      radial-gradient(ellipse at top left, rgba(63,163,77,.16), transparent 55%),
+      radial-gradient(ellipse at top right, rgba(122,92,179,.12), transparent 55%),
+      radial-gradient(ellipse at bottom, rgba(200,54,44,.08), transparent 60%);
+    background-attachment:fixed;min-height:100vh;
+  }
+  .grain{position:fixed;inset:0;pointer-events:none;opacity:.04;mix-blend-mode:multiply;z-index:1;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+  .wrap{max-width:1100px;margin:0 auto;padding:28px 24px 80px;position:relative;z-index:2}
+
+  /* NAV */
+  nav.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:14px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:"Unbounded",sans-serif;font-weight:700;font-size:20px;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+  .brand .dot{width:32px;height:32px;border-radius:8px;background:var(--cinnabar);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);display:flex;align-items:center;justify-content:center;color:var(--cream);font-family:"Noto Serif SC",serif;font-size:18px;font-weight:900;transform:rotate(-3deg)}
+  nav.top ul{display:flex;list-style:none;gap:6px;flex-wrap:wrap}
+  nav.top a.lnk{display:inline-block;padding:8px 14px;border-radius:99px;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;border:2px solid transparent;transition:all .15s}
+  nav.top a.lnk:hover{border-color:var(--ink);background:var(--cream)}
+  nav.top a.lnk.cta{background:var(--cinnabar);color:var(--cream);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+  nav.top a.lnk.cta:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink);background:var(--cinnabar-deep)}
+
+  /* HERO */
+  .hero{
+    border:2.5px solid var(--ink);border-radius:28px;
+    padding:42px 44px 38px;
+    background:linear-gradient(160deg,#E8F5DD 0%,#C2E4C8 60%,#9FCDB0 100%);
+    box-shadow:8px 8px 0 var(--ink);position:relative;overflow:hidden;
+    display:grid;grid-template-columns:1.3fr .9fr;gap:40px;align-items:center;
+  }
+  .hero .stamp{position:absolute;top:24px;right:28px;width:90px;height:90px;background:var(--cinnabar);border:4px solid var(--cinnabar);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--cream);transform:rotate(6deg);box-shadow:5px 5px 0 var(--ink);z-index:4}
+  .stamp .zh{font-family:"Noto Serif SC",serif;font-weight:900;font-size:24px;line-height:.95}
+  .stamp small{font-family:"JetBrains Mono",monospace;font-size:8px;letter-spacing:1.5px;margin-top:4px}
+  .eyebrow{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;background:var(--ink);color:var(--cream);padding:6px 14px;border-radius:99px;font-weight:500;margin-bottom:18px}
+  h1{font-family:"Unbounded",sans-serif;font-weight:600;font-size:54px;line-height:.98;letter-spacing:-.025em;margin-bottom:18px}
+  h1 em{font-style:italic;color:var(--lab-deep);font-weight:500}
+  h1 .zh{font-family:"Noto Serif SC",serif;font-weight:900;color:var(--cinnabar-deep);font-size:48px}
+  .lead{font-size:17px;line-height:1.55;color:var(--ink);font-weight:500;max-width:540px}
+  .lead b{font-weight:700}
+  .ctas{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px}
+  .btn{
+    font-family:"Unbounded",sans-serif;font-size:15px;font-weight:600;
+    border:2.5px solid var(--ink);padding:14px 24px;border-radius:99px;cursor:pointer;
+    text-decoration:none;display:inline-flex;align-items:center;gap:10px;letter-spacing:-.01em;
+    transition:transform .15s, box-shadow .15s;
+  }
+  .btn-primary{background:var(--cinnabar);color:var(--cream);box-shadow:5px 5px 0 var(--ink)}
+  .btn-primary:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+  .btn-ghost{background:var(--paper);color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
+  .btn-ghost:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+
+  /* PETRI ART */
+  .petri{position:relative;width:100%;aspect-ratio:1;max-width:340px;margin-left:auto}
+  .petri svg{width:100%;height:100%}
+
+  /* META BAR */
+  .meta-bar{
+    margin-top:24px;border:2.5px solid var(--ink);border-radius:18px;
+    background:var(--paper);box-shadow:5px 5px 0 var(--ink);
+    padding:0;display:grid;grid-template-columns:repeat(4,1fr);overflow:hidden;
+  }
+  .meta-bar .cell{padding:18px 22px;border-right:2px solid var(--ink);display:flex;align-items:center;gap:14px}
+  .meta-bar .cell:last-child{border-right:none}
+  .meta-bar .cell .k{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink-soft);margin-bottom:4px;font-weight:600}
+  .meta-bar .cell .v{font-family:"Unbounded",sans-serif;font-size:18px;font-weight:600;color:var(--ink);line-height:1.05;letter-spacing:-.01em}
+  .meta-bar .cell .v small{font-family:"Manrope",sans-serif;font-weight:500;font-size:13px;display:block;color:var(--ink-soft);margin-top:3px;letter-spacing:0;text-transform:none}
+  .meta-bar .cell .ico{width:42px;height:42px;flex-shrink:0;border:2px solid var(--ink);border-radius:12px;display:flex;align-items:center;justify-content:center;box-shadow:2px 2px 0 var(--ink);color:var(--cream)}
+  .meta-bar .cell .ico svg{width:20px;height:20px}
+  .ico.green{background:var(--leaf)}.ico.lab{background:var(--lab)}.ico.cin{background:var(--cinnabar)}.ico.plum{background:var(--plum)}
+
+  /* SECTIONS */
+  section{margin-top:48px}
+  .sect-head{margin-bottom:24px}
+  .sect-num{font-family:"Caveat",cursive;font-size:24px;color:var(--blossom);font-weight:700;transform:rotate(-2deg);display:inline-block;margin-bottom:4px}
+  h2{font-family:"Unbounded",sans-serif;font-weight:500;font-size:36px;line-height:1;letter-spacing:-.02em;max-width:760px}
+  h2 em{font-style:italic;color:var(--lab)}
+  h2 .zh{font-family:"Noto Serif SC",serif;font-weight:900;color:var(--cinnabar);font-size:32px}
+  .sect-sub{margin-top:10px;font-size:15px;color:var(--ink-soft);max-width:680px;line-height:1.55}
+
+  /* TRACKS */
+  .tracks{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .track{
+    border:2.5px solid var(--ink);border-radius:20px;padding:24px 22px;
+    background:var(--paper);box-shadow:6px 6px 0 var(--ink);position:relative;overflow:hidden;
+    transition:transform .15s, box-shadow .15s;
+  }
+  .track:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}
+  .track .ribbon{position:absolute;top:14px;right:-30px;transform:rotate(35deg);background:var(--ink);color:var(--cream);padding:4px 36px;font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:600;letter-spacing:1px}
+  .track .badge{display:inline-flex;align-items:center;gap:8px;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:5px 11px;border-radius:99px;font-weight:700;border:1.5px solid var(--ink);margin-bottom:14px}
+  .t-bio .badge{background:#D8EBC9;color:var(--leaf-deep)}
+  .t-en .badge{background:#C2E2EA;color:var(--lab-deep)}
+  .t-zh .badge{background:#F8D9D5;color:var(--cinnabar-deep)}
+  .track h3{font-family:"Unbounded",sans-serif;font-weight:600;font-size:22px;line-height:1.05;letter-spacing:-.01em;margin-bottom:8px}
+  .track h3 .zh{font-family:"Noto Serif SC",serif;font-weight:900;font-size:20px}
+  .track p{font-size:14px;line-height:1.5;color:var(--ink-soft)}
+  .track ul{list-style:none;margin-top:12px;padding-top:12px;border-top:1.5px dashed rgba(31,45,26,.18)}
+  .track li{font-size:13px;color:var(--ink);padding:5px 0;display:flex;gap:8px}
+  .track li::before{content:"●";color:var(--blossom);font-size:10px;line-height:1.6}
+
+  /* WHY (parents) */
+  .why{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .why .card{
+    border:2.5px solid var(--ink);border-radius:18px;padding:22px;
+    background:linear-gradient(135deg,#FFF6E2,#FFE9C7);box-shadow:5px 5px 0 var(--ink);
+    display:flex;gap:16px;align-items:flex-start;
+  }
+  .why .card.alt{background:linear-gradient(135deg,#E0D5EC,#CFC0E1)}
+  .why .card.alt2{background:linear-gradient(135deg,#D8EBC9,#B6D4A6)}
+  .why .card.alt3{background:linear-gradient(135deg,#C2E2EA,#9DC9D5)}
+  .why .card .ico{width:48px;height:48px;flex-shrink:0;background:var(--ink);color:var(--cream);border-radius:14px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--cinnabar);display:flex;align-items:center;justify-content:center}
+  .why .card h4{font-family:"Unbounded",sans-serif;font-weight:600;font-size:17px;letter-spacing:-.01em;margin-bottom:6px}
+  .why .card p{font-size:14px;color:var(--ink);line-height:1.5;font-weight:500}
+
+  /* TIMELINE — 18 days */
+  .timeline{
+    border:2.5px solid var(--ink);border-radius:20px;background:var(--paper);
+    box-shadow:6px 6px 0 var(--ink);padding:28px 30px;
+  }
+  .modules{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+  .mod{border:2px solid var(--ink);border-radius:14px;padding:14px;background:var(--cream);position:relative}
+  .mod .num{position:absolute;top:-12px;left:14px;background:var(--ink);color:var(--cream);font-family:"JetBrains Mono",monospace;font-size:10px;padding:3px 9px;border-radius:6px;letter-spacing:1px;font-weight:700}
+  .mod h5{font-family:"Unbounded",sans-serif;font-size:14px;font-weight:600;line-height:1.1;margin:8px 0 5px;letter-spacing:-.01em}
+  .mod p{font-size:11.5px;color:var(--ink-soft);line-height:1.4}
+  .mod .days{font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--cinnabar);font-weight:700;margin-top:6px;letter-spacing:.5px}
+  .day-strip{display:flex;gap:3px;margin-top:18px}
+  .day-strip .day{flex:1;height:30px;background:var(--cream);border:1.5px solid var(--ink);border-radius:5px;display:flex;align-items:center;justify-content:center;font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:700;color:var(--ink-soft)}
+  .day-strip .day.m1{background:#D8EBC9}
+  .day-strip .day.m2{background:#C2E2EA}
+  .day-strip .day.m3{background:#F8D9D5}
+  .day-strip .day.m4{background:#E0D5EC}
+
+  /* DAY SAMPLE */
+  .sample{display:grid;grid-template-columns:1fr 1.4fr;gap:24px;align-items:start}
+  .sample .left{border:2.5px solid var(--ink);border-radius:20px;background:linear-gradient(135deg,#FFE9C7,#FFD89A);box-shadow:6px 6px 0 var(--ink);padding:26px}
+  .sample .left .tag{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;background:var(--ink);color:var(--cream);padding:5px 12px;border-radius:99px;font-weight:600;margin-bottom:12px}
+  .sample h3{font-family:"Unbounded",sans-serif;font-weight:600;font-size:24px;letter-spacing:-.01em;margin-bottom:8px;line-height:1.1}
+  .sample h3 em{color:var(--lab-deep);font-style:italic;font-weight:500}
+  .sample .left p{font-size:14px;color:var(--ink);line-height:1.55}
+  .schedule{border:2.5px solid var(--ink);border-radius:20px;background:var(--paper);box-shadow:6px 6px 0 var(--ink);padding:8px 0;overflow:hidden}
+  .slot{display:grid;grid-template-columns:90px 1fr;gap:14px;padding:12px 22px;border-bottom:1.5px dashed rgba(31,45,26,.16);align-items:center}
+  .slot:last-child{border-bottom:none}
+  .slot .t{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;color:var(--cinnabar)}
+  .slot .a{font-size:14px;color:var(--ink);font-weight:500;line-height:1.4}
+  .slot .a b{font-weight:700;display:inline-block;margin-right:6px}
+  .slot .a .pill{display:inline-block;background:#D8EBC9;border:1.5px solid var(--ink);padding:1px 8px;border-radius:99px;font-family:"JetBrains Mono",monospace;font-size:9px;font-weight:700;color:var(--leaf-deep);letter-spacing:.5px;margin-left:6px;vertical-align:1px}
+  .slot .a .pill.lab{background:#C2E2EA;color:var(--lab-deep)}
+  .slot .a .pill.zh{background:#F8D9D5;color:var(--cinnabar-deep)}
+
+  /* PRICING */
+  .price{
+    border:3px solid var(--ink);border-radius:24px;
+    background:linear-gradient(160deg,#FFF6E2 0%,#FFE9C7 60%,#FFD89A 100%);
+    box-shadow:8px 8px 0 var(--ink);padding:36px 40px;
+    display:grid;grid-template-columns:1.2fr 1fr;gap:36px;align-items:center;position:relative;overflow:hidden;
+  }
+  .price::before{content:"特价";position:absolute;top:-30px;right:-20px;font-family:"Noto Serif SC",serif;font-size:200px;font-weight:900;color:rgba(200,54,44,.06);line-height:1}
+  .price .left{position:relative;z-index:2}
+  .price .num{font-family:"Unbounded",sans-serif;font-size:84px;font-weight:700;line-height:1;letter-spacing:-.04em;color:var(--cinnabar-deep);margin-bottom:6px}
+  .price .num small{font-family:"Manrope",sans-serif;font-weight:600;font-size:24px;color:var(--ink);margin-left:6px;letter-spacing:0}
+  .price .strike{font-size:14px;color:var(--ink-soft);font-weight:500;margin-bottom:14px}
+  .price h3{font-family:"Unbounded",sans-serif;font-weight:600;font-size:26px;letter-spacing:-.02em;margin-bottom:10px;line-height:1.05}
+  .price p{font-size:14px;color:var(--ink);line-height:1.55;margin-bottom:18px;font-weight:500;max-width:380px}
+  .incl{position:relative;z-index:2;background:var(--paper);border:2.5px solid var(--ink);border-radius:16px;padding:20px 22px;box-shadow:4px 4px 0 var(--ink)}
+  .incl h4{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink);margin-bottom:12px;font-weight:700}
+  .incl ul{list-style:none}
+  .incl li{font-size:13.5px;padding:5px 0 5px 22px;position:relative;color:var(--ink);line-height:1.4}
+  .incl li::before{content:"✓";position:absolute;left:0;top:5px;color:var(--leaf-deep);font-weight:900;font-size:14px}
+
+  /* QUOTE */
+  .quote{
+    border:2.5px solid var(--ink);border-radius:20px;background:linear-gradient(135deg,#E0D5EC,#CFC0E1);
+    box-shadow:6px 6px 0 var(--ink);padding:30px 36px;position:relative;
+  }
+  .quote::before{content:"\201C";position:absolute;top:-40px;left:20px;font-family:"Noto Serif SC",serif;font-size:160px;color:var(--plum);line-height:1;font-weight:900;opacity:.5}
+  .quote q{display:block;font-family:"Unbounded",sans-serif;font-style:italic;font-size:22px;font-weight:400;line-height:1.35;color:var(--ink);quotes:none;letter-spacing:-.01em;margin-bottom:14px;position:relative;z-index:2}
+  .quote .who{display:flex;align-items:center;gap:12px}
+  .quote .who .av{width:46px;height:46px;border-radius:50%;background:var(--paper);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);display:flex;align-items:center;justify-content:center;font-family:"Unbounded",sans-serif;font-weight:700;color:var(--plum-deep);font-size:18px}
+  .quote .who b{font-family:"Unbounded",sans-serif;font-size:14px;font-weight:600;display:block}
+  .quote .who small{font-size:12px;color:var(--ink-soft);font-weight:500;display:block}
+
+  /* FAQ */
+  .faqgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .qa{
+    border:2.5px solid var(--ink);border-radius:14px;background:var(--paper);box-shadow:4px 4px 0 var(--ink);
+    padding:18px 20px;
+  }
+  .qa b{font-family:"Unbounded",sans-serif;font-size:15px;font-weight:600;color:var(--ink);display:block;margin-bottom:6px;letter-spacing:-.01em}
+  .qa p{font-size:13.5px;color:var(--ink-soft);line-height:1.5}
+
+  /* FINAL CTA */
+  .final{
+    border:3px solid var(--ink);border-radius:24px;
+    background:linear-gradient(135deg,var(--cinnabar) 0%,var(--cinnabar-deep) 100%);
+    color:var(--cream);box-shadow:8px 8px 0 var(--ink);padding:44px 40px;text-align:center;position:relative;overflow:hidden;
+  }
+  .final::before{content:"三合一";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:"Noto Serif SC",serif;font-size:280px;font-weight:900;color:rgba(255,246,226,.07);line-height:1;letter-spacing:-.05em}
+  .final h3{font-family:"Unbounded",sans-serif;font-weight:600;font-size:36px;letter-spacing:-.02em;margin-bottom:10px;position:relative;z-index:2;line-height:1.05}
+  .final h3 em{color:var(--pollen);font-style:italic;font-weight:500}
+  .final p{font-size:16px;line-height:1.5;margin-bottom:24px;font-weight:500;position:relative;z-index:2;opacity:.92;max-width:560px;margin-left:auto;margin-right:auto}
+  .final .btn-pollen{background:var(--pollen);color:var(--ink);border-color:var(--ink);box-shadow:5px 5px 0 var(--ink);position:relative;z-index:2;font-size:18px;padding:16px 32px}
+  .final .btn-pollen:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+  .final .ph{font-family:"Unbounded",sans-serif;font-weight:600;font-size:18px;margin-top:18px;position:relative;z-index:2;letter-spacing:-.01em}
+  .final .ph a{color:var(--cream);text-decoration:none;border-bottom:2px dotted rgba(255,246,226,.5)}
+
+  /* FOOT */
+  .foot{margin-top:36px;padding:24px 28px;border:2px solid var(--ink);border-radius:16px;background:var(--cream);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--ink-soft)}
+  .foot b{color:var(--ink);font-weight:700}
+  .foot em{font-style:normal;color:var(--cinnabar);font-weight:700}
+  .foot .links{display:flex;gap:14px;flex-wrap:wrap}
+  .foot .links a{color:var(--ink);text-decoration:none;font-weight:600;border-bottom:1.5px dotted var(--ink-soft)}
+
+  @media (max-width:880px){
+    .hero{grid-template-columns:1fr;padding:32px 26px}
+    .petri{max-width:240px;margin:0 auto}
+    h1{font-size:40px}
+    .meta-bar{grid-template-columns:1fr 1fr}
+    .meta-bar .cell{border-right:none;border-bottom:2px solid var(--ink)}
+    .meta-bar .cell:nth-child(2n){border-right:none}
+    .tracks{grid-template-columns:1fr}
+    .why{grid-template-columns:1fr}
+    .modules{grid-template-columns:1fr 1fr}
+    .sample{grid-template-columns:1fr}
+    .price{grid-template-columns:1fr;padding:28px}
+    .price .num{font-size:64px}
+    .faqgrid{grid-template-columns:1fr}
+    .final h3{font-size:26px}
+    h2{font-size:28px}
+  }
+  @media (max-width:520px){
+    nav.top ul{width:100%;justify-content:flex-start}
+    .meta-bar{grid-template-columns:1fr}
+    .modules{grid-template-columns:1fr}
+    .day-strip .day{font-size:8px}
+  }
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<div class="wrap">
+
+  <!-- NAV -->
+  <nav class="top">
+    <a class="brand" href="index.html">
+      <span>Био-IT : «от ДНК до кода»</span>
+    </a>
+    <ul>
+      <li><a class="lnk" href="index.html">Главная</a></li>
+      <li><a class="lnk" href="team.html">Команда</a></li>
+      <li><a class="lnk" href="contact.html">Контакты</a></li>
+      <li><a class="lnk cta" href="forms_ecamp_ru_bioit-2026.html">Записаться →</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="stamp">
+      <div class="zh">三合一</div>
+      <small>EST. 2026</small>
+    </div>
+    <div>
+      <span class="eyebrow">Лето 2026 · Профильный Лагерь · 5–6 класс · Кольцово</span>
+      <h1>Био&nbsp;<em>-</em>&nbsp;IT&nbsp;<em>-</em>&nbsp;<em>От пары оснований до своего скрипта</em></h1>
+      <p class="lead"><b>18 дней лета,</b> когда ребёнок выделяет ДНК из клубники, защищает мини-исследование на английском и узнаёт первые 60 иероглифов через еду, дружбу и природу. Без зубрёжки, без оценок — только настоящие проекты и три новых способа смотреть на мир.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="forms_ecamp_ru_bioit-2026.html">Записать ребёнка <span>→</span></a>
+        <a class="btn btn-ghost" href="Programma_BioIT_Smena_2026_v2-print.html">Скачать программу</a>
+      </div>
+    </div>
+
+    <!-- Petri-style art -->
+    <div class="petri">
+      <svg viewBox="0 0 340 340" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="dish" cx="50%" cy="45%" r="55%">
+            <stop offset="0%" stop-color="#FFF6E2"/>
+            <stop offset="70%" stop-color="#E8F5DD"/>
+            <stop offset="100%" stop-color="#9FCDB0"/>
+          </radialGradient>
+        </defs>
+        <!-- Dish -->
+        <circle cx="170" cy="170" r="155" fill="url(#dish)" stroke="#1F2D1A" stroke-width="5"/>
+        <circle cx="170" cy="170" r="155" fill="none" stroke="#1F2D1A" stroke-width="1" opacity=".3" stroke-dasharray="4 6"/>
+        <!-- Colonies (cells) -->
+        <circle cx="120" cy="140" r="22" fill="#3FA34D" opacity=".75" stroke="#1F2D1A" stroke-width="2"/>
+        <circle cx="125" cy="138" r="6" fill="#1F2D1A" opacity=".3"/>
+        <circle cx="220" cy="150" r="28" fill="#E97FA0" opacity=".75" stroke="#1F2D1A" stroke-width="2"/>
+        <circle cx="225" cy="148" r="8" fill="#1F2D1A" opacity=".3"/>
+        <circle cx="180" cy="220" r="34" fill="#7A5CB3" opacity=".7" stroke="#1F2D1A" stroke-width="2"/>
+        <circle cx="186" cy="218" r="10" fill="#1F2D1A" opacity=".3"/>
+        <circle cx="100" cy="220" r="14" fill="#F4C84A" opacity=".85" stroke="#1F2D1A" stroke-width="2"/>
+        <circle cx="245" cy="220" r="10" fill="#1F7A8C" opacity=".8" stroke="#1F2D1A" stroke-width="2"/>
+        <circle cx="155" cy="115" r="8" fill="#C8362C" opacity=".75" stroke="#1F2D1A" stroke-width="1.5"/>
+        <!-- DNA helix overlay -->
+        <g stroke="#1F2D1A" stroke-width="2" fill="none" opacity=".7">
+          <path d="M170 60 Q140 100 170 140 Q200 180 170 220 Q140 260 170 300" stroke="#226B2C" stroke-width="2.5"/>
+          <path d="M170 60 Q200 100 170 140 Q140 180 170 220 Q200 260 170 300" stroke="#7A1F18" stroke-width="2.5"/>
+          <line x1="155" y1="80" x2="185" y2="80" stroke="#1F2D1A"/>
+          <line x1="150" y1="105" x2="190" y2="105" stroke="#1F2D1A"/>
+          <line x1="155" y1="130" x2="185" y2="130" stroke="#1F2D1A"/>
+          <line x1="150" y1="155" x2="190" y2="155" stroke="#1F2D1A"/>
+          <line x1="155" y1="180" x2="185" y2="180" stroke="#1F2D1A"/>
+          <line x1="150" y1="205" x2="190" y2="205" stroke="#1F2D1A"/>
+          <line x1="155" y1="230" x2="185" y2="230" stroke="#1F2D1A"/>
+          <line x1="150" y1="255" x2="190" y2="255" stroke="#1F2D1A"/>
+          <line x1="155" y1="280" x2="185" y2="280" stroke="#1F2D1A"/>
+        </g>
+        <!-- Label -->
+        <g transform="translate(170 320)">
+          <rect x="-50" y="-8" width="100" height="22" rx="6" fill="#FFF6E2" stroke="#1F2D1A" stroke-width="1.5"/>
+          <text x="0" y="6" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#1F2D1A" letter-spacing="1.5">SAMPLE 01</text>
+        </g>
+      </svg>
+    </div>
+  </header>
+
+  <!-- META BAR -->
+  <div class="meta-bar">
+    <div class="cell">
+      <div class="ico green">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>
+      </div>
+      <div>
+        <div class="k">Даты</div>
+        <div class="v">1—18 июня<small>2026 года</small></div>
+      </div>
+    </div>
+    <div class="cell">
+      <div class="ico lab">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v6M9 8h6M7 20l5-12 5 12M5 20h14"/></svg>
+      </div>
+      <div>
+        <div class="k">Возраст</div>
+        <div class="v">5—6 класс<small>10—12 лет</small></div>
+      </div>
+    </div>
+    <div class="cell">
+      <div class="ico cin">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      </div>
+      <div>
+        <div class="k">Площадка</div>
+        <div class="v">Лицей №21<small>рп. Кольцово, НСО</small></div>
+      </div>
+    </div>
+    <div class="cell">
+      <div class="ico plum">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+      </div>
+      <div>
+        <div class="k">Стоимость</div>
+        <div class="v">4&nbsp;500 ₽<small>за всю смену</small></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRACKS -->
+  <section>
+    <div class="sect-head">
+      <div class="sect-num">~ что внутри ~</div>
+      <h2>Три трека, <em>сплетённых</em> в один проект <span class="zh">三合一</span></h2>
+      <p class="sect-sub">Каждый день ребёнок прикасается ко всем трём областям через одну общую тему — клубника, ДНК, экосистема пруда, лицо друга. Так языки и наука перестают быть «школьными предметами» и становятся инструментами.</p>
+    </div>
+    <div class="tracks">
+      <div class="track t-bio">
+        <div class="ribbon">CORE</div>
+        <span class="badge">● Био-IT</span>
+        <h3>ДНК, микроскопы, биоинформатика</h3>
+        <p>Выделяем ДНК из клубники, читаем штрихкоды видов, программируем простые биологические алгоритмы.</p>
+        <ul>
+          <li>5 настоящих лабораторных работ</li>
+          <li>Первые шаги в биоинформатике</li>
+          <li>Защита проекта в финале смены</li>
+        </ul>
+      </div>
+      <div class="track t-en">
+        <span class="badge">● English</span>
+        <h3>Английский <em>как лабораторный</em> язык</h3>
+        <p>Не учебник — а реальные термины, которыми пользуются учёные: <i>cell, sample, hypothesis, observe</i>.</p>
+        <ul>
+          <li>30+ научных слов в активе</li>
+          <li>Презентация эксперимента на EN</li>
+          <li>Носитель языка ведёт ежедневные сессии</li>
+        </ul>
+      </div>
+      <div class="track t-zh">
+        <span class="badge">● <span style="font-family:'Noto Serif SC',serif;font-weight:900">中文</span></span>
+        <h3>Китайский: <span class="zh">汉字</span> через игру</h3>
+        <p>Иероглифы как мини-картинки: 木 — дерево, 水 — вода, 人 — человек. Тоны через песни и движения.</p>
+        <ul>
+          <li>60 первых иероглифов</li>
+          <li>Каллиграфия и тоновые игры</li>
+          <li>Прописи + плакат «Семейное древо»</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section>
+    <div class="sect-head">
+      <div class="sect-num">~ для родителей ~</div>
+      <h2>Почему это <em>работает</em>, а не выматывает ребёнка</h2>
+      <p class="sect-sub">Программу разрабатывали биоинформатик-исследователь, носитель английского, носитель китайского и детский психолог — чтобы дни были насыщенными, но не «школьными».</p>
+    </div>
+    <div class="why">
+      <div class="card">
+        <div class="ico">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12l4 4L21 4"/></svg>
+        </div>
+        <div>
+          <h4>Без оценок и контрольных</h4>
+          <p>Прогресс измеряется не баллами, а наблюдениями в полевом дневнике, штампами в «паспорте» и финальным проектом, который ребёнок забирает домой.</p>
+        </div>
+      </div>
+      <div class="card alt">
+        <div class="ico">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>
+        </div>
+        <div>
+          <h4>Команда из 7 + взрослых на смену</h4>
+          <p>Биоинформатик, преподаватель английского, носитель китайского, директор смены, детский психолог и два вожатых — чтобы у каждого ребёнка было живое внимание.</p>
+        </div>
+      </div>
+      <div class="card alt2">
+        <div class="ico">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L4 7v6c0 4 3 7 8 9 5-2 8-5 8-9V7l-8-5z"/></svg>
+        </div>
+        <div>
+          <h4>Лицей №21 — настоящая лаборатория</h4>
+          <p>Биотехнологический лицей в Кольцово даёт нам микроскопы, центрифуги и реагенты — ребёнок работает с тем же оборудованием, что и старшеклассники-олимпиадники.</p>
+        </div>
+      </div>
+      <div class="card alt3">
+        <div class="ico">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s-8-4.5-8-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 7.5-8 12-8 12z" transform="translate(-1 -1)"/></svg>
+        </div>
+        <div>
+          <h4>Психолог сопровождает каждый день</h4>
+          <p>Утренний круг и вечерний «градусник настроения» — мы замечаем, если ребёнку трудно, и помогаем мягко, без давления и публичности.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section>
+    <div class="sect-head">
+      <div class="sect-num">~ ритм смены ~</div>
+      <h2>18 дней, четыре <em>модуля</em>, один большой проект</h2>
+      <p class="sect-sub">Каждый модуль — новая ступень. От «знакомимся с клеткой» до «защищаем своё исследование на трёх языках».</p>
+    </div>
+    <div class="timeline">
+      <div class="modules">
+        <div class="mod">
+          <div class="num">M1</div>
+          <h5>Знакомство с живым</h5>
+          <p>Клетки, микроскопы, первые слова на EN/ZH.</p>
+          <div class="days">ДНИ 1—5</div>
+        </div>
+        <div class="mod">
+          <div class="num">M2</div>
+          <h5>ДНК и штрихкод</h5>
+          <p>Выделяем ДНК клубники, читаем геном вида.</p>
+          <div class="days">ДНИ 6—9</div>
+        </div>
+        <div class="mod">
+          <div class="num">M3</div>
+          <h5>Экосистема</h5>
+          <p>Полевые работы у пруда, моделирование.</p>
+          <div class="days">ДНИ 10—14</div>
+        </div>
+        <div class="mod">
+          <div class="num">M4</div>
+          <h5>Защита проекта</h5>
+          <p>Готовим презентацию на EN/ZH, выступаем.</p>
+          <div class="days">ДНИ 15—18</div>
+        </div>
+      </div>
+      <div class="day-strip">
+        <div class="day m1">1</div><div class="day m1">2</div><div class="day m1">3</div><div class="day m1">4</div><div class="day m1">5</div>
+        <div class="day m2">6</div><div class="day m2">7</div><div class="day m2">8</div><div class="day m2">9</div>
+        <div class="day m3">10</div><div class="day m3">11</div><div class="day m3">12</div><div class="day m3">13</div><div class="day m3">14</div>
+        <div class="day m4">15</div><div class="day m4">16</div><div class="day m4">17</div><div class="day m4">18</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAY SAMPLE -->
+  <section>
+    <div class="sect-head">
+      <div class="sect-num">~ один день из жизни ~</div>
+      <h2>Как выглядит <em>обычный</em> день в Био-IT</h2>
+    </div>
+    <div class="sample">
+      <div class="left">
+        <span class="tag">День 7 · модуль ДНК</span>
+        <h3>«Извлекаем <em>ДНК клубники</em>»</h3>
+        <p>Дети сами разрушают клетки ягоды, осаждают ДНК спиртом и видят настоящие нити в пробирке. Параллельно учат EN-термины <i>cell · membrane · DNA · sample</i> и иероглифы <span class="zh">果 实</span> (плод/ягода).</p>
+      </div>
+      <div class="schedule">
+        <div class="slot"><div class="t">09:00</div><div class="a"><b>Утренний круг</b> — настроение, план дня</div></div>
+        <div class="slot"><div class="t">09:30</div><div class="a"><b>EN warm-up</b> <span class="pill lab">English</span> — словарь дня</div></div>
+        <div class="slot"><div class="t">10:00</div><div class="a"><b>Лаборатория</b> <span class="pill">Био-IT</span> — экстракция ДНК</div></div>
+        <div class="slot"><div class="t">11:30</div><div class="a"><b>Полевой дневник</b> — записываем наблюдения</div></div>
+        <div class="slot"><div class="t">12:00</div><div class="a"><b>Обед</b> в столовой лицея</div></div>
+        <div class="slot"><div class="t">13:00</div><div class="a"><b>Иероглифы</b> <span class="pill zh">中文</span> — <span class="zh">果 实</span> через рисунок</div></div>
+        <div class="slot"><div class="t">14:00</div><div class="a"><b>Игра</b> «Тоновые охотники» <span class="pill zh">中文</span></div></div>
+        <div class="slot"><div class="t">15:00</div><div class="a"><b>Свободный проект</b> — выбираем тему</div></div>
+        <div class="slot"><div class="t">16:00</div><div class="a"><b>Градусник дня</b> — рефлексия, прощание</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section>
+    <div class="price">
+      <div class="left">
+        <div class="num">4 500<small>₽</small></div>
+        <div class="strike">за все 18 дней</div>
+        <h3>Полная программа, <em>без доплат</em></h3>
+        <p>Реагенты, материалы, обед в столовой лицея, печатные тетради, паспорт исследователя и финальный диплом — всё уже внутри стоимости.</p>
+        <a class="btn btn-primary" href="forms_ecamp_ru_bioit-2026.html">Записаться сейчас →</a>
+      </div>
+      <div class="incl">
+        <h4>Что входит в стоимость</h4>
+        <ul>
+          <li>18 дней программы (9:00—16:00)</li>
+          <li>Все лабораторные реагенты и расходники</li>
+          <li>Обед и два полдника</li>
+          <li>«Паспорт исследователя» и полевой дневник</li>
+          <li>Прописи иероглифов и тетрадь EN</li>
+          <li>Финальный диплом по трём трекам</li>
+          <li>Сопровождение психолога ежедневно</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <section>
+    <div class="quote">
+      <q>Дочка пришла домой, выложила на стол клубнику и сказала: «мама, давай посмотрим её ДНК». Это лучшее, что случилось с её любопытством за последние два года.</q>
+      <div class="who">
+        <div class="av">М.К.</div>
+        <div>
+          <b>Мария К.</b>
+          <small>мама Анны, 11 лет · пилотная группа 2025</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section>
+    <div class="sect-head">
+      <div class="sect-num">~ родители спрашивают ~</div>
+      <h2>Часто задаваемые <em>вопросы</em></h2>
+    </div>
+    <div class="faqgrid">
+      <div class="qa">
+        <b>Нужна ли база по английскому или китайскому?</b>
+        <p>Нет. Программа рассчитана на нулевой уровень обоих языков — мы строим всё с азов через игру и контекст.</p>
+      </div>
+      <div class="qa">
+        <b>А если ребёнок боится опытов или новой обстановки?</b>
+        <p>На смене работает детский психолог. В первые дни — только мягкие практики, утренний и вечерний круг.</p>
+      </div>
+      <div class="qa">
+        <b>Что с питанием? Учитываете ли аллергии?</b>
+        <p>Обед готовит столовая лицея, в анкете записи указываются все ограничения — мы согласуем меню индивидуально.</p>
+      </div>
+      <div class="qa">
+        <b>Как добраться до Кольцово?</b>
+        <p>Из Новосибирска — маршрутки и автобусы (40—50 мин). Группе родителей при необходимости поможем организовать сбор.</p>
+      </div>
+      <div class="qa">
+        <b>Можно ли пропускать дни?</b>
+        <p>Можно, но программа — связная история: чем меньше пропусков, тем целостнее опыт. Минимум 14 из 18 дней рекомендуем.</p>
+      </div>
+      <div class="qa">
+        <b>Что ребёнок принесёт домой?</b>
+        <p>Полевой дневник, пробирку с ДНК клубники, прописи иероглифов, плакат «семейное древо», диплом и видеозапись защиты.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section>
+    <div class="final">
+      <h3>Места <em>ограничены</em>: всего 18 в смене</h3>
+      <p>Мы намеренно держим маленькую группу, чтобы каждый ребёнок успел поработать с микроскопом, выступить и получить внимание команды.</p>
+      <a class="btn btn-pollen" href="forms_ecamp_ru_bioit-2026.html">Заполнить заявку →</a>
+      <div class="ph">или позвоните: <a href="tel:+79875099818">+7 987 509-98-18</a></div>
+    </div>
+  </section>
+
+  <!-- FOOT -->
+  <footer class="foot">
+    <div><b>Био-IT : «от ДНК до кода»</b> · Профильный Лагерь · <em>Лето 2026</em></div>
+    <div class="links">
+      <a href="team.html">Команда</a>
+      <a href="contact.html">Контакты</a>
+      <a href="forms_ecamp_ru_bioit-2026.html">Запись</a>
+      <a href="Programma_BioIT_Smena_2026_v2-print.html">Программа</a>
+    </div>
+    <div>© 2026 · Digital Bio Alchemy · Кольцово, НСО</div>
+  </footer>
+
+</div>
+</body>
+</html>

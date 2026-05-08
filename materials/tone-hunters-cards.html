@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Охота за тонами · Био-IT 5–6 кл</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@500;700&family=Caveat:wght@400..700&display=swap&subset=cyrillic,cyrillic-ext,latin,latin-ext" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+  .card-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .tone-card{border:2.5px solid var(--ink);border-radius:14px;padding:20px;background:var(--paper);box-shadow:4px 4px 0 var(--ink);page-break-inside:avoid;break-inside:avoid;position:relative}
+  .tone-card .tnum{position:absolute;top:14px;right:16px;font-family:"Unbounded","Manrope",sans-serif;font-weight:700;font-size:11px;letter-spacing:1.5px;color:var(--ink-soft)}
+  .hanzi{font-family:"Noto Sans SC","Manrope",sans-serif;font-size:64px;font-weight:700;color:var(--zh);line-height:1;margin:6px 0 4px}
+  .pinyin{font-family:"JetBrains Mono",monospace;font-size:18px;font-weight:600;color:var(--ink);margin-bottom:2px}
+  .ru{font-family:"Manrope",sans-serif;font-size:14px;color:var(--ink-soft);margin-bottom:10px}
+  .tone-bar{display:flex;align-items:flex-end;gap:3px;height:38px;margin-bottom:8px}
+  .tone-bar span{flex:1;background:var(--zh);border-radius:3px}
+  .t1 span{height:100% !important}
+  .t2 span:nth-child(1){height:30%}.t2 span:nth-child(2){height:55%}.t2 span:nth-child(3){height:80%}.t2 span:nth-child(4){height:100%}
+  .t3 span:nth-child(1){height:60%}.t3 span:nth-child(2){height:30%}.t3 span:nth-child(3){height:30%}.t3 span:nth-child(4){height:90%}
+  .t4 span:nth-child(1){height:100%}.t4 span:nth-child(2){height:75%}.t4 span:nth-child(3){height:50%}.t4 span:nth-child(4){height:25%}
+  .gesture{font-size:11px;font-family:"JetBrains Mono",monospace;color:var(--zh);font-weight:700}
+  @media print{.tone-card{break-inside:avoid;page-break-inside:avoid}}
+  @media (max-width:780px){
+    .main{padding:20px 16px 80px}
+    .card-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:480px){
+    .print-btn{position:static;margin-bottom:20px;width:100%}
+  }
+</style>
+</head>
+<body>
+<div id="topbar-here" data-link-prefix="../"></div>
+<div class="lang-banner"></div>
+<div class="grain"></div>
+<div class="hub">
+  <div id="sidebar-here" data-active="tone-hunters-cards.html"></div>
+  <main class="main">
+    <button class="print-btn" onclick="printPage()">Распечатать</button>
+    <span class="track-ribbon zh" data-i18n="ru">🐉 ZH · игра дня 5</span>
+    <span class="track-ribbon zh" data-i18n="en">🐉 ZH · day 5 game</span>
+    <h1 class="page-title" data-i18n="ru">Охота за <em>тонами</em>.</h1>
+    <h1 class="page-title" data-i18n="en">Tone <em>hunters</em>.</h1>
+    <p class="page-tag" data-i18n="ru">12 карточек на A4 (по 4 на лист). Дети ходят по комнате с карточкой и должны найти партнёра, который произносит то же слово с другим тоном. Затем оба показывают жест-«тон» рукой и говорят слово хором.</p>
+    <p class="page-tag" data-i18n="en">12 cards on A4 (4 per sheet). Children walk around the room holding a card and must find a partner who says the same word with a different tone. Then both show the hand tone-gesture and say the word in unison.</p>
+
+    <div class="card-grid">
+      <div class="tone-card"><span class="tnum">01 · 1-й тон</span><div class="hanzi">妈</div><div class="pinyin">mā</div><div class="ru" data-i18n="ru">мама</div><div class="ru" data-i18n="en">mum / mā</div><div class="tone-bar t1"><span></span></div><div class="gesture">→ рука прямо, как стол</div></div>
+      <div class="tone-card"><span class="tnum">02 · 2-й тон</span><div class="hanzi">麻</div><div class="pinyin">má</div><div class="ru" data-i18n="ru">конопля</div><div class="ru" data-i18n="en">hemp / má</div><div class="tone-bar t2"><span></span><span></span><span></span><span></span></div><div class="gesture">↗ рука вверх, «вопрос»</div></div>
+      <div class="tone-card"><span class="tnum">03 · 3-й тон</span><div class="hanzi">马</div><div class="pinyin">mǎ</div><div class="ru" data-i18n="ru">лошадь</div><div class="ru" data-i18n="en">horse / mǎ</div><div class="tone-bar t3"><span></span><span></span><span></span><span></span></div><div class="gesture">↓↑ рука вниз и вверх</div></div>
+      <div class="tone-card"><span class="tnum">04 · 4-й тон</span><div class="hanzi">骂</div><div class="pinyin">mà</div><div class="ru" data-i18n="ru">ругать</div><div class="ru" data-i18n="en">to scold / mà</div><div class="tone-bar t4"><span></span><span></span><span></span><span></span></div><div class="gesture">↘ рука резко вниз</div></div>
+
+      <div class="tone-card"><span class="tnum">05 · 1-й тон</span><div class="hanzi">猫</div><div class="pinyin">māo</div><div class="ru" data-i18n="ru">кошка</div><div class="ru" data-i18n="en">cat / māo</div><div class="tone-bar t1"><span></span></div><div class="gesture">→ долгий звук</div></div>
+      <div class="tone-card"><span class="tnum">06 · 2-й тон</span><div class="hanzi">毛</div><div class="pinyin">máo</div><div class="ru" data-i18n="ru">шерсть</div><div class="ru" data-i18n="en">fur / máo</div><div class="tone-bar t2"><span></span><span></span><span></span><span></span></div><div class="gesture">↗ от низа к верху</div></div>
+      <div class="tone-card"><span class="tnum">07 · 3-й тон</span><div class="hanzi">好</div><div class="pinyin">hǎo</div><div class="ru" data-i18n="ru">хорошо</div><div class="ru" data-i18n="en">good / hǎo</div><div class="tone-bar t3"><span></span><span></span><span></span><span></span></div><div class="gesture">↓↑ «v» рукой</div></div>
+      <div class="tone-card"><span class="tnum">08 · 4-й тон</span><div class="hanzi">是</div><div class="pinyin">shì</div><div class="ru" data-i18n="ru">да / это есть</div><div class="ru" data-i18n="en">yes / to be / shì</div><div class="tone-bar t4"><span></span><span></span><span></span><span></span></div><div class="gesture">↘ короткий, чёткий</div></div>
+
+      <div class="tone-card"><span class="tnum">09 · 1-й тон</span><div class="hanzi">家</div><div class="pinyin">jiā</div><div class="ru" data-i18n="ru">дом, семья</div><div class="ru" data-i18n="en">home, family / jiā</div><div class="tone-bar t1"><span></span></div><div class="gesture">→ «крыша + свинья»</div></div>
+      <div class="tone-card"><span class="tnum">10 · 2-й тон</span><div class="hanzi">学</div><div class="pinyin">xué</div><div class="ru" data-i18n="ru">учиться</div><div class="ru" data-i18n="en">to learn / xué</div><div class="tone-bar t2"><span></span><span></span><span></span><span></span></div><div class="gesture">↗ «как вопрос?»</div></div>
+      <div class="tone-card"><span class="tnum">11 · 3-й тон</span><div class="hanzi">我</div><div class="pinyin">wǒ</div><div class="ru" data-i18n="ru">я</div><div class="ru" data-i18n="en">I, me / wǒ</div><div class="tone-bar t3"><span></span><span></span><span></span><span></span></div><div class="gesture">↓↑ задумчиво</div></div>
+      <div class="tone-card"><span class="tnum">12 · 4-й тон</span><div class="hanzi">爱</div><div class="pinyin">ài</div><div class="ru" data-i18n="ru">любить</div><div class="ru" data-i18n="en">to love / ài</div><div class="tone-bar t4"><span></span><span></span><span></span><span></span></div><div class="gesture">↘ «командно»</div></div>
+    </div>
+
+    <h2 class="sec" style="margin-top:30px" data-i18n="ru">Правила <em>игры</em></h2>
+    <h2 class="sec" style="margin-top:30px" data-i18n="en">Game <em>rules</em></h2>
+    <div class="card cream">
+      <ol style="font-size:14px;line-height:1.8;padding-left:20px" data-i18n="ru">
+        <li>Раздаём карточки. У каждого ребёнка одна.</li>
+        <li>По хлопку дети ходят и произносят своё слово с правильным тоном + жест.</li>
+        <li>Задача — найти партнёра с тем же иероглифом-корнем (mā/má/mǎ/mà; māo/máo; и т.д.), но другим тоном.</li>
+        <li>Когда нашли — встают вместе и кричат хором: «一二三 — mā má mǎ mà!»</li>
+        <li>Кто остался один — играет с преподавателем.</li>
+      </ol>
+      <ol style="font-size:14px;line-height:1.8;padding-left:20px" data-i18n="en">
+        <li>Hand out cards. Each child gets one.</li>
+        <li>On a clap, children walk around saying their word with the correct tone + gesture.</li>
+        <li>Goal — find a partner who has the same root character (mā/má/mǎ/mà; māo/máo; etc.) but a different tone.</li>
+        <li>When found — stand together and shout in unison: «一二三 — mā má mǎ mà!»</li>
+        <li>Whoever is left alone plays with the teacher.</li>
+      </ol>
+    </div>
+
+    <footer class="copyright-footer">
+      <span class="cf-mark">Powered by <em>©BioIntellekt</em></span>
+      <span class="cf-meta">12 карточек · ZH игра</span>
+    </footer>
+  </main>
+</div>
+<script src="shared.js"></script>
+</body>
+</html>

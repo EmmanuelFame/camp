@@ -1,0 +1,27 @@
+[build]
+  publish = "."
+
+# Forms are detected automatically from HTML files at deploy time.
+# Two forms in this site:
+#   - camp-registration  (forms_ecamp_ru_bioit-2026.html + contact.html)
+#   - team-application   (team-admin.html)
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Email notifications for form submissions
+[[forms]]
+  name = "camp-registration"
+
+  [[forms.notifications]]
+    email = "ayanfe4luv@gmail.com"
+
+[[forms]]
+  name = "team-application"
+
+  [[forms.notifications]]
+    email = "ayanfe4luv@gmail.com"

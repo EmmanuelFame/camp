@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Био-IT · 5–6 класс · EN+ZH · Хаб материалов</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700;800;900&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Caveat:wght@400..700&family=Noto+Sans+SC:wght@400;600;700&display=swap&subset=cyrillic,cyrillic-ext,latin,latin-ext" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+  .hero-wrap{position:relative;border:2.5px solid var(--ink);border-radius:24px;padding:44px 44px 56px;background:linear-gradient(160deg,var(--bio-soft) 0%,var(--en-soft) 50%,var(--zh-soft) 100%);overflow:hidden;box-shadow:8px 8px 0 var(--ink);margin-bottom:36px}
+  .hero-wrap .petri{position:absolute;top:-50px;right:-50px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFE9C7,var(--petri) 65%,#a83b58);opacity:.7}
+  .hero-wrap .blob{position:absolute;bottom:-30px;left:-30px;width:170px;height:170px;background:var(--bio);border-radius:48% 52% 70% 30%/40% 60% 40% 60%;opacity:.35}
+  .hero-wrap .dna{position:absolute;top:60px;right:90px;font-size:54px;opacity:.45}
+  .hero-wrap .lantern{position:absolute;bottom:30px;right:40px;font-size:48px;opacity:.5}
+  .hero-wrap .inner{position:relative;z-index:2;max-width:740px}
+  .hero-wrap h1{font-family:"Unbounded","Manrope",sans-serif;font-weight:600;font-size:56px;line-height:.98;letter-spacing:-.03em;margin-bottom:14px}
+  .hero-wrap h1 em{font-style:italic;color:var(--petri)}
+  .hero-wrap p{font-size:17px;max-width:600px;color:var(--ink);font-weight:500;margin-bottom:18px}
+  .pills{display:flex;flex-wrap:wrap;gap:10px}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:var(--paper);border:2px solid var(--ink);padding:8px 14px;border-radius:99px;font-weight:600;font-size:12.5px;box-shadow:3px 3px 0 var(--ink)}
+  .pill .dot{width:8px;height:8px;border-radius:50%}
+
+  .tracks-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:36px}
+  .trk{border:2.5px solid var(--ink);border-radius:18px;padding:20px;box-shadow:5px 5px 0 var(--ink);position:relative;color:var(--ink)}
+  .trk.bio{background:var(--bio-soft)}
+  .trk.en{background:var(--en-soft)}
+  .trk.zh{background:var(--zh-soft)}
+  .trk .badge{display:inline-block;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;padding:4px 10px;border-radius:99px;color:#fff;margin-bottom:10px}
+  .trk.bio .badge{background:var(--bio)}
+  .trk.en .badge{background:var(--en)}
+  .trk.zh .badge{background:var(--zh)}
+  .trk h3{font-family:"Unbounded","Manrope",sans-serif;font-size:22px;font-weight:600;margin-bottom:6px;line-height:1.05}
+  .trk .h-zh{font-family:"Noto Sans SC","PingFang SC",sans-serif;font-size:28px;font-weight:700;color:var(--zh)}
+  .trk .desc{font-size:13px;color:var(--ink-soft);line-height:1.5;margin-bottom:10px}
+  .trk .num{font-family:"Caveat",cursive;font-size:36px;color:var(--petri);position:absolute;top:8px;right:14px;transform:rotate(6deg)}
+  .trk dl{font-size:11.5px}
+  .trk dt{font-weight:700;font-family:"JetBrains Mono",monospace;letter-spacing:.5px}
+  .trk dd{margin:0 0 6px 0;color:var(--ink-soft)}
+
+  .grid-mat{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin-bottom:36px}
+  .mat{display:block;border:2.5px solid var(--ink);border-radius:18px;padding:20px;background:var(--paper);box-shadow:5px 5px 0 var(--ink);text-decoration:none;color:var(--ink);transition:transform .2s,box-shadow .2s;position:relative}
+  .mat:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--ink)}
+  .mat .num{font-family:"Caveat",cursive;font-size:28px;font-weight:700;color:var(--petri);line-height:1;display:block;margin-bottom:4px;transform:rotate(-2deg)}
+  .mat h3{font-family:"Unbounded","Manrope",sans-serif;font-weight:600;font-size:20px;line-height:1.1;margin-bottom:6px}
+  .mat p{font-size:13px;color:var(--ink-soft);line-height:1.5;margin-bottom:10px}
+  .mat .arrow{font-size:13px;font-weight:700;border-bottom:2px solid var(--ink);padding-bottom:1px;display:inline-block}
+  .mat .tags{position:absolute;top:14px;right:14px;display:flex;gap:4px}
+  .mat .tags span{font-size:9px;font-weight:700;letter-spacing:.5px;color:#fff;padding:2px 6px;border-radius:99px}
+  .mat .tags .b{background:var(--bio)}
+  .mat .tags .e{background:var(--en)}
+  .mat .tags .z{background:var(--zh)}
+
+  .principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-bottom:24px}
+  .pr{border:2px solid var(--ink);border-radius:14px;padding:18px;background:var(--cream)}
+  .pr .pn{font-family:"Caveat",cursive;font-size:32px;font-weight:700;color:var(--teal);line-height:.9;display:block;margin-bottom:4px;transform:rotate(-3deg)}
+  .pr h4{font-family:"Unbounded","Manrope",sans-serif;font-size:16px;font-weight:600;margin-bottom:4px}
+  .pr p{font-size:12.5px;color:var(--ink-soft);line-height:1.5}
+
+  @media (max-width:780px){
+    .main{padding:20px 16px 80px}
+    .hero-wrap{padding:28px 20px 32px;border-radius:18px}
+    .hero-wrap h1{font-size:36px}
+    .hero-wrap .dna,.hero-wrap .lantern,.hero-wrap .petri,.hero-wrap .blob{display:none}
+    .grid-mat{grid-template-columns:1fr 1fr}
+    .tracks-row{grid-template-columns:1fr}
+  }
+  @media (max-width:480px){
+    .hero-wrap h1{font-size:28px}
+    .grid-mat{grid-template-columns:1fr}
+    .print-btn{top:auto;bottom:16px;right:16px;font-size:11px;padding:8px 14px}
+  }
+  @media print{.hero-wrap,.grid-mat,.principles,.tracks-row{box-shadow:none}}
+</style>
+</head>
+<body>
+<div id="topbar-here" data-link-prefix="../"></div>
+<div class="lang-banner"></div>
+<div class="grain"></div>
+<div class="hub">
+  <div id="sidebar-here" data-active="index.html"></div>
+
+  <main class="main">
+    <button class="print-btn" onclick="printPage()" data-i18n="ru">Распечатать</button>
+    <button class="print-btn" onclick="printPage()" data-i18n="en">Print</button>
+
+    <section class="hero-wrap">
+      <div class="petri"></div>
+      <div class="blob"></div>
+      <div class="dna">🧬</div>
+      <div class="lantern">🏮</div>
+      <div class="inner">
+        <span class="page-eyebrow" data-i18n="ru">★ Био-IT · 5–6 класс · EN+ZH · v2.0</span>
+        <span class="page-eyebrow" data-i18n="en">★ Bio-IT · Grades 5–6 · EN+ZH · v2.0</span>
+        <h1 data-i18n="ru">Биология, английский и <em>китайский</em> — три честных трека.</h1>
+        <h1 data-i18n="en">Biology, English and <em>Chinese</em> — three real tracks.</h1>
+        <p data-i18n="ru">Полный комплект материалов воспитателя на 18-дневную смену. Каждый день — биология (180 мин), English-окно «Helix-7» (45 мин) и китайское «我和我的家» (45 мин). Печатается на A4, ламинируется, ксерится.</p>
+        <p data-i18n="en">A complete counsellor kit for the full 18-day session. Every day: biology (180 min), the English «Helix-7» window (45 min) and the Chinese «我和我的家» window (45 min). Print on A4, laminate, photocopy.</p>
+        <div class="pills">
+          <span class="pill"><span class="dot" style="background:var(--bio)"></span><span data-i18n="ru">18 дней · 9:30–13:30</span><span data-i18n="en">18 days · 9:30–13:30</span></span>
+          <span class="pill"><span class="dot" style="background:var(--en)"></span><span data-i18n="ru">EN: A2–B1, две подгруппы</span><span data-i18n="en">EN: A2–B1, two sub-groups</span></span>
+          <span class="pill"><span class="dot" style="background:var(--zh)"></span><span data-i18n="ru">ZH: HSK1 + 5–7 иероглифов</span><span data-i18n="en">ZH: HSK1 + 5–7 characters</span></span>
+          <span class="pill"><span class="dot" style="background:var(--sun)"></span>15 <span data-i18n="ru">детей</span><span data-i18n="en">children</span></span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <span class="page-eyebrow" style="background:var(--petri)" data-i18n="ru">~ три трека ~</span>
+      <span class="page-eyebrow" style="background:var(--petri)" data-i18n="en">~ three tracks ~</span>
+      <h2 class="sec" data-i18n="ru">Что мы делаем на <em>каждом</em> треке</h2>
+      <h2 class="sec" data-i18n="en">What we do in <em>each</em> track</h2>
+      <div class="tracks-row">
+        <div class="trk bio">
+          <span class="num">01</span>
+          <span class="badge" data-i18n="ru">БИО · 180 мин/день</span>
+          <span class="badge" data-i18n="en">BIO · 180 min/day</span>
+          <h3 data-i18n="ru">От ДНК к коду</h3>
+          <h3 data-i18n="en">From DNA to Code</h3>
+          <p class="desc" data-i18n="ru">Сюжет: «От пары оснований до своего скрипта». Реальные FASTA из NCBI, Replit, BLAST, защита проекта.</p>
+          <p class="desc" data-i18n="en">Story arc: «From a base pair to your own script». Real FASTA files from NCBI, Replit, BLAST, project defence.</p>
+          <dl>
+            <dt data-i18n="ru">Финал:</dt><dt data-i18n="en">Final:</dt>
+            <dd data-i18n="ru">защита био-IT проекта (3+2 мин)</dd>
+            <dd data-i18n="en">bio-IT project defence (3+2 min)</dd>
+            <dt data-i18n="ru">Артефакт:</dt><dt data-i18n="en">Artefact:</dt>
+            <dd data-i18n="ru">my_bio_tools.py + постер A3</dd>
+            <dd data-i18n="en">my_bio_tools.py + A3 poster</dd>
+          </dl>
+        </div>
+        <div class="trk en">
+          <span class="num">02</span>
+          <span class="badge" data-i18n="ru">EN · 45 мин/день</span>
+          <span class="badge" data-i18n="en">EN · 45 min/day</span>
+          <h3>Helix-7 · <span data-i18n="ru">Первый контакт</span><span data-i18n="en">First Contact</span></h3>
+          <p class="desc" data-i18n="ru">4-недельная sci-fi арка: сигнал → планета → вид → решение. Две подгруппы (A2 и B1) играют параллельно.</p>
+          <p class="desc" data-i18n="en">A 4-week sci-fi arc: signal → planet → species → decision. Two sub-groups (A2 &amp; B1) play in parallel.</p>
+          <dl>
+            <dt data-i18n="ru">Финал:</dt><dt data-i18n="en">Final:</dt>
+            <dd data-i18n="ru">5-минутная парная сцена для родителей</dd>
+            <dd data-i18n="en">5-minute pair scene for parents</dd>
+            <dt data-i18n="ru">Артефакт:</dt><dt data-i18n="en">Artefact:</dt>
+            <dd data-i18n="ru">видеозапись миссии</dd>
+            <dd data-i18n="en">mission video recording</dd>
+          </dl>
+        </div>
+        <div class="trk zh">
+          <span class="num">03</span>
+          <span class="badge" data-i18n="ru">ZH · 45 мин/день</span>
+          <span class="badge" data-i18n="en">ZH · 45 min/day</span>
+          <h3 class="h-zh">我和我的家</h3>
+          <p class="desc" data-i18n="ru">HSK1 «Я и моя семья». Только пиньинь + 5–7 ключевых иероглифов (我 你 好 家 人). Тоны через тело.</p>
+          <p class="desc" data-i18n="en">HSK1 «Me and My Family». Pinyin only + 5–7 key characters (我 你 好 家 人). Tones through body movement.</p>
+          <dl>
+            <dt data-i18n="ru">Финал:</dt><dt data-i18n="en">Final:</dt>
+            <dd data-i18n="ru">60-сек видео-самопредставление</dd>
+            <dd data-i18n="en">60-sec video self-introduction</dd>
+            <dt data-i18n="ru">Артефакт:</dt><dt data-i18n="en">Artefact:</dt>
+            <dd data-i18n="ru">A3-постер семейного дерева</dd>
+            <dd data-i18n="en">A3 family-tree poster</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <span class="page-eyebrow" style="background:var(--teal)" data-i18n="ru">~ принципы ~</span>
+      <span class="page-eyebrow" style="background:var(--teal)" data-i18n="en">~ principles ~</span>
+      <h2 class="sec" data-i18n="ru">Как мы работаем с <em>тремя</em> треками одновременно</h2>
+      <h2 class="sec" data-i18n="en">How we run <em>three</em> tracks at once</h2>
+      <div class="principles">
+        <div class="pr">
+          <span class="pn">1</span>
+          <h4 data-i18n="ru">Треки независимы</h4>
+          <h4 data-i18n="en">Tracks are independent</h4>
+          <p data-i18n="ru">Биология не «переводится» на EN и ZH. Каждый трек — свой мир, свой педагог, свой сюжет.</p>
+          <p data-i18n="en">Biology is not «translated» into EN or ZH. Each track has its own world, its own teacher, its own story.</p>
+        </div>
+        <div class="pr">
+          <span class="pn">2</span>
+          <h4 data-i18n="ru">Игра — основной метод</h4>
+          <h4 data-i18n="en">Play is the core method</h4>
+          <p data-i18n="ru">Base Pair Snap (БИО), Decode the Signal (EN), Tone Hunters (ZH) — игра, а не «развлечение».</p>
+          <p data-i18n="en">Base Pair Snap (BIO), Decode the Signal (EN), Tone Hunters (ZH) — play, not «entertainment».</p>
+        </div>
+        <div class="pr">
+          <span class="pn">3</span>
+          <h4 data-i18n="ru">Артефакт каждый день</h4>
+          <h4 data-i18n="en">An artefact every day</h4>
+          <p data-i18n="ru">Что-то распечатанное, написанное, сфотографированное. Без артефакта — день «не закрыт».</p>
+          <p data-i18n="en">Something printed, written, photographed. Without an artefact the day is «not closed».</p>
+        </div>
+        <div class="pr">
+          <span class="pn">4</span>
+          <h4 data-i18n="ru">Цветовые ярлыки</h4>
+          <h4 data-i18n="en">Colour labels</h4>
+          <p data-i18n="ru">Зелёный — био. Синий — английский. Красный — китайский. Дети ориентируются по цвету за 2 дня.</p>
+          <p data-i18n="en">Green — bio. Blue — English. Red — Chinese. Kids navigate by colour within 2 days.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <span class="page-eyebrow" style="background:var(--ink)" data-i18n="ru">~ 14 материалов ~</span>
+      <span class="page-eyebrow" style="background:var(--ink)" data-i18n="en">~ 14 materials ~</span>
+      <h2 class="sec" data-i18n="ru">Что в этой <em>папке</em></h2>
+      <h2 class="sec" data-i18n="en">What's in this <em>folder</em></h2>
+      <p class="page-tag" data-i18n="ru">Четырнадцать готовых документов. Любой можно открыть, распечатать на A4, ламинировать. Цветные ярлыки в правом верхнем углу карточки показывают, к какому треку относится материал.</p>
+      <p class="page-tag" data-i18n="en">Fourteen ready-to-use documents. Any of them can be opened, printed on A4, and laminated. Colour tags in the top-right corner of each card show which track the material belongs to.</p>
+
+      <div class="grid-mat">
+        <a class="mat" href="lesson-plans.html" style="background:var(--bio-soft)">
+          <div class="tags"><span class="b" data-i18n="ru">БИО</span><span class="b" data-i18n="en">BIO</span><span class="e">EN</span><span class="z">ZH</span></div>
+          <span class="num">01</span>
+          <h3 data-i18n="ru">Поурочные планы 18 дней</h3>
+          <h3 data-i18n="en">Lesson plans · 18 days</h3>
+          <p data-i18n="ru">Каждый день — три параллельных блока: БИО / EN / ZH. Цели, активности, артефакты, материалы.</p>
+          <p data-i18n="en">Each day — three parallel blocks: BIO / EN / ZH. Goals, activities, artefacts, materials needed.</p>
+          <span class="arrow" data-i18n="ru">Открыть →</span>
+          <span class="arrow" data-i18n="en">Open →</span>
+        </a>
+
+        <a class="mat" href="vocabulary.html" style="background:var(--cream)">
+          <div class="tags"><span class="b" data-i18n="ru">БИО</span><span class="b" data-i18n="en">BIO</span><span class="e">EN</span><span class="z">ZH</span></div>
+          <span class="num">02</span>
+          <h3 data-i18n="ru">Словарь · 60 слов</h3>
+          <h3 data-i18n="en">Vocabulary · 60 words</h3>
+          <p data-i18n="ru">25 био + 20 английских (sci-fi) + 15 китайских (HSK1, пиньинь + 5 ключевых иероглифов).</p>
+          <p data-i18n="en">25 bio + 20 English (sci-fi) + 15 Chinese (HSK1, pinyin + 5 key characters).</p>
+          <span class="arrow" data-i18n="ru">Открыть →</span>
+          <span class="arrow" data-i18n="en">Open →</span>
+        </a>
+
+        <a class="mat" href="songs-and-rhymes.html" style="background:#FCDCE5">
+          <div class="tags"><span class="e">EN</span><span class="z">ZH</span></div>
+          <span class="num">03</span>
+          <h3 data-i18n="ru">Песенки и речёвки</h3>
+          <h3 data-i18n="en">Songs &amp; chants</h3>
+          <p data-i18n="ru">Тональная разминка ZH, считалка чисел 1–10, Helix-7 boarding chant, утренние «настройки».</p>
+          <p data-i18n="en">ZH tone warm-up, numbers 1–10 counting song, Helix-7 boarding chant, morning anchor routines.</p>
+          <span class="arrow" data-i18n="ru">Открыть →</span>
+          <span class="arrow" data-i18n="en">Open →</span>
+        </a>
+
+        <a class="mat" href="dna-bracelet.html" style="background:var(--bio-soft)">
+          <div class="tags"><span class="b" data-i18n="ru">БИО</span><span class="b" data-i18n="en">BIO</span></div>
+          <span class="num">04</span>
+          <h3 data-i18n="ru">ДНК-браслет</h3>
+          <h3 data-i18n="en">DNA bracelet</h3>
+          <p data-i18n="ru">Шаблон бусин 4 цветов (А·Т·Г·Ц) и правило комплементарности. Подарок родителю в день 1.</p>
+          <p data-i18n="en">4-colour bead template (A·T·G·C) with complementarity rule. Gift for parents on day 1.</p>
+          <span class="arrow" data-i18n="ru">Открыть →</span>
+          <span class="arrow" data-i18n="en">Open →</span>
+        </a>
+
+        <a class="mat" href="discovery-book.html" style="background:var(--bio-soft)">
+          <div class="tags"><span class="b" data-i18n="ru">БИО</span><span class="b" data-i18n="en">BIO</span></div>
+          <span class="num">05</span>
+          <h3 data-i18n="ru">Книга открытий</h3>
+          <h3 data-i18n="en">Book of discoveries</h3>
+          <p data-i18n="ru">Лабораторный журнал на 18 дней. Вопрос дня, наблюдение, рефлексия, подпись преподавателя.</p>
+          <p data-i18n="en">Lab journal for 18 days. Question of the day, observation, reflection, teacher's signature.</p>
+          <span class="arrow" data-i18n="ru">Открыть →</span>
+          <span class="arrow" data-i18n="en">Open →</span>
+        </a>
+
+        <a class="mat" href="helix-mini-mission-cards.html" style="background:var(--en-soft)">
+          <div class="tags"><span class="e">EN</span></div>
+          <span class="num">06</span>
+          <h3 data-i18n="ru">Карточки миссий Helix-7</h3>
+          <h3 data-i18n="en">Helix-7 mission cards</h3>
+          <p data-i18n="ru">16 ролевых карточек: командир, навигатор, учёный, медик. Sentence frames для A2 и B1.</p>
+          <p data-i18n="en">16 role cards: commander, navigator, scientist, medic. Sentence frames for A2 and B1.</p>
+          <span class="arrow" data-i18n="ru">Открыть →</span>
+          <span class="arrow" data-i18n="en">Open →</span>
+        </a>
+
+        <a class="mat" href="tone-hunters-cards.html" style="background:var(--zh-soft)">
+          <div class="tags"><span class="z">ZH</span></div>
+          <span class="num">07</span>
+          <h3 data-i18n="ru">Tone Hunters · карточки</h3>
+          <h3 data-i18n="en">Tone Hunters · cards</h3>
+          <p data-i18n="ru">40 карточек с пиньинем и тонами. Мета-игра на всю смену. Топ-3 на закрытии.</p>
+          <p data-i18n="en">40 cards with pinyin and tones. Meta-game spanning the whole session. Top 3 announced at closing.</p>
+          <span class="arrow" data-i18n="ru">Открыть →</span>
+          <span class="arrow" data-i18n="en">Open →</span>
+        </a>
+
+        <a class="mat" href="family-tree-poster.html" style="background:var(--zh-soft)">
+          <div class="tags"><span class="z">ZH</span></div>
+          <span class="num">08</span>
+          <h3 data-i18n="ru">Семейное дерево A3</h3>
+          <h3 data-i18n="en">Family tree poster A3</h3>
+          <p data-i18n="ru">Шаблон 我家 с пиньинем и 5 ключевыми иероглифами (家 人 爸 妈 我).</p>
+          <p data-i18n="en">我家 template with pinyin and 5 key characters (家 人 爸 妈 我).</p>
+          <span class="arrow" data-i18n="ru">Открыть →</span>
+          <span class="arrow" data-i18n="en">Open →</span>
+        </a>
+
+        <a class="mat" href="sticker-chart.html" style="background:#E6DDF2">
+          <span class="num">09</span>
+          <h3 data-i18n="ru">Карта наклеек</h3>
+          <h3 data-i18n="en">Sticker chart</h3>
+          <p data-i18n="ru">На стену. 18 дней × 3 трека = 54 ячейки. Наклейка за участие в каждом треке отдельно.</p>
+          <p data-i18n="en">Wall display. 18 days × 3 tracks = 54 cells. One sticker per track per day for participation.</p>
+          <span class="arrow" data-i18n="ru">Открыть →</span>
+          <span class="arrow" data-i18n="en">Open →</span>
+        </a>
+
+        <a class="mat" href="parent-letters.html" style="background:var(--cream)">
+          <span class="num">10</span>
+          <h3 data-i18n="ru">Письма родителям</h3>
+          <h3 data-i18n="en">Parent letters</h3>
+          <p data-i18n="ru">Приветственное письмо за 7 дней до смены + три еженедельных дайджеста. Все 4 текста.</p>
+          <p data-i18n="en">Welcome letter 7 days before the session + three weekly digests. All 4 texts included.</p>
+          <span class="arrow" data-i18n="ru">Открыть →</span>
+          <span class="arrow" data-i18n="en">Open →</span>
+        </a>
+
+        <a class="mat" href="certificates.html" style="background:#CDE6EC">
+          <div class="tags"><span class="b" data-i18n="ru">БИО</span><span class="b" data-i18n="en">BIO</span><span class="e">EN</span><span class="z">ZH</span></div>
+          <span class="num">11</span>
+          <h3 data-i18n="ru">Дипломы 3-х треков</h3>
+          <h3 data-i18n="en">Certificates · 3 tracks</h3>
+          <p data-i18n="ru">Био-IT исследователь · Helix-7 crew member · Маленький китаист 我. Вручаются на дне 18.</p>
+          <p data-i18n="en">Bio-IT researcher · Helix-7 crew member · Young Sinologist 我. Awarded on day 18.</p>
+          <span class="arrow" data-i18n="ru">Открыть →</span>
+          <span class="arrow" data-i18n="en">Open →</span>
+        </a>
+
+        <a class="mat" href="materials-list.html" style="background:#E6DDF2">
+          <span class="num">12</span>
+          <h3 data-i18n="ru">Список закупок</h3>
+          <h3 data-i18n="en">Shopping list</h3>
+          <p data-i18n="ru">Что купить заранее: ноутбуки, бусины, фломастеры, китайские наклейки, реквизит Helix-7.</p>
+          <p data-i18n="en">What to buy in advance: laptops, beads, markers, Chinese stickers, Helix-7 props.</p>
+          <span class="arrow" data-i18n="ru">Открыть →</span>
+          <span class="arrow" data-i18n="en">Open →</span>
+        </a>
+
+        <a class="mat" href="_compendium.html" style="background:var(--paper)">
+          <span class="num">+</span>
+          <h3 data-i18n="ru">Сборник всего</h3>
+          <h3 data-i18n="en">Full compendium</h3>
+          <p data-i18n="ru">Все 15 документов одной длинной страницей. Удобно печатать книжкой или сохранять PDF.</p>
+          <p data-i18n="en">All 15 documents on one long page. Convenient for booklet printing or saving as PDF.</p>
+          <span class="arrow" data-i18n="ru">Открыть →</span>
+          <span class="arrow" data-i18n="en">Open →</span>
+        </a>
+      </div>
+    </section>
+
+    <p style="margin-top:48px;text-align:center;color:var(--ink-soft);font-size:13px">
+      <span data-i18n="ru">← Назад к <a href="../planner.html" style="font-weight:700;border-bottom:1.5px solid var(--ink)">плану лагеря</a> · версия v2.0 · трёхтрековая модель</span>
+      <span data-i18n="en">← Back to <a href="../planner.html" style="font-weight:700;border-bottom:1.5px solid var(--ink)">camp programme</a> · version v2.0 · three-track model</span>
+    </p>
+
+    <footer class="copyright-footer">
+      <span class="cf-mark">Powered by <em>©BioIntellekt</em></span>
+      <span class="cf-meta" data-i18n="ru">Био-IT 2026 · 5–6 класс · EN+ZH · все права сохранены</span>
+      <span class="cf-meta" data-i18n="en">Bio-IT 2026 · Grades 5–6 · EN+ZH · all rights reserved</span>
+    </footer>
+  </main>
+</div>
+<script src="shared.js"></script>
+</body>
+</html>

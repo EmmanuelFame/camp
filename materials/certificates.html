@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Сертификаты · Био-IT 5–6 кл</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&family=Caveat:wght@400..700&display=swap&subset=cyrillic,cyrillic-ext,latin,latin-ext" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+  .cert{border:3px solid var(--ink);border-radius:18px;padding:36px 40px;background:var(--paper);box-shadow:6px 6px 0 var(--ink);margin-bottom:24px;page-break-inside:avoid;break-inside:avoid;position:relative;overflow:hidden}
+  .cert::before{content:"";position:absolute;top:-30px;right:-30px;width:140px;height:140px;border-radius:50%;opacity:.15}
+  .cert.bio::before{background:var(--bio)}
+  .cert.en::before{background:var(--en)}
+  .cert.zh::before{background:var(--zh)}
+  .cert h2{font-family:"Unbounded","Manrope",sans-serif;font-size:36px;font-weight:700;letter-spacing:-1px;line-height:1.05;margin-bottom:6px}
+  .cert .stamp{display:inline-block;padding:6px 14px;border:2.5px solid var(--ink);border-radius:99px;font-family:"Unbounded","Manrope",sans-serif;font-size:11px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;margin-bottom:18px;background:#fff}
+  .cert.bio .stamp{background:var(--bio);color:#fff;border-color:var(--bio)}
+  .cert.en .stamp{background:var(--en);color:#fff;border-color:var(--en)}
+  .cert.zh .stamp{background:var(--zh);color:#fff;border-color:var(--zh)}
+  .name-line{font-family:"Caveat",cursive;font-size:42px;color:var(--bio);border-bottom:2px dashed var(--ink-soft);padding-bottom:6px;margin:20px 0;line-height:1}
+  .cert-foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:26px;font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--ink-soft)}
+  .cert-foot .sig{font-family:"Caveat",cursive;font-size:24px;color:var(--ink);border-bottom:1.5px solid var(--ink-soft);padding-bottom:2px;min-width:180px;display:inline-block}
+  @media print{.cert{page-break-after:always}}
+  @media (max-width:780px){
+    .main{padding:20px 16px 80px}
+    .cert-foot{flex-direction:column;gap:10px;align-items:flex-start}
+  }
+  @media (max-width:480px){
+    .print-btn{position:static;margin-bottom:20px;width:100%}
+    .cert{padding:24px 22px}
+    .cert h2{font-size:26px}
+  }
+</style>
+</head>
+<body>
+<div id="topbar-here" data-link-prefix="../"></div>
+<div class="lang-banner"></div>
+<div class="grain"></div>
+<div class="hub">
+  <div id="sidebar-here" data-active="certificates.html"></div>
+  <main class="main">
+    <button class="print-btn" onclick="printPage()">Распечатать</button>
+    <span class="page-eyebrow" data-i18n="ru">★ дипломы выпускника</span>
+    <span class="page-eyebrow" data-i18n="en">★ graduate certificates</span>
+    <h1 class="page-title" data-i18n="ru">Три сертификата — <em>по треку.</em></h1>
+    <h1 class="page-title" data-i18n="en">Three certificates — <em>one per track.</em></h1>
+    <p class="page-tag" data-i18n="ru">Каждый ребёнок получает на день 18 три отдельных сертификата: 🧬 Био, 🚀 EN, 🐉 ZH. Распечатать на плотной бумаге 200 г/м², подписать у трёх ведущих треков, выдать в рамке.</p>
+    <p class="page-tag" data-i18n="en">Every child receives three separate certificates on day 18: 🧬 Bio, 🚀 EN, 🐉 ZH. Print on 200 g/m² card, signed by all three track leads and presented in a frame.</p>
+
+    <div class="cert bio">
+      <span class="stamp" data-i18n="ru">🧬 Био-исследователь</span>
+      <span class="stamp" data-i18n="en">🧬 Bio researcher</span>
+      <h2 data-i18n="ru">Сертификат <em>«Капитан клетки»</em></h2>
+      <h2 data-i18n="en">Certificate <em>«Captain of the cell»</em></h2>
+      <p style="font-size:14px;color:var(--ink-soft);margin-bottom:6px" data-i18n="ru">настоящим удостоверяется, что</p>
+      <p style="font-size:14px;color:var(--ink-soft);margin-bottom:6px" data-i18n="en">this is to certify that</p>
+      <div class="name-line">_____________________________________</div>
+      <p style="font-size:14px;line-height:1.6" data-i18n="ru">прошёл(а) 18 дней Био-IT смены 2026, собрал(а) ДНК-браслет, прочитал(а) свой первый ген в FASTA-формате, нарисовал(а) свой белок и стал(а) полноправным членом экипажа Helix-7.</p>
+      <p style="font-size:14px;line-height:1.6" data-i18n="en">completed 18 days of Bio-IT camp 2026, assembled a DNA bracelet, read their first gene in FASTA format, drew their protein and became a full member of the Helix-7 crew.</p>
+      <div class="cert-foot">
+        <div data-i18n="ru">BioIntellekt · 2026 · смена «Helix-7»</div>
+        <div data-i18n="en">BioIntellekt · 2026 · «Helix-7» camp</div>
+        <div data-i18n="ru">ведущий трека: <span class="sig">_____________</span></div>
+        <div data-i18n="en">track lead: <span class="sig">_____________</span></div>
+      </div>
+    </div>
+
+    <div class="cert en">
+      <span class="stamp">🚀 Helix-7 · EN-explorer</span>
+      <h2>Certificate <em>«Crew member»</em></h2>
+      <p style="font-size:14px;color:var(--ink-soft);margin-bottom:6px">this is to certify that</p>
+      <div class="name-line" style="color:var(--en)">_____________________________________</div>
+      <p style="font-size:14px;line-height:1.6">completed the 18-day Bio-IT mission, used 60 English science words, presented their findings to the crew, and now confidently says: «I am a scientist. I can describe what I see.»</p>
+      <div class="cert-foot">
+        <div>BioIntellekt · 2026 · «Helix-7» mission</div>
+        <div>track lead: <span class="sig" style="color:var(--en)">_____________</span></div>
+      </div>
+    </div>
+
+    <div class="cert zh">
+      <span class="stamp">🐉 中文 · 小研究员</span>
+      <h2>证书 <em>«小研究员»</em></h2>
+      <p style="font-size:14px;color:var(--ink-soft);margin-bottom:6px" data-i18n="ru">兹证明 · настоящим удостоверяется, что</p>
+      <p style="font-size:14px;color:var(--ink-soft);margin-bottom:6px" data-i18n="en">兹证明 · this is to certify that</p>
+      <div class="name-line" style="color:var(--zh)">_____________________________________</div>
+      <p style="font-size:14px;line-height:1.6" data-i18n="ru">在 18 天里学会了 30 个汉字, прошёл(а) «охоту за тонами», представил(а) свою семью на путунхуа и заслужил(а) звание 小研究员 — «маленький исследователь».</p>
+      <p style="font-size:14px;line-height:1.6" data-i18n="en">在 18 天里学会了 30 个汉字, completed the Tone Hunters game, introduced their family in Mandarin and earned the title 小研究员 — «little researcher».</p>
+      <div class="cert-foot">
+        <div data-i18n="ru">BioIntellekt · 2026 · 营地</div>
+        <div data-i18n="en">BioIntellekt · 2026 · 营地 camp</div>
+        <div data-i18n="ru">老师 / преподаватель: <span class="sig" style="color:var(--zh)">_____________</span></div>
+        <div data-i18n="en">老师 / teacher: <span class="sig" style="color:var(--zh)">_____________</span></div>
+      </div>
+    </div>
+
+    <footer class="copyright-footer">
+      <span class="cf-mark">Powered by <em>©BioIntellekt</em></span>
+      <span class="cf-meta">3 сертификата · день 18</span>
+    </footer>
+  </main>
+</div>
+<script src="shared.js"></script>
+</body>
+</html>

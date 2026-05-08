@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Книга открытий · Био-IT 5–6 кл</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Caveat:wght@400..700&display=swap&subset=cyrillic,cyrillic-ext,latin,latin-ext" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+  .journal{border:2.5px solid var(--ink);border-radius:16px;padding:22px;background:var(--paper);box-shadow:5px 5px 0 var(--ink);margin-bottom:18px;page-break-inside:avoid;break-inside:avoid}
+  .journal h3{font-family:"Unbounded","Manrope",sans-serif;font-size:20px;font-weight:600;margin-bottom:10px}
+  .field{border:1.5px dashed var(--ink);border-radius:8px;padding:10px 12px;margin-bottom:10px;min-height:48px}
+  .field label{font-size:10.5px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--teal);display:block;margin-bottom:4px}
+  .lines{height:60px;background-image:repeating-linear-gradient(transparent,transparent 19px,rgba(31,45,61,.25) 19px,rgba(31,45,61,.25) 20px)}
+  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+  @media print{.journal{page-break-after:always}}
+  @media (max-width:780px){
+    .main{padding:20px 16px 80px}
+    .row3{grid-template-columns:1fr}
+  }
+  @media (max-width:480px){
+    .print-btn{position:static;margin-bottom:20px;width:100%}
+  }
+</style>
+</head>
+<body>
+<div id="topbar-here" data-link-prefix="../"></div>
+<div class="lang-banner"></div>
+<div class="grain"></div>
+<div class="hub">
+  <div id="sidebar-here" data-active="discovery-book.html"></div>
+  <main class="main">
+    <button class="print-btn" onclick="printPage()">Распечатать</button>
+    <span class="page-eyebrow" data-i18n="ru">★ книга открытий</span>
+    <span class="page-eyebrow" data-i18n="en">★ discovery book</span>
+    <h1 class="page-title" data-i18n="ru">Лабораторный <em>журнал</em> ученика.</h1>
+    <h1 class="page-title" data-i18n="en">Student <em>lab journal</em>.</h1>
+    <p class="page-tag" data-i18n="ru">Печатается на A4 пачкой 18 листов на ребёнка, скрепляется степлером в книжку. Заполняется в конце каждого дня (10 минут). К дню 18 ребёнок увозит домой свой собственный научный дневник смены.</p>
+    <p class="page-tag" data-i18n="en">Printed on A4, 18 pages per child, stapled into a booklet. Filled in at the end of each day (10 minutes). By day 18, every child takes home their own personal science diary of the camp.</p>
+
+    <div class="journal" style="background:var(--cream)">
+      <h3 data-i18n="ru">📒 Обложка</h3>
+      <h3 data-i18n="en">📒 Cover page</h3>
+      <div class="field"><label>Имя экипажа Helix-7 / 我叫</label><div class="lines"></div></div>
+      <div class="field"><label>Возраст · age · 几岁</label><div class="lines" style="height:30px"></div></div>
+      <div class="field"><label>Любимый ген (выберу к дню 9)</label><div class="lines" style="height:30px"></div></div>
+    </div>
+
+    <div class="journal">
+      <h3 data-i18n="ru">📅 Дневная страница (шаблон × 18)</h3>
+      <h3 data-i18n="en">📅 Daily page (template × 18)</h3>
+      <p style="font-size:12px;color:var(--ink-soft);margin-bottom:12px" data-i18n="ru">Печать 18 копий с номерами день 01 — день 18.</p>
+      <p style="font-size:12px;color:var(--ink-soft);margin-bottom:12px" data-i18n="en">Print 18 copies numbered day 01 — day 18.</p>
+      <div class="field"><label>День № _____ · дата _________</label></div>
+      <div class="field"><label>Вопрос дня</label><div class="lines"></div></div>
+      <div class="field"><label>🧬 БИО — что я понял сегодня</label><div class="lines"></div></div>
+      <div class="row3">
+        <div class="field" style="border-color:var(--bio)"><label style="color:var(--bio)">🚀 EN — фраза дня</label><div class="lines" style="height:40px"></div></div>
+        <div class="field" style="border-color:var(--zh)"><label style="color:var(--zh)">🐉 ZH — иероглиф</label><div class="lines" style="height:40px"></div></div>
+        <div class="field"><label>😊 Настроение</label><div class="lines" style="height:40px"></div></div>
+      </div>
+      <div class="field"><label>Что осталось непонятным</label><div class="lines" style="height:30px"></div></div>
+      <div class="field" style="display:flex;justify-content:space-between;align-items:center"><label style="margin:0">Подпись преподавателя</label><span style="font-family:'Caveat',cursive;color:var(--ink-soft)">__________________</span></div>
+    </div>
+
+    <div class="journal" style="background:var(--bio-soft)">
+      <h3 data-i18n="ru">🧬 Страница «Мой ген» (день 9)</h3>
+      <h3 data-i18n="en">🧬 «My gene» page (day 9)</h3>
+      <div class="field"><label>Я выбрал ген</label><div class="lines" style="height:30px"></div></div>
+      <div class="field"><label>Длина FASTA · GC% · ORF count</label><div class="lines" style="height:30px"></div></div>
+      <div class="field"><label>Зачем этот ген нужен организму</label><div class="lines"></div></div>
+      <div class="field"><label>Рисунок белка / клетки</label><div style="height:140px;background:#fff;border:1px dashed var(--ink-soft);border-radius:6px"></div></div>
+    </div>
+
+    <div class="journal" style="background:var(--zh-soft)">
+      <h3 data-i18n="ru">🐉 Страница 我家 (день 10)</h3>
+      <h3 data-i18n="en">🐉 我家 page — my family (day 10)</h3>
+      <div class="field"><label>我家有 _____ 个人 · в моей семье _____ человек</label></div>
+      <div class="field"><label>Имена на пиньине</label><div class="lines"></div></div>
+      <div class="field"><label>Рисунок семьи</label><div style="height:140px;background:#fff;border:1px dashed var(--ink-soft);border-radius:6px"></div></div>
+    </div>
+
+    <div class="journal" style="background:var(--en-soft)">
+      <h3 data-i18n="ru">🚀 Страница миссии (день 13)</h3>
+      <h3 data-i18n="en">🚀 Mission page (day 13)</h3>
+      <div class="field"><label>My mission role</label><div class="lines" style="height:30px"></div></div>
+      <div class="field"><label>What I saw on the planet</label><div class="lines"></div></div>
+      <div class="field"><label>The species looks like…</label><div class="lines"></div></div>
+    </div>
+
+    <footer class="copyright-footer">
+      <span class="cf-mark">Powered by <em>©BioIntellekt</em></span>
+      <span class="cf-meta">Книга открытий · 18 страниц</span>
+    </footer>
+  </main>
+</div>
+<script src="shared.js"></script>
+</body>
+</html>

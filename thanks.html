@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Спасибо! · Thanks! · Био-IT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&family=Noto+Serif+SC:wght@600;700&display=swap&subset=cyrillic,cyrillic-ext,latin,latin-ext" rel="stylesheet">
+<link rel="stylesheet" href="materials/shared.css">
+<style>
+  body{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px 16px}
+  .card{
+    max-width:640px;width:100%;
+    background:linear-gradient(160deg,var(--bio-soft) 0%,var(--en-soft) 100%);
+    border:2.5px solid var(--ink);border-radius:28px;
+    padding:56px 48px;box-shadow:8px 8px 0 var(--ink);
+    text-align:center;position:relative;z-index:2;
+  }
+  @media (max-width:540px){
+    .card{padding:36px 22px 40px;border-radius:18px}
+    .stamp{font-size:22px;padding:6px 12px}
+    a.back{width:100%;text-align:center;display:block}
+  }
+  html[data-theme="dark"] .card{box-shadow:8px 8px 0 rgba(0,0,0,.6);filter:saturate(.9) brightness(.95)}
+  .stamp{
+    display:inline-block;font-family:"Noto Serif SC",serif;font-weight:700;font-size:32px;
+    background:var(--zh);color:var(--cream);
+    padding:8px 18px;border-radius:10px;border:3px solid var(--zh);
+    transform:rotate(-3deg);box-shadow:4px 4px 0 var(--ink);
+    margin-bottom:24px;
+  }
+  h1{font-family:"Unbounded",sans-serif;font-weight:800;font-size:clamp(32px,5vw,46px);line-height:1.05;margin-bottom:16px}
+  h1 em{font-style:italic;color:var(--bio)}
+  p{font-size:17px;color:var(--ink);margin-bottom:14px;max-width:520px;margin-left:auto;margin-right:auto}
+  .meta{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--bio);margin-top:32px;margin-bottom:12px}
+  a.back{
+    display:inline-block;margin-top:24px;
+    font-family:"Unbounded",sans-serif;font-weight:700;font-size:15px;
+    padding:14px 28px;background:var(--ink);color:var(--cream);
+    border:2.5px solid var(--ink);border-radius:14px;text-decoration:none;
+    box-shadow:6px 6px 0 var(--zh);transition:transform .15s,box-shadow .15s;
+  }
+  a.back:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--zh)}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<div class="card">
+  <div class="stamp">收到 · ПОЛУЧЕНО</div>
+  <h1 data-i18n="ru">Спасибо! Заявка <em>принята</em>.</h1>
+  <h1 data-i18n="en">Thanks! We <em>got it</em>.</h1>
+
+  <p data-i18n="ru">Мы получили вашу анкету и свяжемся с вами в течение <b>1–2 рабочих дней</b> по указанному способу связи.</p>
+  <p data-i18n="en">We've received your form and will get back to you within <b>1–2 business days</b> via your preferred channel.</p>
+
+  <p data-i18n="ru">Если у вас срочный вопрос — напишите нам напрямую, и мы ответим быстрее.</p>
+  <p data-i18n="en">If something is urgent, contact us directly and we'll respond faster.</p>
+
+  <div class="meta" data-i18n="ru">↓ Лето 2026 · 18 дней · Кольцово ↓</div>
+  <div class="meta" data-i18n="en">↓ Summer 2026 · 18 days · Koltsovo ↓</div>
+
+  <a class="back" href="index.html" data-i18n="ru">← На главную</a>
+  <a class="back" href="index.html" data-i18n="en">← Back home</a>
+</div>
+<script src="materials/shared.js"></script>
+</body>
+</html>

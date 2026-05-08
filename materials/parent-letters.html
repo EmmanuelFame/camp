@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Письма родителям · Био-IT 5–6 кл</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&family=Caveat:wght@400..700&display=swap&subset=cyrillic,cyrillic-ext,latin,latin-ext" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+  .letter{border:2.5px solid var(--ink);border-radius:16px;padding:30px 36px;background:var(--paper);box-shadow:5px 5px 0 var(--ink);margin-bottom:24px;page-break-inside:avoid;break-inside:avoid}
+  .letter h2{font-family:"Unbounded","Manrope",sans-serif;font-size:26px;font-weight:600;line-height:1.1;margin-bottom:6px}
+  .letter .meta{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--ink-soft);letter-spacing:1px;text-transform:uppercase;margin-bottom:18px}
+  .letter p{font-size:14px;line-height:1.7;margin-bottom:12px}
+  .letter .sign{font-family:"Caveat",cursive;font-size:26px;color:var(--bio);margin-top:14px}
+  .week-row{display:grid;grid-template-columns:80px 1fr 1fr 1fr;gap:10px;padding:10px 0;border-bottom:1px dashed var(--ink-soft);font-size:13px;align-items:start}
+  .week-row .day{font-family:"Unbounded","Manrope",sans-serif;font-weight:700;color:var(--bio);font-size:13px}
+  @media print{.letter{page-break-after:always}}
+  @media (max-width:780px){
+    .main{padding:20px 16px 80px}
+    .week-row{grid-template-columns:60px 1fr;row-gap:4px}
+  }
+  @media (max-width:480px){
+    .print-btn{position:static;margin-bottom:20px;width:100%}
+    .letter{padding:22px 20px}
+  }
+</style>
+</head>
+<body>
+<div id="topbar-here" data-link-prefix="../"></div>
+<div class="lang-banner"></div>
+<div class="grain"></div>
+<div class="hub">
+  <div id="sidebar-here" data-active="parent-letters.html"></div>
+  <main class="main">
+    <button class="print-btn" onclick="printPage()">Распечатать</button>
+    <span class="page-eyebrow" data-i18n="ru">★ для родителей</span>
+    <span class="page-eyebrow" data-i18n="en">★ for parents</span>
+    <h1 class="page-title" data-i18n="ru">Письма <em>родителям</em>.</h1>
+    <h1 class="page-title" data-i18n="en">Letters to <em>parents</em>.</h1>
+    <p class="page-tag" data-i18n="ru">Приветственное письмо за 7 дней до смены + три еженедельных дайджеста (понедельник). Печатать на A4 или рассылать в чат класса. Тон — спокойный, без давления, без обещаний «вырастим гения».</p>
+    <p class="page-tag" data-i18n="en">A welcome letter 7 days before camp + three weekly digests (Monday). Print on A4 or send to the class chat. Tone: calm, no pressure, no promises of "raising a genius".</p>
+
+    <div class="letter">
+      <div class="meta" data-i18n="ru">письмо #0 · за 7 дней до смены</div>
+      <div class="meta" data-i18n="en">letter #0 · 7 days before camp</div>
+      <h2 data-i18n="ru">Здравствуйте! Мы — <em>Био-IT</em>.</h2>
+      <h2 data-i18n="en">Hello! We are <em>Bio-IT</em>.</h2>
+      <p>Уважаемые родители, через неделю ваш ребёнок проведёт с нами 18 дней. Хотим объяснить, что именно будет происходить и чего <b>не</b> будет.</p>
+      <p>Каждый день — три коротких блока по 25 минут: 🧬 биология (через игру и поделки), 🚀 английский (как «бортовой язык» миссии Helix-7), 🐉 китайский (30 иероглифов и базовые фразы про семью и еду). Между блоками — длинные перемены, прогулка, обед.</p>
+      <p><b>Чего не будет:</b> экзаменов, оценок, домашних заданий, сравнения детей друг с другом. Ребёнок 5–6 лет не должен после смены «сдавать английский родителям» — это разрушит мотивацию.</p>
+      <p><b>Что будет:</b> ежедневные 5 минут радости при встрече («что нового узнал?»), на день 18 — три сертификата и «Книга открытий» — личный научный дневник.</p>
+      <p>Список вещей: удобная одежда, сменка, бутылка воды, ланч-бокс, любимая игрушка для тихого часа. Всё материалы (бусины, кисти, тушь, карточки) обеспечиваем мы.</p>
+      <div class="sign">— команда BioIntellekt</div>
+    </div>
+
+    <div class="letter" style="background:var(--bio-soft)">
+      <div class="meta" data-i18n="ru">дайджест недели 1 · дни 1–6</div>
+      <div class="meta" data-i18n="en">week 1 digest · days 1–6</div>
+      <h2 data-i18n="ru">Неделя 1: <em>знакомство с клеткой</em>.</h2>
+      <h2 data-i18n="en">Week 1: <em>meeting the cell</em>.</h2>
+      <p>На этой неделе дети собрали ДНК-браслеты, нашли четыре «буквы» жизни (A, T, G, C), узнали, что в каждой клетке нашего тела есть инструкция длиной 3 миллиарда букв.</p>
+      <div class="week-row"><span class="day">День 1</span><span>🧬 ДНК-браслет</span><span>🚀 «I am a cell»</span><span>🐉 你好 / 我是</span></div>
+      <div class="week-row"><span class="day">День 2</span><span>🧬 пары A↔T, G↔C</span><span>🚀 «What do you see?»</span><span>🐉 числа 一二三</span></div>
+      <div class="week-row"><span class="day">День 3</span><span>🧬 микроскоп: луковая клетка</span><span>🚀 «I see a…»</span><span>🐉 цвета 红 蓝 绿</span></div>
+      <div class="week-row"><span class="day">День 4</span><span>🧬 клетка vs организм</span><span>🚀 numbers 1–10</span><span>🐉 семья 爸爸 妈妈</span></div>
+      <div class="week-row"><span class="day">День 5</span><span>🧬 первое FASTA</span><span>🚀 colours</span><span>🐉 食物 еда</span></div>
+      <div class="week-row" style="border:none"><span class="day">День 6</span><span>🧬 итог недели</span><span>🚀 mini-show</span><span>🐉 «我喜欢»</span></div>
+      <p style="margin-top:12px"><b>Дома спросите:</b> «Покажи свой браслет — расскажи, что значит каждая бусина?» Ребёнок будет горд и сам всё расскажет.</p>
+      <div class="sign">— до встречи в понедельник</div>
+    </div>
+
+    <div class="letter" style="background:var(--en-soft)">
+      <div class="meta" data-i18n="ru">дайджест недели 2 · дни 7–12</div>
+      <div class="meta" data-i18n="en">week 2 digest · days 7–12</div>
+      <h2 data-i18n="ru">Неделя 2: <em>миссия Helix-7</em>.</h2>
+      <h2 data-i18n="en">Week 2: <em>the Helix-7 mission</em>.</h2>
+      <p>На этой неделе дети «улетели» исследовать неизвестную планету. Английский стал бортовым языком — без него миссия не работает. Это сильно подняло мотивацию.</p>
+      <p>Ключевые открытия: что такое ген, как устроен белок (на пластилиновой модели), что иероглиф 家 («дом») состоит из «крыши» 宀 и «свиньи» 豕 — это самый первый «дом» в истории человечества.</p>
+      <p><b>Дома спросите:</b> «Расскажи мне про свой ген. Какой ты выбрал?» (Все дети к 9 дню выбирают «свой» ген — кто-то ген цвета глаз, кто-то ген лактазы, кто-то ген сна.)</p>
+      <div class="sign">— команда BioIntellekt</div>
+    </div>
+
+    <div class="letter" style="background:var(--zh-soft)">
+      <div class="meta" data-i18n="ru">дайджест недели 3 · дни 13–18 · финальный</div>
+      <div class="meta" data-i18n="en">week 3 digest · days 13–18 · final</div>
+      <h2 data-i18n="ru">Неделя 3: <em>защита открытий</em>.</h2>
+      <h2 data-i18n="en">Week 3: <em>presenting discoveries</em>.</h2>
+      <p>Финальная неделя. На день 18 — открытое занятие: дети показывают «Книгу открытий», свой ген, представляют семью на путунхуа и выпускают «крылатую» миссию Helix-7. Приглашаем всех в 16:00.</p>
+      <p>На выходе ребёнок получит три сертификата (🧬 Био / 🚀 EN / 🐉 ZH), карту наклеек 18×3 и научный дневник. Это <b>не оценка</b>, это символ участия — за каждый трек, в котором ребёнок был активен.</p>
+      <p>Если у вас есть пожелания, что улучшить в следующей смене — анкета по QR-коду на стенде.</p>
+      <p>Спасибо вам за доверие. Эти 18 дней были действительно радостными.</p>
+      <div class="sign" style="color:var(--zh)">— до новых открытий ✦</div>
+    </div>
+
+    <footer class="copyright-footer">
+      <span class="cf-mark">Powered by <em>©BioIntellekt</em></span>
+      <span class="cf-meta">4 письма · печать или e-mail</span>
+    </footer>
+  </main>
+</div>
+<script src="shared.js"></script>
+</body>
+</html>

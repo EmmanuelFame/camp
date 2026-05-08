@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Закупки · Био-IT 5–6 кл</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Caveat:wght@400..700&display=swap&subset=cyrillic,cyrillic-ext,latin,latin-ext" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+  .ml-table{width:100%;border-collapse:collapse;font-family:"JetBrains Mono",monospace;font-size:12px;margin-bottom:18px}
+  .ml-table th{background:var(--ink);color:var(--paper);padding:10px 12px;text-align:left;font-family:"Unbounded","Manrope",sans-serif;font-size:11px;letter-spacing:1px;text-transform:uppercase}
+  .ml-table td{padding:9px 12px;border-bottom:1px dashed var(--ink-soft)}
+  .ml-table tr:hover td{background:var(--cream)}
+  .ml-table tfoot td{font-family:"Unbounded","Manrope",sans-serif;font-weight:700;background:var(--paper);border-top:2.5px solid var(--ink);font-size:13px}
+  .pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:10px;font-weight:700;letter-spacing:.5px}
+  .pill.bio{background:var(--bio);color:#fff}
+  .pill.en{background:var(--en);color:#fff}
+  .pill.zh{background:var(--zh);color:#fff}
+  .pill.all{background:var(--ink);color:#fff}
+  @media (max-width:780px){
+    .main{padding:20px 16px 80px}
+    .ml-table{font-size:11px}
+  }
+  @media (max-width:480px){
+    .print-btn{position:static;margin-bottom:20px;width:100%}
+    .ml-table{display:block;overflow-x:auto}
+  }
+</style>
+</head>
+<body>
+<div id="topbar-here" data-link-prefix="../"></div>
+<div class="lang-banner"></div>
+<div class="grain"></div>
+<div class="hub">
+  <div id="sidebar-here" data-active="materials-list.html"></div>
+  <main class="main">
+    <button class="print-btn" onclick="printPage()">Распечатать</button>
+    <span class="page-eyebrow" data-i18n="ru">★ закупочный лист</span>
+    <span class="page-eyebrow" data-i18n="en">★ shopping list</span>
+    <h1 class="page-title" data-i18n="ru">Материалы на <em>15 детей × 18 дней</em>.</h1>
+    <h1 class="page-title" data-i18n="en">Materials for <em>15 children × 18 days</em>.</h1>
+    <p class="page-tag" data-i18n="ru">Расходники + распечатки. Цены ориентировочные (Москва, 2026, Wildberries / Ozon / Леонардо). Передать завхозу за 14 дней до смены.</p>
+    <p class="page-tag" data-i18n="en">Consumables + printouts. Prices are approximate (Moscow, 2026, Wildberries / Ozon / Leonardo). Hand to the supply manager 14 days before camp.</p>
+
+    <h2 class="sec" data-i18n="ru">🧬 БИО трек</h2>
+    <h2 class="sec" data-i18n="en">🧬 BIO track</h2>
+    <table class="ml-table">
+      <thead><tr><th style="width:50%"><span data-i18n="ru">Наименование</span><span data-i18n="en">Item</span></th><th><span data-i18n="ru">Кол-во</span><span data-i18n="en">Qty</span></th><th><span data-i18n="ru">Цена/шт</span><span data-i18n="en">Price</span></th><th><span data-i18n="ru">Сумма</span><span data-i18n="en">Total</span></th></tr></thead>
+      <tbody>
+        <tr><td><span data-i18n="ru">Бусины розовые матовые 8 мм (A)</span><span data-i18n="en">Pink matte beads 8 mm (A)</span></td><td>200</td><td>2 ₽</td><td>400 ₽</td></tr>
+        <tr><td><span data-i18n="ru">Бусины бирюзовые 8 мм (T)</span><span data-i18n="en">Teal beads 8 mm (T)</span></td><td>200</td><td>2 ₽</td><td>400 ₽</td></tr>
+        <tr><td><span data-i18n="ru">Бусины жёлтые 8 мм (G)</span><span data-i18n="en">Yellow beads 8 mm (G)</span></td><td>200</td><td>2 ₽</td><td>400 ₽</td></tr>
+        <tr><td><span data-i18n="ru">Бусины зелёные 8 мм (C)</span><span data-i18n="en">Green beads 8 mm (C)</span></td><td>200</td><td>2 ₽</td><td>400 ₽</td></tr>
+        <tr><td><span data-i18n="ru">Эластичная нить 0.8 мм</span><span data-i18n="en">Elastic cord 0.8 mm</span></td><td>30 м</td><td>15 ₽/м</td><td>450 ₽</td></tr>
+        <tr><td><span data-i18n="ru">Микроскоп USB детский (×400)</span><span data-i18n="en">Children's USB microscope (×400)</span></td><td>2</td><td>2 800 ₽</td><td>5 600 ₽</td></tr>
+        <tr><td><span data-i18n="ru">Чашки Петри пластиковые одноразовые</span><span data-i18n="en">Disposable plastic petri dishes</span></td><td>30</td><td>25 ₽</td><td>750 ₽</td></tr>
+        <tr><td><span data-i18n="ru">Лук репчатый (для опыта «корни лука»)</span><span data-i18n="en">Onions (for "root tip" experiment)</span></td><td>5 кг</td><td>80 ₽/кг</td><td>400 ₽</td></tr>
+        <tr><td><span data-i18n="ru">Пробирки + штатив пластиковые</span><span data-i18n="en">Plastic test tubes + rack</span></td><td>15 наб.</td><td>180 ₽</td><td>2 700 ₽</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="3"><span data-i18n="ru">Итого БИО</span><span data-i18n="en">BIO total</span></td><td>11 500 ₽</td></tr></tfoot>
+    </table>
+
+    <h2 class="sec" data-i18n="ru">🚀 EN трек</h2>
+    <h2 class="sec" data-i18n="en">🚀 EN track</h2>
+    <table class="ml-table">
+      <thead><tr><th style="width:50%"><span data-i18n="ru">Наименование</span><span data-i18n="en">Item</span></th><th><span data-i18n="ru">Кол-во</span><span data-i18n="en">Qty</span></th><th><span data-i18n="ru">Цена/шт</span><span data-i18n="en">Price</span></th><th><span data-i18n="ru">Сумма</span><span data-i18n="en">Total</span></th></tr></thead>
+      <tbody>
+        <tr><td><span data-i18n="ru">Карточки A6 «миссии Helix-7» (печать)</span><span data-i18n="en">A6 «Helix-7 missions» cards (printed)</span></td><td>20 видов × 4</td><td>10 ₽</td><td>800 ₽</td></tr>
+        <tr><td><span data-i18n="ru">Шевроны-нашивки на ленту «crew»</span><span data-i18n="en">«crew» embroidered patch on ribbon</span></td><td>15</td><td>120 ₽</td><td>1 800 ₽</td></tr>
+        <tr><td><span data-i18n="ru">Bluetooth-колонка для аудио</span><span data-i18n="en">Bluetooth speaker for audio</span></td><td>1</td><td>3 500 ₽</td><td>3 500 ₽</td></tr>
+        <tr><td><span data-i18n="ru">Маркеры для доски — синий, чёрный</span><span data-i18n="en">Whiteboard markers — blue, black</span></td><td>6</td><td>90 ₽</td><td>540 ₽</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="3"><span data-i18n="ru">Итого EN</span><span data-i18n="en">EN total</span></td><td>6 640 ₽</td></tr></tfoot>
+    </table>
+
+    <h2 class="sec" data-i18n="ru">🐉 ZH трек</h2>
+    <h2 class="sec" data-i18n="en">🐉 ZH track</h2>
+    <table class="ml-table">
+      <thead><tr><th style="width:50%"><span data-i18n="ru">Наименование</span><span data-i18n="en">Item</span></th><th><span data-i18n="ru">Кол-во</span><span data-i18n="en">Qty</span></th><th><span data-i18n="ru">Цена/шт</span><span data-i18n="en">Price</span></th><th><span data-i18n="ru">Сумма</span><span data-i18n="en">Total</span></th></tr></thead>
+      <tbody>
+        <tr><td><span data-i18n="ru">Кисти для каллиграфии (детские)</span><span data-i18n="en">Calligraphy brushes (children's)</span></td><td>15</td><td>180 ₽</td><td>2 700 ₽</td></tr>
+        <tr><td><span data-i18n="ru">Тушь чёрная водорастворимая</span><span data-i18n="en">Black water-soluble ink</span></td><td>5 фл.</td><td>140 ₽</td><td>700 ₽</td></tr>
+        <tr><td><span data-i18n="ru">Бумага рисовая (тренировочная)</span><span data-i18n="en">Practice rice paper</span></td><td>100 л.</td><td>12 ₽</td><td>1 200 ₽</td></tr>
+        <tr><td><span data-i18n="ru">Карточки «охота за тонами» (печать)</span><span data-i18n="en">«Tone hunters» cards (printed)</span></td><td>30 × 3</td><td>8 ₽</td><td>720 ₽</td></tr>
+        <tr><td><span data-i18n="ru">Плакат A3 «семейное древо» (печать)</span><span data-i18n="en">A3 «family tree» poster (printed)</span></td><td>15</td><td>60 ₽</td><td>900 ₽</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="3"><span data-i18n="ru">Итого ZH</span><span data-i18n="en">ZH total</span></td><td>6 220 ₽</td></tr></tfoot>
+    </table>
+
+    <h2 class="sec" data-i18n="ru">★ Общие материалы</h2>
+    <h2 class="sec" data-i18n="en">★ General supplies</h2>
+    <table class="ml-table">
+      <thead><tr><th style="width:50%"><span data-i18n="ru">Наименование</span><span data-i18n="en">Item</span></th><th><span data-i18n="ru">Кол-во</span><span data-i18n="en">Qty</span></th><th><span data-i18n="ru">Цена/шт</span><span data-i18n="en">Price</span></th><th><span data-i18n="ru">Сумма</span><span data-i18n="en">Total</span></th></tr></thead>
+      <tbody>
+        <tr><td><span data-i18n="ru">Печать «Книги открытий» (18 листов A4 × 15 детей)</span><span data-i18n="en">«Discovery book» printing (18 A4 pages × 15 children)</span></td><td>270 л.</td><td>4 ₽</td><td>1 080 ₽</td></tr>
+        <tr><td><span data-i18n="ru">Степлер + скобы № 24/6</span><span data-i18n="en">Stapler + staples No. 24/6</span></td><td>2 наб.</td><td>200 ₽</td><td>400 ₽</td></tr>
+        <tr><td><span data-i18n="ru">Наклейки круглые зелёные (БИО)</span><span data-i18n="en">Round green stickers (BIO)</span></td><td>300</td><td>1 ₽</td><td>300 ₽</td></tr>
+        <tr><td><span data-i18n="ru">Наклейки прямоугольные синие (EN)</span><span data-i18n="en">Rectangular blue stickers (EN)</span></td><td>300</td><td>1 ₽</td><td>300 ₽</td></tr>
+        <tr><td><span data-i18n="ru">Наклейки звёзды красные (ZH)</span><span data-i18n="en">Red star stickers (ZH)</span></td><td>300</td><td>1 ₽</td><td>300 ₽</td></tr>
+        <tr><td><span data-i18n="ru">Плакат A3 «карта 18×3»</span><span data-i18n="en">A3 «18×3 chart» poster</span></td><td>1</td><td>250 ₽</td><td>250 ₽</td></tr>
+        <tr><td><span data-i18n="ru">Карандаши цветные 24 цв. (наборы)</span><span data-i18n="en">Coloured pencils 24 colours (sets)</span></td><td>5 наб.</td><td>320 ₽</td><td>1 600 ₽</td></tr>
+        <tr><td><span data-i18n="ru">Сертификаты A4 200 г/м² (печать цв.)</span><span data-i18n="en">Certificates A4 200 g/m² (colour print)</span></td><td>45</td><td>30 ₽</td><td>1 350 ₽</td></tr>
+        <tr><td><span data-i18n="ru">Аптечка детская</span><span data-i18n="en">Children's first aid kit</span></td><td>1</td><td>1 800 ₽</td><td>1 800 ₽</td></tr>
+        <tr><td><span data-i18n="ru">Резерв 10%</span><span data-i18n="en">10% contingency</span></td><td>—</td><td>—</td><td>3 350 ₽</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="3"><span data-i18n="ru">Итого общее</span><span data-i18n="en">General total</span></td><td>10 730 ₽</td></tr></tfoot>
+    </table>
+
+    <div class="card cream" style="border-left:6px solid var(--bio)">
+      <h3 style="font-family:'Unbounded','Manrope',sans-serif;font-size:22px;margin-bottom:6px" data-i18n="ru">Полная смета: <em style="color:var(--bio)">35 090 ₽</em></h3>
+      <h3 style="font-family:'Unbounded','Manrope',sans-serif;font-size:22px;margin-bottom:6px" data-i18n="en">Full budget: <em style="color:var(--bio)">35 090 ₽</em></h3>
+      <p style="font-size:13px;color:var(--ink-soft)" data-i18n="ru">Из расчёта 15 детей × 18 дней. Стоимость на ребёнка по материалам: ~2 340 ₽. Не включает аренду помещения, питание, ФОТ преподавателей.</p>
+      <p style="font-size:13px;color:var(--ink-soft)" data-i18n="en">Based on 15 children × 18 days. Materials cost per child: ~2 340 ₽. Does not include venue rental, catering or teacher salaries.</p>
+    </div>
+
+    <footer class="copyright-footer">
+      <span class="cf-mark">Powered by <em>©BioIntellekt</em></span>
+      <span class="cf-meta">Закупочный лист · v2</span>
+    </footer>
+  </main>
+</div>
+<script src="shared.js"></script>
+</body>
+</html>

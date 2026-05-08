@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Записаться на смену · Био-IT лагерь</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700;800&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Caveat:wght@400..700&display=swap&subset=cyrillic,cyrillic-ext,latin,latin-ext" rel="stylesheet">
+<link rel="stylesheet" href="materials/shared.css">
+<style>
+  body{display:block}
+  .page{max-width:980px;margin:0 auto;padding:32px 32px 100px;position:relative;z-index:2}
+
+  .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:32px}
+  .info-card{
+    border:2.5px solid var(--ink);border-radius:18px;padding:24px 26px;
+    background:var(--paper);box-shadow:5px 5px 0 var(--ink);
+  }
+  html[data-theme="dark"] .info-card{box-shadow:5px 5px 0 rgba(0,0,0,.6)}
+  .info-card.zh{background:var(--zh-soft)}
+  .info-card.bio{background:var(--bio-soft)}
+  .info-card .ic{font-size:32px;margin-bottom:8px;display:block}
+  .info-card h4{font-family:"Unbounded",sans-serif;font-weight:600;font-size:17px;margin-bottom:6px}
+  .info-card p{font-size:14px;line-height:1.55;color:var(--ink)}
+  .info-card a{color:var(--ink);font-weight:600;text-decoration:underline}
+  @media (max-width:780px){.info-grid{grid-template-columns:1fr}}
+
+  .register{
+    border:2.5px solid var(--ink);border-radius:24px;
+    padding:48px 48px 56px;
+    background:linear-gradient(160deg,var(--cream) 0%,var(--bio-soft) 100%);
+    box-shadow:8px 8px 0 var(--ink);
+    position:relative;overflow:hidden;
+  }
+  html[data-theme="dark"] .register{box-shadow:8px 8px 0 rgba(0,0,0,.6);filter:saturate(.85) brightness(.95)}
+  .register::before{
+    content:"报名 · ENROLL";
+    position:absolute;top:18px;right:24px;
+    font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:2px;
+    color:var(--zh);font-weight:700;
+  }
+  .register h1{font-family:"Unbounded",sans-serif;font-weight:700;font-size:clamp(32px,4.5vw,48px);line-height:1.05;margin-bottom:10px}
+  .register h1 em{font-style:italic;color:var(--petri)}
+  .register .lead{font-size:16px;color:var(--ink);margin-bottom:28px;max-width:760px}
+
+  .reg-form{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .reg-form .full{grid-column:1/-1}
+  .reg-form fieldset{
+    grid-column:1/-1;border:2px solid var(--ink);border-radius:18px;
+    padding:24px 28px 22px;background:var(--paper);
+    display:grid;grid-template-columns:1fr 1fr;gap:18px;
+  }
+  .reg-form legend{
+    font-family:"Unbounded",sans-serif;font-weight:700;font-size:17px;
+    padding:4px 14px;background:var(--ink);color:var(--cream);
+    border-radius:10px;letter-spacing:.02em;
+  }
+  .reg-form label{
+    display:flex;flex-direction:column;gap:6px;
+    font-family:"JetBrains Mono",monospace;font-size:11px;
+    letter-spacing:1.5px;text-transform:uppercase;color:var(--bio);font-weight:700;
+  }
+  .reg-form label.full{grid-column:1/-1}
+  .reg-form input[type=text],.reg-form input[type=email],.reg-form input[type=tel],
+  .reg-form input[type=number],.reg-form select,.reg-form textarea{
+    font-family:"Manrope",sans-serif;font-size:15px;font-weight:500;
+    padding:12px 14px;border:2px solid var(--ink);border-radius:10px;
+    background:var(--paper);color:var(--ink);
+    text-transform:none;letter-spacing:normal;
+    transition:box-shadow .15s,transform .15s;
+  }
+  .reg-form input:focus,.reg-form select:focus,.reg-form textarea:focus{
+    outline:none;box-shadow:4px 4px 0 var(--bio);transform:translate(-2px,-2px);
+  }
+  .reg-form textarea{min-height:96px;resize:vertical}
+  .reg-form .check-group{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .reg-form .check-group label{
+    flex-direction:row;align-items:center;gap:8px;
+    padding:8px 14px;border:2px solid var(--ink);border-radius:99px;
+    background:var(--paper);cursor:pointer;
+    font-size:12px;text-transform:none;letter-spacing:normal;
+    color:var(--ink);font-weight:600;font-family:"Manrope",sans-serif;
+  }
+  .reg-form .check-group input{accent-color:var(--bio);width:16px;height:16px}
+  .reg-form .check-group label:has(input:checked){background:#A8D9B5;box-shadow:3px 3px 0 var(--ink)}
+  html[data-theme="dark"] .reg-form .check-group label:has(input:checked){background:var(--bio-soft)}
+  .reg-form .hp{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
+  .reg-submit{
+    grid-column:1/-1;display:flex;justify-content:flex-end;align-items:center;gap:18px;
+    margin-top:8px;flex-wrap:wrap;
+  }
+  .reg-submit .note{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:1px;color:var(--ink-soft);text-transform:uppercase}
+  .reg-form button{
+    font-family:"Unbounded",sans-serif;font-weight:700;font-size:17px;letter-spacing:.02em;
+    padding:16px 32px;border:2.5px solid var(--ink);border-radius:14px;
+    background:var(--bio);color:#FFF6E2;cursor:pointer;
+    box-shadow:6px 6px 0 var(--ink);transition:transform .15s,box-shadow .15s;
+  }
+  .reg-form button:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}
+  .reg-form button:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+  @media (max-width:780px){
+    .page{padding:20px 18px 80px}
+    .info-grid{grid-template-columns:1fr}
+    .register{padding:28px 20px 36px;border-radius:18px}
+    .reg-form,.reg-form fieldset{grid-template-columns:1fr}
+    .reg-submit{justify-content:stretch}
+    .reg-form button{width:100%}
+    .home-footer{flex-direction:column;align-items:flex-start;gap:6px;padding:20px 0}
+  }
+  @media (max-width:480px){
+    .register{padding:20px 16px 28px}
+    .reg-form fieldset{padding:16px 14px 14px}
+  }
+
+  .home-footer{
+    margin-top:80px;padding:24px 32px;border-top:2px solid var(--ink);
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+    font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink-soft);
+  }
+  .home-footer .mark{font-weight:700;color:var(--ink)}
+  .home-footer .mark em{font-style:normal;color:var(--bio)}
+</style>
+</head>
+<body>
+<div id="topbar-here" data-link-prefix=""></div>
+<div class="grain"></div>
+
+<div class="page">
+
+  <!-- INFO CARDS -->
+  <div class="info-grid">
+    <div class="info-card bio">
+      <span class="ic">📍</span>
+      <h4 data-i18n="ru">Где</h4>
+      <h4 data-i18n="en">Where</h4>
+      <p data-i18n="ru">Кольцово, Новосибирская область. Точный адрес отправляем после согласования заявки.</p>
+      <p data-i18n="en">Koltsovo, Novosibirsk Oblast, Russia. Exact address sent after your application is confirmed.</p>
+    </div>
+    <div class="info-card zh">
+      <span class="ic">✉️</span>
+      <h4 data-i18n="ru">Прямая связь</h4>
+      <h4 data-i18n="en">Direct contact</h4>
+      <p data-i18n="ru">Если что-то срочное, пишите напрямую: тел. <a href="tel:+79875099818">+7 987 509-98-18</a> · Telegram: <a href="https://t.me/bioit_camp">@bioit_camp</a></p>
+      <p data-i18n="en">If urgent, contact us directly: phone <a href="tel:+79875099818">+7 987 509-98-18</a> · Telegram: <a href="https://t.me/bioit_camp">@bioit_camp</a></p>
+    </div>
+  </div>
+
+  <!-- REGISTRATION FORM -->
+  <section class="register">
+    <h1 data-i18n="ru">Записаться на <em>смену</em></h1>
+    <h1 data-i18n="en">Sign up for the <em>session</em></h1>
+
+    <p class="lead" data-i18n="ru">Заполните анкету — свяжемся в течение 1–2 рабочих дней, расскажем подробности и забронируем место. Поля со звёздочкой обязательны.</p>
+    <p class="lead" data-i18n="en">Fill in the form — we'll get back to you in 1–2 business days with details and reserve a spot. Required fields marked with *.</p>
+
+    <form name="camp-registration" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" class="reg-form" action="/thanks.html">
+      <input type="hidden" name="form-name" value="camp-registration">
+      <p class="hp"><label>Don't fill: <input name="bot-field"></label></p>
+
+      <fieldset>
+        <legend data-i18n="ru">Родитель</legend>
+        <legend data-i18n="en">Parent</legend>
+
+        <label data-i18n="ru">Имя и фамилия *
+          <input type="text" name="parent_name" required autocomplete="name">
+        </label>
+        <label data-i18n="en">Full name *
+          <input type="text" name="parent_name" required autocomplete="name">
+        </label>
+
+        <label data-i18n="ru">Кем приходится ребёнку *
+          <select name="parent_role" required>
+            <option value="">— выберите —</option>
+            <option>Мама</option>
+            <option>Папа</option>
+            <option>Бабушка / Дедушка</option>
+            <option>Опекун</option>
+            <option>Другое</option>
+          </select>
+        </label>
+        <label data-i18n="en">Relation to the child *
+          <select name="parent_role" required>
+            <option value="">— select —</option>
+            <option>Mother</option>
+            <option>Father</option>
+            <option>Grandparent</option>
+            <option>Guardian</option>
+            <option>Other</option>
+          </select>
+        </label>
+
+        <label data-i18n="ru">Email *
+          <input type="email" name="parent_email" required autocomplete="email">
+        </label>
+        <label data-i18n="en">Email *
+          <input type="email" name="parent_email" required autocomplete="email">
+        </label>
+
+        <label data-i18n="ru">Телефон / мессенджер *
+          <input type="tel" name="parent_phone" required autocomplete="tel" placeholder="+7 ___ ___ __ __">
+        </label>
+        <label data-i18n="en">Phone / messenger *
+          <input type="tel" name="parent_phone" required autocomplete="tel" placeholder="+7 ___ ___ __ __">
+        </label>
+
+        <label class="full" data-i18n="ru">Удобный способ связи
+          <div class="check-group">
+            <label><input type="checkbox" name="contact_via[]" value="WhatsApp"> WhatsApp</label>
+            <label><input type="checkbox" name="contact_via[]" value="Telegram"> Telegram</label>
+            <label><input type="checkbox" name="contact_via[]" value="Звонок"> Звонок</label>
+            <label><input type="checkbox" name="contact_via[]" value="Email"> Email</label>
+          </div>
+        </label>
+        <label class="full" data-i18n="en">Preferred contact channel
+          <div class="check-group">
+            <label><input type="checkbox" name="contact_via[]" value="WhatsApp"> WhatsApp</label>
+            <label><input type="checkbox" name="contact_via[]" value="Telegram"> Telegram</label>
+            <label><input type="checkbox" name="contact_via[]" value="Phone call"> Phone call</label>
+            <label><input type="checkbox" name="contact_via[]" value="Email"> Email</label>
+          </div>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend data-i18n="ru">Ребёнок</legend>
+        <legend data-i18n="en">Child</legend>
+
+        <label data-i18n="ru">Имя и фамилия *
+          <input type="text" name="child_name" required>
+        </label>
+        <label data-i18n="en">Full name *
+          <input type="text" name="child_name" required>
+        </label>
+
+        <label data-i18n="ru">Возраст / класс на сентябрь 2026 *
+          <input type="text" name="child_grade" required placeholder="например: 11 лет, 6 класс">
+        </label>
+        <label data-i18n="en">Age / grade in September 2026 *
+          <input type="text" name="child_grade" required placeholder="e.g.: 11 years, grade 6">
+        </label>
+
+        <label data-i18n="ru">Уровень английского
+          <select name="english_level">
+            <option value="">— не уверен(а) —</option>
+            <option>Начинающий (буквы / простые слова)</option>
+            <option>A1 — базовый</option>
+            <option>A2 — слабый средний</option>
+            <option>B1 — средний</option>
+            <option>B2+ — выше среднего</option>
+          </select>
+        </label>
+        <label data-i18n="en">English level
+          <select name="english_level">
+            <option value="">— not sure —</option>
+            <option>Beginner (letters / simple words)</option>
+            <option>A1 — basic</option>
+            <option>A2 — pre-intermediate</option>
+            <option>B1 — intermediate</option>
+            <option>B2+ — upper-intermediate</option>
+          </select>
+        </label>
+
+        <label data-i18n="ru">Опыт с китайским
+          <select name="chinese_level">
+            <option>Никогда не учил(а)</option>
+            <option>Чуть-чуть, дома / в кружке</option>
+            <option>Учит в школе</option>
+            <option>Свободно говорит дома</option>
+          </select>
+        </label>
+        <label data-i18n="en">Chinese experience
+          <select name="chinese_level">
+            <option>Never studied</option>
+            <option>A little — at home / in a club</option>
+            <option>Studies it at school</option>
+            <option>Speaks it at home</option>
+          </select>
+        </label>
+
+        <label class="full" data-i18n="ru">Опыт с программированием / биологией
+          <div class="check-group">
+            <label><input type="checkbox" name="experience[]" value="Scratch"> Scratch</label>
+            <label><input type="checkbox" name="experience[]" value="Python"> Python</label>
+            <label><input type="checkbox" name="experience[]" value="Олимпиады по биологии"> Олимпиады</label>
+            <label><input type="checkbox" name="experience[]" value="Кружок биологии"> Кружок биологии</label>
+            <label><input type="checkbox" name="experience[]" value="Никакого"> Никакого</label>
+          </div>
+        </label>
+        <label class="full" data-i18n="en">Programming / biology experience
+          <div class="check-group">
+            <label><input type="checkbox" name="experience[]" value="Scratch"> Scratch</label>
+            <label><input type="checkbox" name="experience[]" value="Python"> Python</label>
+            <label><input type="checkbox" name="experience[]" value="Biology olympiads"> Biology olympiads</label>
+            <label><input type="checkbox" name="experience[]" value="Biology club"> Biology club</label>
+            <label><input type="checkbox" name="experience[]" value="None"> None — fresh start</label>
+          </div>
+        </label>
+
+        <label class="full" data-i18n="ru">Аллергии, особенности здоровья, питания
+          <textarea name="health_notes" placeholder="Что нам важно знать о питании, лекарствах, особенностях. Если ничего — оставьте пустым."></textarea>
+        </label>
+        <label class="full" data-i18n="en">Allergies, health, dietary notes
+          <textarea name="health_notes" placeholder="What we should know about meals, medication, special needs. Leave blank if nothing applies."></textarea>
+        </label>
+      </fieldset>
+
+      <label class="full" data-i18n="ru">Откуда узнали о лагере?
+        <select name="source">
+          <option value="">— не выбрано —</option>
+          <option>Рекомендация знакомых</option>
+          <option>Школа</option>
+          <option>Соцсети / Telegram</option>
+          <option>Поиск в интернете</option>
+          <option>Другое</option>
+        </select>
+      </label>
+      <label class="full" data-i18n="en">How did you hear about the camp?
+        <select name="source">
+          <option value="">— not selected —</option>
+          <option>Friend / family recommendation</option>
+          <option>School</option>
+          <option>Social media / Telegram</option>
+          <option>Web search</option>
+          <option>Other</option>
+        </select>
+      </label>
+
+      <label class="full" data-i18n="ru">Вопросы и комментарии
+        <textarea name="message" placeholder="Любые вопросы — про расписание, преподавателей, оплату, что угодно."></textarea>
+      </label>
+      <label class="full" data-i18n="en">Questions and comments
+        <textarea name="message" placeholder="Any questions — about schedule, teachers, payment, anything."></textarea>
+      </label>
+
+      <div class="reg-submit">
+        <span class="note" data-i18n="ru">Нажимая кнопку, вы соглашаетесь на обработку персональных данных</span>
+        <span class="note" data-i18n="en">By submitting, you agree to data processing</span>
+        <button type="submit" data-i18n="ru">Отправить заявку →</button>
+        <button type="submit" data-i18n="en">Submit application →</button>
+      </div>
+    </form>
+  </section>
+
+  <footer class="home-footer">
+    <span class="mark">Powered by <em>©BioIntellekt</em></span>
+    <span data-i18n="ru">Био-IT · Лето 2026 · Кольцово</span>
+    <span data-i18n="en">Bio-IT · Summer 2026 · Koltsovo</span>
+  </footer>
+
+</div>
+
+<script src="materials/shared.js"></script>
+</body>
+</html>

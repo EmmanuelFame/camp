@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>О нас и команда · Био-IT лагерь</title>
+<meta name="description" content="Команда профильного био-IT лагеря: биоинформатики, преподаватели английского и китайского.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700;800&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Caveat:wght@400..700&family=Noto+Sans+SC:wght@400;600;700&display=swap&subset=cyrillic,cyrillic-ext,latin,latin-ext" rel="stylesheet">
+<link rel="stylesheet" href="materials/shared.css">
+<style>
+  body{display:block}
+  .page{max-width:1080px;margin:0 auto;padding:32px 32px 100px;position:relative;z-index:2}
+
+  .about-hero{
+    border:2.5px solid var(--ink);border-radius:28px;
+    padding:48px 48px 56px;background:var(--cream);
+    box-shadow:7px 7px 0 var(--ink);margin-bottom:48px;
+    position:relative;overflow:hidden;
+  }
+  html[data-theme="dark"] .about-hero{box-shadow:7px 7px 0 rgba(0,0,0,.6)}
+  .about-hero::before{
+    content:"";position:absolute;top:-100px;right:-80px;
+    width:300px;height:300px;border-radius:50%;
+    background:radial-gradient(circle at 30% 30%,var(--bio-soft),var(--bio));opacity:.25;
+  }
+  .about-hero .eyebrow{
+    display:inline-block;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:2.5px;
+    text-transform:uppercase;background:var(--bio);color:#FFF6E2;
+    padding:7px 14px;border-radius:99px;font-weight:700;margin-bottom:20px;
+  }
+  .about-hero h1{
+    font-family:"Unbounded",sans-serif;font-weight:700;
+    font-size:clamp(36px,5.5vw,64px);line-height:1;letter-spacing:-.025em;margin-bottom:16px;
+    position:relative;z-index:2;
+  }
+  .about-hero h1 em{font-style:italic;color:var(--petri)}
+  .about-hero .lead{font-size:18px;line-height:1.6;color:var(--ink);max-width:640px;position:relative;z-index:2}
+  .about-hero .lead b{font-weight:700}
+
+  .sect-h{margin-bottom:24px}
+  .sect-h .num{font-family:"Caveat",cursive;font-size:24px;color:var(--petri);font-weight:700;display:inline-block;transform:rotate(-2deg)}
+  .sect-h h2{font-family:"Unbounded",sans-serif;font-weight:600;font-size:clamp(28px,4vw,40px);line-height:1.05;margin-top:4px}
+  .sect-h h2 em{font-style:italic;color:var(--teal)}
+  .sect-h p{font-size:16px;color:var(--ink-soft);max-width:680px;margin-top:8px}
+
+  /* MISSION CARDS */
+  .mission{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:64px}
+  .mc{
+    border:2.5px solid var(--ink);border-radius:18px;padding:28px;
+    background:var(--paper);box-shadow:5px 5px 0 var(--ink);
+  }
+  html[data-theme="dark"] .mc{box-shadow:5px 5px 0 rgba(0,0,0,.6)}
+  .mc.bio{background:var(--bio-soft)}
+  .mc.en{background:var(--en-soft)}
+  .mc .ic{font-size:36px;margin-bottom:12px;display:block}
+  .mc h3{font-family:"Unbounded",sans-serif;font-weight:600;font-size:22px;line-height:1.1;margin-bottom:10px}
+  .mc h3 em{font-style:italic;color:var(--petri)}
+  .mc p{font-size:14.5px;line-height:1.6;color:var(--ink-soft)}
+  @media (max-width:780px){
+    .page{padding:20px 18px 80px}
+    .about-hero{padding:32px 22px 40px;border-radius:20px}
+    .about-hero::before{display:none}
+    .mission{grid-template-columns:1fr}
+    .team{grid-template-columns:1fr 1fr}
+    .home-footer{flex-direction:column;align-items:flex-start;gap:6px;padding:20px 0}
+  }
+  @media (max-width:480px){
+    .team{grid-template-columns:1fr}
+    .person .avatar{height:140px;font-size:64px}
+    .sect-h h2{font-size:clamp(22px,6vw,36px)}
+  }
+
+  /* TEAM */
+  .team{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-bottom:32px}
+  .person{
+    border:2.5px solid var(--ink);border-radius:20px;
+    background:var(--paper);box-shadow:5px 5px 0 var(--ink);
+    overflow:hidden;display:flex;flex-direction:column;
+  }
+  html[data-theme="dark"] .person{box-shadow:5px 5px 0 rgba(0,0,0,.6)}
+  .person .avatar{
+    height:180px;display:flex;align-items:center;justify-content:center;
+    font-size:90px;border-bottom:2.5px solid var(--ink);
+    background:linear-gradient(135deg,var(--bio-soft),var(--en-soft));
+  }
+  .person.bio .avatar{background:linear-gradient(135deg,var(--bio-soft),#a8d4b3)}
+  .person.en .avatar{background:linear-gradient(135deg,var(--en-soft),#a8c2e0)}
+  .person.zh .avatar{background:linear-gradient(135deg,var(--zh-soft),#e8a8a3)}
+  .person.cordinator .avatar{background:linear-gradient(135deg,var(--sun),var(--lilac))}
+  .person .body{padding:20px 22px 22px;flex:1;display:flex;flex-direction:column}
+  .person .role-badge{
+    display:inline-block;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:1.5px;
+    text-transform:uppercase;font-weight:700;padding:4px 10px;border-radius:99px;color:#fff;
+    margin-bottom:10px;align-self:flex-start;
+  }
+  .person.bio .role-badge{background:var(--bio)}
+  .person.en .role-badge{background:var(--en)}
+  .person.zh .role-badge{background:var(--zh)}
+  .person.cordinator .role-badge{background:var(--lilac)}
+  .person h4{font-family:"Unbounded",sans-serif;font-weight:600;font-size:19px;line-height:1.05;margin-bottom:4px}
+  .person .title{font-family:"Caveat",cursive;font-size:18px;color:var(--petri);font-weight:600;margin-bottom:10px}
+  .person p{font-size:13.5px;line-height:1.55;color:var(--ink-soft);flex:1}
+  .person .meta{
+    margin-top:14px;padding-top:12px;border-top:1.5px dashed var(--ink-soft);
+    font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--ink-soft);letter-spacing:.8px;
+  }
+
+  /* PLACEHOLDER NOTE */
+  .note{
+    border:2px dashed var(--ink);border-radius:14px;padding:18px 22px;
+    background:var(--paper);font-size:14px;line-height:1.55;color:var(--ink-soft);
+    margin-bottom:48px;
+  }
+  .note b{color:var(--ink);font-weight:700}
+  .note a{color:var(--ink);text-decoration:underline;font-weight:600}
+
+  .home-footer{
+    margin-top:80px;padding:24px 32px;border-top:2px solid var(--ink);
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+    font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink-soft);
+  }
+  .home-footer .mark{font-weight:700;color:var(--ink)}
+  .home-footer .mark em{font-style:normal;color:var(--bio)}
+</style>
+</head>
+<body>
+<div id="topbar-here" data-link-prefix=""></div>
+<div class="grain"></div>
+
+<div class="page">
+
+  <section class="about-hero">
+    <span class="eyebrow" data-i18n="ru">★ О лагере и команде</span>
+    <span class="eyebrow" data-i18n="en">★ About the camp & team</span>
+
+    <h1 data-i18n="ru">Уважение к каждому <em>предмету</em></h1>
+    <h1 data-i18n="en">Respect for every <em>subject</em></h1>
+
+    <p class="lead" data-i18n="ru">Мы верим, что биоинформатика — одна из самых быстрорастущих областей науки. Английский — рабочий инструмент любой современной лаборатории. Китайский — второй по масштабу научный язык мира. Мы не обещаем, что ваш ребёнок освоит все три за 18 дней — это была бы ложь. Мы обещаем, что он <b>влюбится</b> хотя бы в один и уйдёт со смены с ощущением: <em>«я свой в серьёзных кругах»</em>. Это ощущение остаётся после лета.</p>
+    <p class="lead" data-i18n="en">We believe bioinformatics is one of the fastest-growing fields in science. English is the working tool of any modern lab. Chinese is the world's second-largest scientific language. We don't promise your child will master all three in 18 days — that would be a lie. We promise they will <b>fall in love</b> with at least one and leave the session feeling: <em>"I belong in serious circles"</em>. That feeling lingers after the summer.</p>
+  </section>
+
+  <!-- MISSION -->
+  <div class="sect-h">
+    <span class="num" data-i18n="ru">↓ что мы делаем</span>
+    <span class="num" data-i18n="en">↓ what we do</span>
+    <h2 data-i18n="ru">Наш <em>подход</em></h2>
+    <h2 data-i18n="en">Our <em>approach</em></h2>
+  </div>
+
+  <div class="mission">
+    <div class="mc bio">
+      <span class="ic">🧬</span>
+      <h3 data-i18n="ru">Без <em>«детской версии»</em> науки</h3>
+      <h3 data-i18n="en">No <em>"kids' version"</em> of science</h3>
+      <p data-i18n="ru">Мы используем настоящие методы и настоящие данные. Уровень адаптирован под 11–13 лет, но ребёнок выходит со смены с пониманием, как реально устроена работа в лаборатории — потому что он этим занимался.</p>
+      <p data-i18n="en">We use real methods and real data. The level is adapted to ages 11–13, but children leave understanding how lab work actually happens — because they did it.</p>
+    </div>
+    <div class="mc en">
+      <span class="ic">🚀</span>
+      <h3 data-i18n="ru">Языки — через <em>истории</em>, не через зубрёжку</h3>
+      <h3 data-i18n="en">Languages — through <em>stories</em>, not drills</h3>
+      <p data-i18n="ru">Английский — это sci-fi приключение «Helix-7». Китайский — игры с тонами и счётом. Мы хотим, чтобы дети говорили, а не молча запоминали правила.</p>
+      <p data-i18n="en">English is a sci-fi adventure called "Helix-7". Chinese is tone games and counting. We want kids to speak, not silently memorise rules.</p>
+    </div>
+  </div>
+
+  <!-- TEAM -->
+  <div class="sect-h">
+    <span class="num" data-i18n="ru">↓ кто учит</span>
+    <span class="num" data-i18n="en">↓ who teaches</span>
+    <h2 data-i18n="ru">Наша <em>команда</em></h2>
+    <h2 data-i18n="en">Our <em>team</em></h2>
+    <p data-i18n="ru">Действующие специалисты, не аниматоры. Каждый — практик в своей области.</p>
+    <p data-i18n="en">Active specialists, not animators. Each one is a practitioner in their field.</p>
+  </div>
+
+  <p class="note" data-i18n="ru">
+    <b>Команда формируется.</b> Информация о преподавателях ниже — заполнители (placeholder). Финальный состав появится после согласования. Если вы преподаватель и хотите присоединиться — <a href="team-admin.html">заполните анкету</a>.
+  </p>
+  <p class="note" data-i18n="en">
+    <b>Team is being assembled.</b> The teacher info below is placeholder. The final lineup will appear once confirmed. If you're a teacher and want to join — <a href="team-admin.html">fill in the form</a>.
+  </p>
+
+  <div class="team">
+    <div class="person bio">
+      <div class="avatar">🧬</div>
+      <div class="body">
+        <span class="role-badge">BIO LEAD</span>
+        <h4 data-i18n="ru">Аянфеолуа Алабетуту</h4>
+        <h4 data-i18n="en">Ayanfeoluwa Alabetotu</h4>
+        <span class="title" data-i18n="ru">~ автор программы · ведущий биоинформатик ~</span>
+        <span class="title" data-i18n="en">~ program author · lead bioinformatician ~</span>
+        <p data-i18n="ru">Преподаватель доп. образования высшей квалификационной категории, специалист по биоинформатике и вычислительной биологии. Старший преподаватель НГПУ, сотрудник ФИЦ ФТМ. Автор концепции «от ДНК до кода».</p>
+        <p data-i18n="en">Senior lecturer at Novosibirsk State Pedagogical University, bioinformatics specialist at the Federal Research Center for Fundamental and Translational Medicine. Author of the "from DNA to code" concept.</p>
+        <div class="meta">PYTHON · NCBI · BLAST · НГПУ · ФИЦ ФТМ</div>
+      </div>
+    </div>
+
+    <div class="person en">
+      <div class="avatar">🚀</div>
+      <div class="body">
+        <span class="role-badge">EN TEACHER</span>
+        <h4 data-i18n="ru">Имя Фамилия</h4>
+        <h4 data-i18n="en">First Last</h4>
+        <span class="title" data-i18n="ru">~ преподаватель английского ~</span>
+        <span class="title" data-i18n="en">~ English teacher ~</span>
+        <p data-i18n="ru">Бывший учитель в школе с углубленным английским. Любит игровой подход. Соавтор арки «Helix-7».</p>
+        <p data-i18n="en">Former teacher at an English-focused school. Loves a game-based approach. Co-author of the "Helix-7" arc.</p>
+        <div class="meta">CELTA · 6+ YEARS</div>
+      </div>
+    </div>
+
+    <div class="person zh">
+      <div class="avatar">🐉</div>
+      <div class="body">
+        <span class="role-badge">ZH TEACHER</span>
+        <h4 data-i18n="ru">Имя Фамилия</h4>
+        <h4 data-i18n="en">First Last</h4>
+        <span class="title" data-i18n="ru">~ преподаватель китайского ~</span>
+        <span class="title" data-i18n="en">~ Chinese teacher ~</span>
+        <p data-i18n="ru">Носитель языка из Шанхая, уже 4 года преподаёт детям. Делает игры лучше, чем учебники.</p>
+        <p data-i18n="en">Native speaker from Shanghai, has been teaching kids for 4 years. Makes games better than textbooks.</p>
+        <div class="meta">HSK6 · 普通话</div>
+      </div>
+    </div>
+
+    <div class="person cordinator">
+      <div class="avatar">🌿</div>
+      <div class="body">
+        <span class="role-badge">COORDINATOR</span>
+        <h4 data-i18n="ru">Имя Фамилия</h4>
+        <h4 data-i18n="en">First Last</h4>
+        <span class="title" data-i18n="ru">~ координатор смены ~</span>
+        <span class="title" data-i18n="en">~ session coordinator ~</span>
+        <p data-i18n="ru">Связь с родителями, расписание, питание, безопасность. Та, кому вы пишете в WhatsApp в 8 утра.</p>
+        <p data-i18n="en">Parent contact, schedule, meals, safety. The one you message on WhatsApp at 8am.</p>
+        <div class="meta" data-i18n="ru">КОЛЬЦОВО · ВАШ КОНТАКТ</div>
+        <div class="meta" data-i18n="en">KOLTSOVO · YOUR CONTACT</div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="home-footer">
+    <span class="mark">Powered by <em>©BioIntellekt</em></span>
+    <span data-i18n="ru">Био-IT · Лето 2026 · Кольцово</span>
+    <span data-i18n="en">Bio-IT · Summer 2026 · Koltsovo</span>
+  </footer>
+
+</div>
+
+<script src="materials/shared.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ДНК-браслет · Био-IT 5–6 кл</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Caveat:wght@400..700&display=swap&subset=cyrillic,cyrillic-ext,latin,latin-ext" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+  .bead-row{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 16px}
+  .bead{width:42px;height:42px;border:2.5px solid var(--ink);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:"Unbounded","Manrope",sans-serif;font-weight:700;font-size:18px;color:#fff;box-shadow:2px 2px 0 var(--ink)}
+  .bead.A{background:#E96A8D}
+  .bead.T{background:#2A9DB5}
+  .bead.G{background:#F4B942;color:var(--ink)}
+  .bead.C{background:#4FA864}
+  .pair-rule{display:flex;align-items:center;gap:14px;margin-bottom:14px;padding:14px 18px;background:var(--bio-soft);border:2.5px solid var(--ink);border-radius:14px}
+  @media (max-width:780px){
+    .main{padding:20px 16px 80px}
+  }
+  @media (max-width:480px){
+    .print-btn{position:static;margin-bottom:20px;width:100%}
+    .bead-row{gap:4px}
+    .bead{width:34px;height:34px;font-size:14px}
+  }
+</style>
+</head>
+<body>
+<div id="topbar-here" data-link-prefix="../"></div>
+<div class="lang-banner"></div>
+<div class="grain"></div>
+<div class="hub">
+  <div id="sidebar-here" data-active="dna-bracelet.html"></div>
+  <main class="main">
+    <button class="print-btn" onclick="printPage()">Распечатать</button>
+    <span class="track-ribbon bio">БИО · день 1–2</span>
+    <h1 class="page-title" data-i18n="ru">ДНК-<em>браслет</em>.</h1>
+    <h1 class="page-title" data-i18n="en">DNA <em>bracelet</em>.</h1>
+    <p class="page-tag" data-i18n="ru">Поделка дня 1: каждый ребёнок собирает свой 12-нуклеотидный браслет. На день 2 рядом нанизывает комплементарную цепь и видит правило A↔T, G↔C своими руками.</p>
+    <p class="page-tag" data-i18n="en">Day 1 craft: every child strings their own 12-nucleotide bracelet. On day 2 they add the complementary strand alongside and see the A↔T, G↔C rule with their own hands.</p>
+
+    <h2 class="sec" data-i18n="ru">Правило <em>пары оснований</em></h2>
+    <h2 class="sec" data-i18n="en">Base <em>pairing rule</em></h2>
+    <div class="pair-rule">
+      <span class="bead A">A</span><span style="font-size:24px">↔</span><span class="bead T">T</span>
+      <span style="margin-left:24px"></span>
+      <span class="bead G">G</span><span style="font-size:24px">↔</span><span class="bead C">C</span>
+    </div>
+
+    <h2 class="sec" data-i18n="ru">Список <em>материалов</em> на 15 детей</h2>
+    <h2 class="sec" data-i18n="en">Materials <em>list</em> for 15 children</h2>
+    <div class="card cream">
+      <ul style="font-size:14px;line-height:1.9;list-style:none" data-i18n="ru">
+        <li>→ Бусины розовые (A) — 200 шт.</li>
+        <li>→ Бусины бирюзовые (T) — 200 шт.</li>
+        <li>→ Бусины жёлтые (G) — 200 шт.</li>
+        <li>→ Бусины зелёные (C) — 200 шт.</li>
+        <li>→ Эластичная нить — 30 м</li>
+        <li>→ Контейнеры на стол × 4</li>
+      </ul>
+      <ul style="font-size:14px;line-height:1.9;list-style:none" data-i18n="en">
+        <li>→ Pink beads (A) — 200 pcs.</li>
+        <li>→ Teal beads (T) — 200 pcs.</li>
+        <li>→ Yellow beads (G) — 200 pcs.</li>
+        <li>→ Green beads (C) — 200 pcs.</li>
+        <li>→ Elastic cord — 30 m</li>
+        <li>→ Table containers × 4</li>
+      </ul>
+    </div>
+
+    <h2 class="sec" data-i18n="ru">Шаблоны <em>последовательностей</em></h2>
+    <h2 class="sec" data-i18n="en">Sequence <em>templates</em></h2>
+    <p style="margin-bottom:12px" data-i18n="ru">Распечатать, разрезать, выдать каждому ребёнку. Дети собирают браслет по своей последовательности, потом меняются с соседом.</p>
+    <p style="margin-bottom:12px" data-i18n="en">Print, cut out and hand one to each child. Children string their bracelet following their sequence, then swap with a neighbour.</p>
+
+    <div class="card bio">
+      <h4 style="font-family:'Caveat',cursive;font-size:24px;color:var(--bio)">№1 «Инсулин-фрагмент»</h4>
+      <div class="bead-row"><span class="bead A">A</span><span class="bead T">T</span><span class="bead G">G</span><span class="bead C">C</span><span class="bead A">A</span><span class="bead A">A</span><span class="bead G">G</span><span class="bead T">T</span><span class="bead C">C</span><span class="bead T">T</span><span class="bead G">G</span><span class="bead A">A</span></div>
+    </div>
+    <div class="card bio">
+      <h4 style="font-family:'Caveat',cursive;font-size:24px;color:var(--bio)">№2 «GFP-фрагмент»</h4>
+      <div class="bead-row"><span class="bead G">G</span><span class="bead C">C</span><span class="bead T">T</span><span class="bead A">A</span><span class="bead G">G</span><span class="bead G">G</span><span class="bead C">C</span><span class="bead C">C</span><span class="bead A">A</span><span class="bead T">T</span><span class="bead T">T</span><span class="bead G">G</span></div>
+    </div>
+    <div class="card bio">
+      <h4 style="font-family:'Caveat',cursive;font-size:24px;color:var(--bio)">№3 «Лактаза»</h4>
+      <div class="bead-row"><span class="bead C">C</span><span class="bead A">A</span><span class="bead G">G</span><span class="bead T">T</span><span class="bead T">T</span><span class="bead C">C</span><span class="bead A">A</span><span class="bead A">A</span><span class="bead G">G</span><span class="bead C">C</span><span class="bead T">T</span><span class="bead G">G</span></div>
+    </div>
+
+    <h2 class="sec" data-i18n="ru">Инструкция <em>воспитателю</em></h2>
+    <h2 class="sec" data-i18n="en">Teacher <em>instructions</em></h2>
+    <div class="card">
+      <ol style="font-size:14px;line-height:1.8;padding-left:20px" data-i18n="ru">
+        <li>День 1, 11:00. Раздаём шаблоны и контейнеры с бусинами.</li>
+        <li>10 мин: дети нанизывают свою последовательность.</li>
+        <li>Завязываем узел, проверяем: длина 12 бусин.</li>
+        <li>День 2, 10:30: к каждой бусине нанизываем КОМПЛЕМЕНТАРНУЮ (по правилу).</li>
+        <li>Браслет складывается «лесенкой» — это и есть двойная цепь.</li>
+        <li>Носим до конца смены. На день 18 показываем родителям.</li>
+      </ol>
+      <ol style="font-size:14px;line-height:1.8;padding-left:20px" data-i18n="en">
+        <li>Day 1, 11:00. Distribute templates and bead containers.</li>
+        <li>10 min: children string their sequence.</li>
+        <li>Tie the knot, check: 12 beads in length.</li>
+        <li>Day 2, 10:30: add the COMPLEMENTARY bead next to each (following the rule).</li>
+        <li>The bracelet folds into a "ladder" — that is the double strand.</li>
+        <li>Wear until the end of camp. On day 18 show to parents.</li>
+      </ol>
+    </div>
+
+    <footer class="copyright-footer">
+      <span class="cf-mark">Powered by <em>©BioIntellekt</em></span>
+      <span class="cf-meta">ДНК-браслет</span>
+    </footer>
+  </main>
+</div>
+<script src="shared.js"></script>
+</body>
+</html>
